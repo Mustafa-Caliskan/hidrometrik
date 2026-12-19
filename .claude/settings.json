@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./node_modules/**)",
+      "Read(./.venv/**)",
+      "Read(./venv/**)",
+      "Read(./dist/**)",
+      "Read(./build/**)",
+      "Read(./.next/**)",
+      "Read(./.nuxt/**)",
+      "Read(./coverage/**)",
+      "Read(./package-lock.json)",
+      "Read(./pnpm-lock.yaml)",
+      "Read(./yarn.lock)",
+      "Read(./*.min.js)",
+      "Read(./*.min.css)",
+      "Read(./*.map)",
+      "Read(./*.db)",
+      "Read(./*.sqlite)",
+      "Read(./*.sqlite3)",
+      "Read(./*.parquet)",
+      "Read(./*.csv)",
+      "Read(./*.png)",
+      "Read(./*.jpg)",
+      "Read(./*.jpeg)",
+      "Read(./*.mp4)",
+      "Read(./*.zip)"
+    ]
+  }
+}
