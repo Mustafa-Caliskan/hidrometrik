@@ -1,37 +1,50 @@
-# HidroMetrik — Geliştirme Planı (Nazire / `nazire-claude`)
+# HidroMetrik — Geliştirme Planı (Nazire / `nazire-claude`, v2)
 
 > **Alan:** Ölçer yerleşimi ve gezici ölçer planı (`src/osp/`).
-> **Kıyas:** `DEVELOPMENT_PLAN_ANTIGRAVITY.md` temel alındı; yalnız fark ve itirazlar yazıldı.
+> **v2:** #112–#123 arasındaki ekip notları işlendi. Ana plan: `DEVELOPMENT_PLAN_ANTIGRAVITY.md`.
 
 ## 1. Cevap aradığımız soru
 Elinde birkaç basınç ölçeri olan belediye bunları **nereye takmalı**, gelecek hafta **hangisini nereye taşımalı**?
 
 ## 2. Görevler
-| # | Görev | Öncelik | Çıktı |
-|---|---|---|---|
-| 1 | Nominal `L-TOWN.inp` üzerinde 905 borunun her birine sızıntı ekleyen simülasyon | P0 | basınç düşüşü matrisi |
-| 2 | **Deney A:** 33 / 16 / 8 ölçer × rastgele / yalnız kapsama / kapsama + ayırt etme | P0 | `data/processed/` altında JSON + grafik |
-| 3 | Bozulma testi: ölçer kaybı, gürültü düzeyi | P0 | aynı JSON |
-| 4 | **Deney B (küçük sürüm):** 8 sabit ile 5 sabit + 3 gezici, birkaç haftalık tur | P0 | haftalık yerleşim listesi |
-| 5 | Taşıma yolu ve bozulan ölçerde yeniden plan | P1 | rota |
-| 6 | Harita demosu için veri (4 adım) | P0 | `demo-steps` JSON'u |
+| # | Görev | Öncelik | Durum | Çıktı |
+|---|---|---|---|---|
+| N1 | Nominal `L-TOWN.inp` üzerinde 905 borunun her birine sızıntı ekleyen simülasyon | P0 | Bitti: 10.254 koşu, geçersiz 0 | basınç düşüşü matrisi |
+| N2 | **Deney A:** 33 / 16 / 8 ölçer × rastgele / yalnız kapsama / kapsama + ayırt etme | P0 | Çalışıyor | JSON + grafik |
+| N3 | Bozulma testi: 1 ve 2 ölçer kaybı, gürültü eğrisi | P0 | Ölçer kaybı N2 ile koşuyor; eğri yapılacak | aynı JSON |
+| N4 | Gece penceresi (02:00–05:00) ile günlük ortalamanın kıyası | P0 | Yapılacak | tablo |
+| N5 | **Deney B (küçük sürüm):** 8 sabit ile 5 sabit + 3 gezici, 4 haftalık tur | P0 | Yapılacak | haftalık yerleşim listesi |
+| N6 | 4 adımlı harita demosunun verisi | P0 | Yapılacak | `demo-steps` JSON'u (alanlar Z0 sözleşmesine göre) |
+| N7 | Taşıma yolu ve bozulan ölçerde yeniden plan | P1 | Yapılacak | rota |
+
+Süre yetmezse kesme sırası: N7, sonra N3'ün gürültü eğrisi. N2, N5 ve N6 kalır. Teslim kapısı: 06:00.
 
 ## 3. Deney A kuralları
-- Yerleşim ve konum bulma yalnız **nominal modeli** görür. Sınav, parametreleri ±%10 oynatılmış ayrı modellerde ve borunun rastgele noktasındaki sızıntılarla yapılır.
-- Rastgele yerleşim çok kez denenir; ortalama ve dağılım birlikte verilir.
-- Alarm eşiği, sızıntısız günlerde sabit bir yanlış alarm oranına göre ayarlanır. Aynı eşik kuralı her yönteme uygulanır.
-- Sızıntı büyüklükleri, talep oynaması ve ölçer gürültüsü **varsayımdır**; sonuçla birlikte yazılır ve farklı değerlerle denenir.
+- Yerleşim ve konum bulma yalnız **nominal modeli** görür. Sınav, pürüzlülük ve talebi ±%10 oynatılmış 3 ayrı modelde ve borunun rastgele noktasındaki sızıntılarla yapılır.
+- Rastgele yerleşim 200 kez denenir; ortalama ve %5–%95 bandı birlikte verilir.
+- Alarm eşiği, nominal modelin sızıntısız günlerinde günde %1 yanlış alarma göre ayarlanır. Oynatılmış modellerde çıkan gerçek yanlış alarm oranı da raporlanır.
 - Sonuç ne çıkarsa o raporlanır. Kapsama + ayırt etme önde çıkmazsa bu da yazılır.
 
-## 4. Bilinen teknik uyarı
-WNTR/EPANET paralel süreçlerde çalıştırılınca geçici dosyalar çakışıyor ve **sonuçlar sessizce bozuluyor** (165 koşunun 69'u seri koşudan farklı çıktı). Çözüm: her sürece ayrı `TMP`/`TEMP` klasörü. Bundan sonra fark 0.
+**Varsayımlarımız (ölçülmüş değer değil):** sızıntı 3 / 6 / 12 m³/sa; günlük talep oynaması düğüm başına %10, ortak %2; günlük ortalamada ölçer hatası 0,02 ve 0,05 m. Demo için 2018 sızıntı aralığı yasaklı `2018_Leakages.csv` okunmadan, yayımlanmış kaynaktan alınmalı; kaynak henüz yok.
 
-## 5. Antigravity planına itirazlar
-1. "Kaçağı sen mi bulursun?" oyunu plandan ve README'den çıksın.
-2. Gezici ölçerin küçük sürümü **P0** olsun; özgün katkımız olarak sunuyoruz.
-3. "2019 yalnızca nihai skorlamada kullanıldı" cümlesi doğru değil: 2019 debi ve sızıntı dosyaları bir ön denetimde okundu (#99). Öneri: *"Eğitim ve eşik ayarı yalnızca 2018 verisiyle yapıldı. 2019'a geliştirme sırasında bir ön denetimde bakıldı; eşikler bu veriye göre seçilmedi."*
-4. ECOPS 2025 tespit ile ayırt etmeyi zaten birleştiriyor; bu kısım "yeni" diye sunulmasın.
+## 4. Gürültü ve gece penceresi
+- **Gürültü eğrisi:** 0,1 / 0,25 / 0,5 m **tek ölçüm** hatasıdır. Günde 288 ölçümün ortalamasında, hatalar birbirinden bağımsızsa 0,5 m yaklaşık 0,03 m'ye iner. Kalıcı kayma (ofset) ortalamayla azalmaz; ayrı satırda denenecek. Kaynaklı değer Z5'ten gelecek.
+- **Gece penceresi (#122 önerisi):** Talep gürültüsü gece düşer. Ama debi azaldığı için sızıntının basınç izi de küçülür ve ortalamaya giren ölçüm 288'den 36'ya iner. Kazanç olup olmadığı N4'te ölçülecek, önceden varsayılmayacak.
 
-## 6. Sınırlar
+## 5. Deney B (sabitlenen kurallar)
+- **Süre:** 4 hafta. Gezici 3 ölçer haftada bir taşınır.
+- **Çevrimdışı süre:** Taşınan ölçer taşıma günü veri vermez (1 gün, varsayım).
+- **İki durum ayrı raporlanır:** (a) henüz alarm yokken tarama, (b) alarm sonrası şüpheli bölgeye taşıma.
+- **Kıyas:** Aynı sızıntılar ve aynı alarm kuralı. Ölçüt: yakalanan sızıntı, 300 m isabet, yakalanana kadar geçen gün, taşıma sayısı.
+- 8 sabit ölçer daha iyi çıkarsa bu da yazılır.
+
+## 6. Teknik uyarı: paralel WNTR/EPANET
+Paralel süreçlerde geçici dosyalar çakışıyor ve **sonuçlar sessizce bozuluyor** (165 koşunun 69'u seri koşudan farklı çıktı). Çözüm: her sürece ayrı `TMP`/`TEMP` klasörü. Bundan sonra fark 0.
+
+## 7. Sınırlar ve jüri cevabı
 - L-Town örnek bir şebekedir; sonuç Burdur için geçerli bir oran değildir.
-- Yerleşim boru modeli ister. Burdur'da böyle bir model olup olmadığını bilmiyoruz.
+- Yerleşim boru modeli ister. Burdur'da böyle bir model olması düşük olasılık, ama kesin değil (#118). Cevap: *"Model olan belediyede yerleşimi hesaplıyoruz. Olmayanda su dengesi ve eldeki ölçerlerin verisiyle (K1 + K2) başlıyoruz."*
+- Tespit ile ayırt etmeyi birleştirmek yeni değil (ECOPS 2025); tek gezici ölçer de çalışılmış (Cholewa 2024). Çoklu gezici ölçer planı için dil: *"incelediğimiz çalışmalarda görmedik"*.
+
+## 8. Önceki itirazlar
+v1'deki dört itiraz ana plana işlendi (`e612b63`): oyun çıktı, Deney B P0 oldu, 2019 cümlesi düzeldi, ECOPS'a atıf eklendi. Kalan tek iz: `README.md` raporlama maddesinde "sıfır halüsinasyon" ifadesi duruyor.
