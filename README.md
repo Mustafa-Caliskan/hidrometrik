@@ -32,5 +32,5 @@ Burdur gibi SCADA projesi bekleyen veya bütçesi kısıtlı belediyeler için; 
 - `src/osp/` — `L-TOWN.inp` Jacobian duyarlılık matrisi, Altmodüler CELF Greedy & Çoklu Gezici Ölçer Planı
 - `src/turkey/` — İZSU IWA su dengesi + İSKİ 1.000 bina başına arıza yoğunluğu + CSV yükleme
 - `src/api/` — FastAPI sunucusu (önceden hesaplanmış `.json`/`.npz` verileri `<10 ms` hızla servis eder)
-- `frontend/` — 2 sade, etkileşimli ekran + 4 adımlı hareketli L-Town demosu + "Kaçağı Sen mi Bulursun, AI mı?"
+- `frontend/` — 2 sade, etkileşimli ekran + 4 adımlı hareketli L-Town demosu + Türkiye 2028 uyum paneli
 - `tests/` — Birim ve veri sızıntısı koruma testleri
