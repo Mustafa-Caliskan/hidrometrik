@@ -92,3 +92,16 @@
 - `GET /api/scada/demo-steps` → 4 adımlı hareketli demo verisi (basınç düşüşü alanı, 8 rastgele vs 8 hibrit vs gezici taşınma).
 - `GET /api/osp/placement?k=8&mode=hybrid` → Seçilen sensör düğümleri, tespit & 300 m isabet eğrisi, bozulma & LoRaWAN tablosu.
 - `POST /api/report/generate` → Hesaplanan JSON sayılarından sıfır halüsinasyonlu Türkçe Bakanlık / Saha İş Emri özeti.
+
+## 5. Git & Düzenli Commit Disiplini (Jüri Değerlendirmesi İçin Zorunlu)
+- **Kural:** Tek seferde dev commit atılmaz; her küçük çalışan parça (veri temizliği, bir test, bir fonksiyon, bir API ucu, bir ekran bileşeni) biter bitmez **küçük, atomik ve açıklayıcı commit** atılır.
+- **Format (Conventional Commits):**
+  - `feat(ml): add PUMP_1 regime baseline and directional CUSUM detector`
+  - `feat(osp): implement submodular CELF hybrid greedy sensor placement`
+  - `feat(turkey): add ISKI faults per 1000 buildings Ridge model`
+  - `test(scoring): port BattLeDIM scoring_function.m with 2018 unit tests`
+  - `docs(evidence): add RG 32765 green certificate compliance notes`
+  - `chore(freeze): freeze 2018 thresholds before single 2019 evaluation run` *(commit hash'i slayta yazılır!)*
+- **3 Kişi Katkısı:** Mustafa, Nazire ve Zeynep kendi branch'lerinden (`feat/ml-cusum`, `feat/osp-roving`, `feat/turkey-compliance`, `feat/ui-dashboard`) küçük PR/merge veya düzenli commit atarak ekip katkısını `git log`'da net gösterir.
+- **Yasak:** Büyük ham CSV/XLSX dosyaları ve `L-TOWN_Real.inp` / `2019_Leakages.csv` kesinlikle commit'lenmez (`.gitignore` korumalı).
+
