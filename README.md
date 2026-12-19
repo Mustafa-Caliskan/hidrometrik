@@ -1,7 +1,7 @@
 # HidroMetrik — Akıllı ve Düşük Maliyetli Kentsel Su Kayıp Yönetim Sistemi
 
 > **KodRota Ulusal Hackathon (19–20 Aralık 2026, Burdur MAKÜ) — Takım YokKota** (Mustafa Çalışkan, Nazire, Zeynep)
-> **BM SKA 11:** Sürdürülebilir Şehirler ve Topluluklar (`11.b`, `11.6`, ilişkili `6.4`)
+> **BM SKA 11:** Sürdürülebilir Şehirler ve Topluluklar (`11.b` + `11.1`, ölçülebilir destek: `6.4 / 6.4.1`)
 > **Kod Teslimi:** 20 Aralık 2026, 12:00 | **Jüri Sunumu:** 20 Aralık 2026, 17:00
 
 ## Tek Cümlede HidroMetrik
@@ -11,7 +11,7 @@ Burdur gibi SCADA projesi bekleyen veya bütçesi kısıtlı belediyeler için; 
 1. **Katman 1 — Türkiye Belediye Modülü (Modelsiz / Sensörsüz, 1. Günden Çalışır):**
    - İzmir İZSU (2019–2023, 21 ilçe) IWA su dengesi + fiziki/idari kayıp ayrımı + 2028 %25 uyum açığı.
    - İBB İSKİ (`2020–2022 → 2023`, 838 eşleşen mahalle + `ibb_bina_0.csv`) **1.000 bina başına arıza yoğunluğu** tahmini (Ridge) + 100 mm eski boru kesinti analizi.
-   - Tek tıkla Bakanlık yıllık su dengesi (Şubat sonu) + Su Verimliliği Yeşil Belge (RG 32765 Ek-4) özet raporu (LLM — yalnızca hesaplanan sayıları metne döker, sıfır halüsinasyon).
+   - Tek tıkla Bakanlık yıllık su dengesi (Şubat sonu) + saha iş emri raporu (şablon-öncelikli; opsiyonel lokal Ollama ile metinleştirme + otomatik sayı doğrulama).
 2. **Katman 2 — SCADA Gizli Sızıntı Erken Uyarı (Veri Tabanlı — Hidrolik Model Şart Değil):**
    - BattLeDIM (`2018` eğitim → `2019` tek test koşusu) üzerinde `PUMP_1` rejimi + sensörler arası Ridge artığı + **yönlü çok-kanallı CUSUM** (ana) & `Isolation Forest` (kıyas). Kör EWMA ve CatBoost boru sınıflandırması kullanılmaz.
    - Resmî `scoring_function.m` (`≤300 m` topolojik mesafe, `0,80 €/m³`, `-500 €`) Python portu ile 2020 yarışması 1.leri (*Tongji*, *Under Pressure*) ile yan yana dürüst kıyas.
