@@ -17,17 +17,18 @@
     --line: #E1E7EB;
     --line-strong: #C6D0D7;
     --surface: #FFFFFF;
-    --page: #F6F8F9;
+    --page: #F4F7FA;
     --hover: #F0F4F6;
     --tint: #E9F3FA;
 
     --leak: #D0342C;
     --candidate: #F0A030;
     --ok: #1B7F5C;
-    --pipe: #C3CFD8;
+    --pipe: #A3B4C1;
 
     --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
     --r: 8px;
+    --lift: 0 1px 3px rgba(10, 58, 94, .06);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -37,7 +38,7 @@
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, p { margin: 0; }
-  h2 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+  h2 { color: var(--brand-navy); font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
   h3 { font-size: 15px; line-height: 1.4; font-weight: 600; }
   button, select, input { font: inherit; color: inherit; }
   :focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
@@ -67,8 +68,14 @@
     border-bottom: 2px solid transparent; border-top: 2px solid transparent; white-space: nowrap;
   }
   .tab:hover { color: var(--ink); }
+  .tab:focus:not(:focus-visible) { outline: none; }
+  .tab:focus-visible { outline-width: 1px; outline-offset: -8px; border-radius: 4px; }
   .tab.active { color: var(--brand-navy); border-bottom-color: var(--brand-blue); }
   #status-pill { margin-left: auto; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+
+  #status-pill::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); margin-right: var(--s2); }
+  #status-pill.up::before { background: var(--ok); }
+  #status-pill.down::before { background: var(--leak); }
 
   /* ---------- sayfa ---------- */
   main { max-width: 1440px; margin: 0 auto; padding: var(--s6) var(--s6) var(--s7); }
@@ -77,16 +84,18 @@
   .section { margin-top: var(--s7); }
   .section-head { margin-bottom: var(--s4); }
   .section-head p { color: var(--ink-2); max-width: 78ch; margin-top: var(--s1); }
-  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s5); min-width: 0; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--lift); padding: var(--s5); min-width: 0; }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
   .split.wide-left { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+  .side { position: sticky; top: var(--side-top, 96px); min-width: 0; }
   .tag { font-size: 13px; color: var(--ink-2); }
   .tag.warn { color: #9A5A00; }
+  .tag.flag { display: block; cursor: help; }
   .tag.ok { color: var(--ok); }
   .sim-label { font-size: 13px; color: var(--ink-2); }
 
   /* ---------- harita ---------- */
-  .stage { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+  .stage { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--lift); overflow: hidden; }
   .steps-bar { display: flex; border-bottom: 1px solid var(--line); }
   .step-btn {
     flex: 1 1 0; min-width: 0; border: 0; border-right: 1px solid var(--line); background: none; cursor: pointer;
@@ -105,7 +114,7 @@
   .story h2 { margin-top: var(--s1); }
   .story-text { margin-top: var(--s3); color: var(--ink-2); min-height: 4.5em; }
 
-  #ltown-svg .pipe { stroke: var(--pipe); stroke-width: 5; stroke-linecap: round; fill: none; }
+  #ltown-svg .pipe { stroke: var(--pipe); stroke-width: 6; stroke-linecap: round; fill: none; }
   #ltown-svg .pipe.cand { stroke: var(--candidate); stroke-width: 14; }
   #ltown-svg .pipe.cand1 { stroke: var(--candidate); stroke-width: 24; }
   #ltown-svg .leak-halo { stroke: #fff; stroke-width: 22; stroke-linecap: round; }
@@ -132,10 +141,11 @@
   .kpi-grid .kpi:nth-child(even) { padding-left: var(--s4); border-left: 1px solid var(--line); }
   .k-label { font-size: 13px; color: var(--ink-2); }
   .k-val { font-size: 26px; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .k-val.dim { font-size: 18px; font-weight: 400; letter-spacing: 0; color: var(--ink-2); }
   .k-val.bad { color: var(--leak); }
   .k-val.good { color: var(--ok); }
   .k-sub { font-size: 13px; color: var(--ink-2); }
-  .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+  .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--lift); }
   .kpi-strip .kpi { padding: var(--s5); border-bottom: 0; }
   .kpi-strip .kpi + .kpi { border-left: 1px solid var(--line); }
   .extra .row { font-size: 13px; padding: var(--s2) 0; border-bottom: 1px solid var(--line); color: var(--ink-2); display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--s3); }
@@ -160,7 +170,7 @@
   table { border-collapse: collapse; width: 100%; font-size: 14px; }
   th, td { padding: 10px var(--s3); text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
   th:first-child, td:first-child { padding-left: 0; }
-  th:last-child, td:last-child { padding-right: 0; }
+  th:last-child, td:last-child { padding-right: var(--s2); }
   th { font-size: 13px; font-weight: 500; color: var(--ink-2); background: var(--surface); position: sticky; top: 0; vertical-align: bottom; }
   th.wrap { white-space: normal; min-width: 92px; }
   td b { font-weight: 600; }
@@ -211,6 +221,7 @@
     .story { border-left: 0; border-top: 1px solid var(--line); }
     .story-text { min-height: 0; }
     .split, .split.wide-left { grid-template-columns: minmax(0, 1fr); }
+    .side { position: static; }
     .kpi-strip { grid-template-columns: 1fr 1fr; }
     .kpi-strip .kpi:nth-child(3) { border-left: 0; }
     .kpi-strip .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -345,7 +356,7 @@
         <p class="note" id="izsu-meta"></p>
       </div>
 
-      <div>
+      <div class="side" id="tr-side">
         <div class="panel">
           <div class="section-head"><h2>Hedefe inilirse ne kazanılır?</h2></div>
           <p id="impact-target">—</p>
@@ -430,7 +441,7 @@
 <footer>
   <p>HydraMetric, YokKota takımı, KodRota Ulusal Hackathon 2026. Hesaplar önceden yapılmıştır, ekran yalnızca sonuçları okur.
   Mevzuat: Su Kayıplarının Kontrolü Yönetmeliği (RG 08.05.2014/28994; değ. 31.08.2019/30874), Teknik Usuller Tebliği (RG 16.07.2015/29418),
-  Su Verimliliği Yönetmeliği (RG 27.12.2024/32765). Yarışma skoru: Vrachimis et al. 2022, doi:10.1061/(ASCE)WR.1943-5452.0001601.</p>
+  Su Verimliliği Yönetmeliği (RG 27.12.2024/32765). Yarışma sonuçları: Vrachimis vd., BattLeDIM ön baskısı, Zenodo 6641304, Tablo 4.</p>
 </footer>
 
 <script>
@@ -1019,8 +1030,8 @@ function renderIzuTable() {
     <th>Kayıp oranı</th><th class="num">Hedefe fark</th><th>Veri uyarısı</th></tr></thead>`;
   const body = rows.map((r) => {
     const flag = [];
-    if (r.quality_flag === "duplicate_row_2019_2020") flag.push("2019 ve 2020 aynı");
-    if (Array.isArray(r.balance_issues) && r.balance_issues.length) flag.push("kalemler tutmuyor");
+    if (r.quality_flag === "duplicate_row_2019_2020") flag.push(["Kopya satır", "2019 ve 2020 satırları birebir aynı"]);
+    if (Array.isArray(r.balance_issues) && r.balance_issues.length) flag.push(["Denge uyarısı", "Fiziki ve idari kaybın toplamı, toplam kayıpla tutmuyor"]);
     const gapCls = r.gap_to_25pct == null ? "" : (r.gap_to_25pct > 0 ? "bad" : "good");
     const barW = Math.max(0, Math.min(100, r.loss_pct == null ? 0 : r.loss_pct));
     const barCls = r.gap_to_25pct == null ? "" : (r.gap_to_25pct > 0 ? "" : "ok");
@@ -1031,7 +1042,7 @@ function renderIzuTable() {
       <td class="num">${fmtNum(r.loss_m3)}</td>
       <td class="bar-cell"><span class="bar-track"><span class="bar-fill ${barCls}" style="width:${barW}%"></span></span>${pctNum(r.loss_pct, 1)}</td>
       <td class="num ${gapCls}">${r.gap_to_25pct == null ? "—" : (r.gap_to_25pct > 0 ? "+" : "") + fmtNum(r.gap_to_25pct, 1)}</td>
-      <td>${flag.length ? `<span class="tag warn">${esc(flag.join(", "))}</span>` : '<span class="muted">—</span>'}</td>
+      <td>${flag.length ? flag.map(([t, why]) => `<span class="tag warn flag" title="${esc(why)}">${esc(t)}</span>`).join("") : '<span class="muted">—</span>'}</td>
     </tr>`;
   }).join("");
   $("izsu-table-wrap").innerHTML = `<table>${head}<tbody>${body}</tbody></table>`;
@@ -1104,9 +1115,9 @@ function renderImpact() {
     { l: "Kurtarılacak su", v: fmtNum(volume), s: over ? "m³, %25 hedefine inilirse" : "m³, zaten hedefte" },
     { l: "Enerji", v: fmtNum(energy), s: "kWh" },
     { l: "Karbon", v: fmtNum(co2, 1), s: "ton CO₂" },
-    { l: "Suyun değeri", v: fmtNum(value), s: "TL" },
+    { l: "Suyun değeri", v: fmtNum(value), s: "TL, varsayım, doğrulanmadı", cls: "dim" },
   ].map((k) => `<div class="kpi"><div class="k-label">${esc(k.l)}</div>
-      <div class="k-val">${esc(k.v)}</div><div class="k-sub">${esc(k.s)}</div></div>`).join("");
+      <div class="k-val ${k.cls || ""}">${esc(k.v)}</div><div class="k-sub">${esc(k.s)}</div></div>`).join("");
 }
 
 function renderReportControls() {
@@ -1204,6 +1215,14 @@ async function uploadCsv() {
   }
 }
 
+/* Sag sutun ekrandan uzunsa alt kenarindan yapisir; boylece hicbir bolumu erisilmez kalmaz. */
+function placeSide() {
+  const side = $("tr-side");
+  side.style.setProperty("--side-top", Math.min(96, window.innerHeight - side.offsetHeight - 24) + "px");
+}
+new ResizeObserver(placeSide).observe($("tr-side"));
+window.addEventListener("resize", placeSide);
+
 /* ---------------- wire events & start ---------------- */
 ["kwh-slider", "tl-slider"].forEach((id) => $(id).addEventListener("input", renderImpact));
 $("kwh-num").addEventListener("change", () => { $("kwh-slider").value = $("kwh-num").value; renderImpact(); });
@@ -1212,8 +1231,8 @@ $("report-btn").addEventListener("click", runReport);
 $("csv-btn").addEventListener("click", uploadCsv);
 
 getJSON("/api/health").then(() => {
-  $("status-pill").textContent = "Yerel, çevrimdışı";
-}).catch(() => { $("status-pill").textContent = "Sunucuya ulaşılamıyor"; });
+  $("status-pill").textContent = "Yerel, çevrimdışı"; $("status-pill").className = "up";
+}).catch(() => { $("status-pill").textContent = "Sunucuya ulaşılamıyor"; $("status-pill").className = "down"; });
 
 initMap();
 initTurkey();
