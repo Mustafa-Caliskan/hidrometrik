@@ -418,3 +418,11 @@ def test_report_generate_unknown_district_404_and_bad_body_422(tmp_data):
     assert r404.status_code == 404
     r422 = client.post("/api/report/generate", json={"foo": "bar"})
     assert r422.status_code == 422
+
+
+def test_simulate_leak_endpoint():
+    ok = client.post("/api/scada/simulate-leak", json={"pipe_id": "p12", "seed": 1})
+    assert ok.status_code == 200 and ok.json()["pipe_id"] == "p12"
+    assert client.post("/api/scada/simulate-leak", json={}).status_code == 200
+    for bad in ({"pipe_id": "yok"}, {"pipe_id": 5}, {"pipe_id": ["p12"]}, {"rate_m3h": 7}, {"rate_m3h": "x"}, {"layout": "z"}, {"layout": []}, {"seed": -1}):
+        assert client.post("/api/scada/simulate-leak", json=bad).status_code == 400
