@@ -10,18 +10,20 @@ Elinde birkaç basınç ölçeri olan belediye bunları **nereye takmalı**, gel
 | # | Görev | Öncelik | Durum | Çıktı |
 |---|---|---|---|---|
 | N1 | Nominal `L-TOWN.inp` üzerinde 905 borunun her birine sızıntı ekleyen simülasyon | P0 | Bitti: 10.254 koşu, geçersiz 0 | basınç düşüşü matrisi |
-| N2 | **Deney A:** 33 / 16 / 8 ölçer × rastgele / yalnız kapsama / kapsama + ayırt etme | P0 | Çalışıyor | JSON + grafik |
-| N3 | Bozulma testi: 1 ve 2 ölçer kaybı, gürültü eğrisi | P0 | Ölçer kaybı N2 ile koşuyor; eğri yapılacak | aynı JSON |
-| N4 | Gece penceresi (02:00–05:00) ile günlük ortalamanın kıyası | P0 | Yapılacak | tablo |
-| N5 | **Deney B (küçük sürüm):** 8 sabit ile 5 sabit + 3 gezici, 4 haftalık tur | P0 | Yapılacak | haftalık yerleşim listesi |
-| N6 | 4 adımlı harita demosunun verisi | P0 | Yapılacak | `demo-steps` JSON'u (alanlar Z0 sözleşmesine göre) |
-| N7 | Taşıma yolu ve bozulan ölçerde yeniden plan | P1 | Yapılacak | rota |
+| N2 | **Deney A:** 33 / 16 / 8 ölçer × rastgele / yalnız kapsama / kapsama + ayırt etme | P0 | Bitti | `osp_exp_a.json` |
+| N3 | Bozulma testi: 1 ve 2 ölçer kaybı, gürültü eğrisi | P0 | Bitti: 0 / 1 / 2 kayıpta 300 m isabet %19,2 / %16,5 / %14,3 | `osp_exp_a.json` |
+| N4 | Gece penceresi (02:00–05:00) ile günlük ortalamanın kıyası | P0 | Bitti: günlük ortalama daha iyi (%19,2'ye karşı %11,6) | `osp_exp_a.json` |
+| N5 | **Deney B (küçük sürüm):** 8 sabit ile 5 sabit + 3 gezici, 4 haftalık tur | P0 | Bitti: alarmsız tur 8 sabiti geçmedi (%30'a karşı %32); alarm sonrası taşıma %40 | `osp_exp_b.json` |
+| N6 | 4 adımlı harita demosunun verisi | P0 | Bitti | `demo_steps.json` |
+| N7 | Taşıma yolu ve bozulan ölçerde yeniden plan | P1 | Kapsamdan çıkarıldı (ana plan) | yok |
+
+N3 ve N4 sayıları: 8 ölçer, kapsama + ayırt etme, 6 m³/sa, 0,05 m gürültü, 1 günlük karar. N5 sayıları: 6 m³/sa, 4 hafta, 0,05 m kurulum hatası.
 
 Süre yetmezse kesme sırası: N7, sonra N3'ün gürültü eğrisi. N2, N5 ve N6 kalır. Teslim kapısı: 06:00.
 
 ## 3. Deney A kuralları
 - Yerleşim ve konum bulma yalnız **nominal modeli** görür. Sınav, pürüzlülük ve talebi ±%10 oynatılmış 3 ayrı modelde ve borunun rastgele noktasındaki sızıntılarla yapılır.
-- Rastgele yerleşim 200 kez denenir; ortalama ve %5–%95 bandı birlikte verilir.
+- Rastgele yerleşim 100 kez denendi; ortalama ve %10–%90 bandı birlikte verilir (plan 200 deneme ve %5–%95 idi).
 - Alarm eşiği, nominal modelin sızıntısız günlerinde günde %1 yanlış alarma göre ayarlanır. Oynatılmış modellerde çıkan gerçek yanlış alarm oranı da raporlanır.
 - Sonuç ne çıkarsa o raporlanır. Kapsama + ayırt etme önde çıkmazsa bu da yazılır.
 
@@ -47,4 +49,4 @@ Paralel süreçlerde geçici dosyalar çakışıyor ve **sonuçlar sessizce bozu
 - Tespit ile ayırt etmeyi birleştirmek yeni değil (ECOPS 2025); tek gezici ölçer de çalışılmış (Cholewa 2024). Çoklu gezici ölçer planı için dil: *"incelediğimiz çalışmalarda görmedik"*.
 
 ## 8. Önceki itirazlar
-v1'deki dört itiraz ana plana işlendi (`e612b63`): oyun çıktı, Deney B P0 oldu, 2019 cümlesi düzeldi, ECOPS'a atıf eklendi. Kalan tek iz: `README.md` raporlama maddesinde "sıfır halüsinasyon" ifadesi duruyor.
+v1'deki dört itiraz ana plana işlendi (`e612b63`): oyun çıktı, Deney B P0 oldu, 2019 cümlesi düzeldi, ECOPS'a atıf eklendi. `README.md` içindeki "sıfır halüsinasyon" ifadesi de kaldırıldı.
