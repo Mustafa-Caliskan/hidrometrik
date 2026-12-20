@@ -1,8 +1,10 @@
 {
   "meta": {
     "schema": "lorawan/v1",
+    "generated_at": "2026-12-20T04:13:02",
+    "git_commit": "ae14f41",
     "data_kind": "simulation",
-    "source": "src/ml/lorawan_sim.py; Semtech LoRa time-on-air formula; EU868 Regional Parameters; ETSI EN 300 220",
+    "source": "sentetik 5 dk ızgara; src/ml/lorawan_sim.py; Semtech LoRa time-on-air formula; EU868 Regional Parameters; ETSI EN 300 220",
     "stage": null,
     "assumptions": [
       "kayıp oranları (0/5/10/20 %) ve patlama uzunluğu (ort. 4 paket) varsayım",
