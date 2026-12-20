@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/hydra-uygulama-ikonu.svg">
 <title>HidroMetrik — Yeşil Rota · SKA 11</title>
 <style>
   :root {
@@ -41,7 +41,8 @@
     position: sticky; top: 0; z-index: 20;
   }
   .brand { display: flex; align-items: center; gap: 14px; min-width: 300px; }
-  .brand-logo { height: 46px; width: auto; display: block; flex: none; }
+  .brand-logo { height: 54px; width: auto; display: block; flex: none; }
+  #izsu-meta, #iski-meta, #bench-meta, #avg-meta { white-space: normal; overflow-wrap: anywhere; text-align: left; }
   .brand-sub {
     margin: 0; font-size: 11.5px; opacity: .84; line-height: 1.35;
     border-left: 1px solid rgba(255,255,255,.22); padding-left: 12px;
@@ -194,7 +195,7 @@
 
 <header class="topbar">
   <div class="brand">
-    <img class="brand-logo" src="/assets/logo-dark.svg" alt="HidroMetrik" height="46" width="197">
+    <img class="brand-logo" src="/assets/hydra-yatay-koyu-zemin.svg" alt="HYDRA — HidroMetrik" height="54" width="77">
     <h1 class="sr-only">HidroMetrik</h1>
     <p class="brand-sub">Yeşil Rota · BM SKA 11<br>on-prem, salt-okur karar destek</p>
   </div>
@@ -259,6 +260,7 @@
             <svg id="cusum-svg" viewBox="0 0 620 190" role="img" aria-label="CUSUM grafiği"></svg>
             <div id="cusum-empty" class="placeholder" style="display:none">CUSUM serisi bu demoda yok.</div>
           </div>
+          <p class="note" id="cusum-note" style="display:none"></p>
         </div>
 
         <div class="card" id="failure-card" style="display:none">
@@ -333,8 +335,8 @@
             <div class="row">
               <div class="slider-row">
                 <label for="tl-slider">Su değeri (TL/m³)</label>
-                <input id="tl-num" type="number" step="0.5" min="0" max="200" value="26.9">
-                <input id="tl-slider" type="range" min="5" max="60" step="0.5" value="26.9">
+                <input id="tl-num" type="number" step="0.1" min="0" max="200" value="26.9">
+                <input id="tl-slider" type="range" min="5" max="60" step="0.1" value="26.9">
                 <span class="mini" id="tl-tag"></span>
               </div>
             </div>
@@ -342,8 +344,9 @@
           <div class="kpi-grid" style="margin-top:10px" id="impact-kpis"></div>
           <p class="note">
             Kurtarılacak su = sistem girişi × (kayıp % − 25)/100 · Enerji = su × kWh/m³ ·
-            CO₂ = enerji × 0,427 t/MWh (ETKB 2024) · Değer = su × su değeri.
-            Varsayılan kWh/m³ 0,46 (Min et al. 2024, doi:10.3390/w16172473); su değeri KASKİ 2024 örneği ~26,9 TL/m³.
+            CO₂ = enerji × 0,474 tCO2/MWh (ETKB 2022, dağıtım hattından bağlı tüketim noktası) · Değer = su × su değeri.
+            Varsayılan kWh/m³ 0,46: İncheon (Kore) örneği, yalnız içme suyu (Min et al. 2024, doi:10.3390/w16172473);
+            su değeri 26,9 TL/m³: KASKİ 2024 örneği, <b>DY — doğrulanamadı</b>.
             Bu bir üst-sınır potansiyeldir; sahada ölçülecek.
           </p>
         </div>
@@ -756,7 +759,12 @@ function renderStep(i) {
 function renderCusum() {
   const csvg = $("cusum-svg");
   const cempty = $("cusum-empty");
+  const cnote = $("cusum-note");
   const cs = state.demo && state.demo.cusum_series;
+  if (cnote) {
+    if (cs && cs.note) { cnote.style.display = "block"; cnote.textContent = "Not: " + cs.note; }
+    else { cnote.style.display = "none"; cnote.textContent = ""; }
+  }
   if (!cs || !Array.isArray(cs.values) || !cs.values.length) {
     if (csvg) csvg.style.display = "none";
     if (cempty) { cempty.style.display = "block"; cempty.textContent = "CUSUM serisi bu demoda yok."; }
@@ -933,6 +941,7 @@ async function initMap() {
     $("step-extra").innerHTML = "";
     const csvg = $("cusum-svg"); if (csvg) csvg.style.display = "none";
     const cemp = $("cusum-empty"); if (cemp) { cemp.style.display = "block"; cemp.textContent = "CUSUM serisi için demo verisi bekleniyor."; }
+    const cnote = $("cusum-note"); if (cnote) cnote.style.display = "none";
     $("cusum-label").textContent = "—";
     const avgCard = $("avg-card"); if (avgCard) avgCard.style.display = "none";
   }
@@ -981,9 +990,10 @@ function renderIzu() {
     renderIzuTable();
     renderImpact();
   };
-  $("izsu-meta").textContent = data.meta ? `${data.meta.source || ""}`.slice(0, 70) : "";
+  $("izsu-meta").textContent = data.meta ? [data.meta.schema, data.meta.source].filter(Boolean).join(" · ") : "";
   renderIzuTable();
   renderReportControls();
+  renderImpact();
 }
 
 function renderIzuTable() {
@@ -1062,8 +1072,8 @@ function renderImpact() {
   const tl = Number($("tl-slider").value);
   $("kwh-num").value = kwh.toFixed(2);
   $("tl-num").value = tl.toFixed(1);
-  $("kwh-tag").textContent = "varsayım · Min et al. 2024";
-  $("tl-tag").textContent = "varsayım · KASKİ 2024 örneği";
+  $("kwh-tag").textContent = "varsayım · 0,46 İncheon (Kore) örneği (Min et al. 2024)";
+  $("tl-tag").textContent = "varsayım · DY — KASKİ 2024 örneği doğrulanamadı";
   if (!row) {
     $("impact-target").textContent = "Bir ilçe satırı seçin.";
     $("impact-kpis").innerHTML = "";
@@ -1074,7 +1084,7 @@ function renderImpact() {
   const over = gap != null && gap > 0 && sysIn != null;
   const volume = over ? sysIn * gap / 100 : 0;
   const energy = volume * kwh;
-  const co2 = energy / 1000 * 0.427; // tCO2e (0.427 tCO2/MWh, ETKB 2024)
+  const co2 = energy / 1000 * 0.474; // tCO2e (0.474 tCO2/MWh, ETKB 2022 — dağıtım hattından bağlı tüketim noktası)
   const value = volume * tl;
   $("impact-target").innerHTML = over
     ? `<b>${esc(row.district)} (${state.izsuYear})</b>: kayıp ${pctNum(row.loss_pct, 1)}, hedefin <b class="bad">+${fmtNum(gap, 1)} puan</b> üstünde. Sistem girişi ${fmtNum(sysIn)} m³.`
@@ -1082,7 +1092,7 @@ function renderImpact() {
   $("impact-kpis").innerHTML = [
     { l: "Kurtarılacak su (m³)", v: fmtNum(volume), s: over ? "hedefe ≤ %25" : "hedef içinde" },
     { l: "Enerji (kWh)", v: fmtNum(energy), s: `× ${fmtNum(kwh, 2)} kWh/m³` },
-    { l: "CO₂ (t)", v: fmtNum(co2, 1), s: "× 0,427 t/MWh" },
+    { l: "CO₂ (t)", v: fmtNum(co2, 1), s: "× 0,474 tCO2/MWh (ETKB 2022)" },
     { l: "Ekonomik değer (TL)", v: fmtNum(value), s: `× ${fmtNum(tl, 1)} TL/m³` },
   ].map((k) => `<div class="kpi"><div class="k-label">${esc(k.l)}</div>
       <div class="k-val">${esc(k.v)}</div><div class="k-sub">${esc(k.s)}</div></div>`).join("");
@@ -1132,7 +1142,7 @@ async function runReport() {
 function renderIski() {
   const data = state.iski;
   const m = data.metrics || {};
-  $("iski-meta").textContent = data.meta ? `${data.meta.schema || ""} · ${data.meta.source || ""}`.slice(0, 80) : "";
+  $("iski-meta").textContent = data.meta ? [data.meta.schema, data.meta.source].filter(Boolean).join(" · ") : "";
   const rows = (data.mahalleler || []).slice().sort((a, b) => (b.faults_per_1000_buildings || 0) - (a.faults_per_1000_buildings || 0)).slice(0, 12);
   const head = `<thead><tr><th>Mahalle</th><th>İlçe</th><th class="num">Bina</th><th class="num">Arıza</th>
     <th class="num">Arıza / 1.000 bina</th><th class="num">Tahmin (Ridge)</th><th class="num">Geçen yılın aynısı</th>
@@ -1198,6 +1208,7 @@ getJSON("/api/health").then((h) => {
 }).catch(() => { $("status-pill").textContent = "API bağlantısı yok"; });
 
 initMap();
+initTurkey();
 </script>
 </body>
 </html>
