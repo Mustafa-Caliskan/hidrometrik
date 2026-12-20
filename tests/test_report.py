@@ -47,7 +47,7 @@ def test_extract_skips_identifiers_and_headings():
 def test_build_input_contract_fields(inp):
     assert next(iter(inp)) == "meta"
     assert inp["municipality"] == "Kınık (İZSU verisi)"
-    assert inp["ek4_status"] == "DY"
+    assert inp["ek4_status"] == "D"
     assert inp["numbers"]["prev_loss_pct"] == 56.5
     assert inp["field_order"] == FIELD
     with pytest.raises(KeyError):
@@ -60,13 +60,15 @@ def test_template_passes_number_check(inp):
     assert out["numbers_checked"] is True and out["unverified_numbers"] == []
     assert "%55,7" in out["text"] and "1.264.525 m³" in out["text"]
     assert "30,7 puan" in out["text"] and "p257, p261, p430" in out["text"]
-    assert "Ek-4 formatında değildir" in out["text"]
+    assert "bu ilçe bu kriteri karşılamıyor" in out["text"]
+    assert "envanter formlarının yerine geçmez" in out["text"]
 
 
 def test_template_below_target_and_quality_notes():
     data = izsu_fixture()
     below = report.generate(report.build_input(data, "ÇEŞME", 2023))
     assert "altında (5,3 puan)" in below["text"] and below["numbers_checked"]
+    assert "bu ilçe bu kriteri karşılıyor" in below["text"]
     urla = report.generate(report.build_input(data, "URLA", 2021))
     assert "birebir aynı" in urla["text"]
     assert "1.836.858 m³" in urla["text"] and "toplamı toplam kayıpla tutmuyor" in urla["text"]
@@ -97,3 +99,9 @@ def test_ollama_down_falls_back_to_template(inp):
     out = report.generate(inp, use_ollama=True, llm=down)
     assert out["generator"] == "template"
     assert out["fallback_reason"] == "Ollama kullanılamadı: URLError"
+
+
+def test_unverified_ek4_status_is_stated(inp):
+    inp["ek4_status"] = "DY"
+    out = report.generate(inp)
+    assert "Ek-4) bu rapor için doğrulanmadı" in out["text"] and out["numbers_checked"]

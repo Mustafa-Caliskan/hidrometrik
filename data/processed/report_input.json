@@ -1,8 +1,8 @@
 {
   "meta": {
     "schema": "report_input/v1",
-    "generated_at": "2026-12-20T03:50:04",
-    "git_commit": "2b859c7",
+    "generated_at": "2026-12-20T04:02:47",
+    "git_commit": "0986305",
     "data_kind": "open_data",
     "source": "turkey_izsu.json (KINIK 2023)",
     "stage": null,
@@ -29,7 +29,7 @@
   "balance_issues": [
     "loss=physical+apparent"
   ],
-  "ek4_status": "DY",
+  "ek4_status": "D",
   "field_order": {
     "alarm_id": "A-017",
     "pipe_ids": [

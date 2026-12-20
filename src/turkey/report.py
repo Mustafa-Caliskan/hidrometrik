@@ -147,7 +147,7 @@ def load_izsu(path: Path | None = None) -> dict:
 
 
 def build_input(izsu: dict, district: str, year: int, field_order: dict | None = None,
-                ek4_status: str = "DY") -> dict:
+                ek4_status: str = "D") -> dict:
     rows = {(r["district"], r["year"]): r for r in izsu["districts"]}
     key = (district.strip().upper(), int(year))
     match = next((r for (d, y), r in rows.items() if d.upper() == key[0] and y == key[1]), None)
@@ -241,9 +241,17 @@ def render_template(inp: dict) -> str:
         lines.append("")
 
     lines.append("Not")
-    if inp.get("ek4_status") == "DY":
-        lines.append("Yeşil Belge Ek-4 başvuru alanları henüz doğrulanmadı; "
-                     "bu rapor Ek-4 formatında değildir, ön bilgi amaçlıdır.")
+    if inp.get("ek4_status") == "D":
+        met = n.get("loss_pct") is not None and n["loss_pct"] <= TARGET_LOSS_PCT
+        lines.append(f"Su Verimliliği Yönetmeliği Ek-4'teki ilk Yeşil Su Verimliliği Belgesi "
+                     f"kriteri, büyükşehir ve il belediyeleri için kayıp oranının en fazla "
+                     f"%{int(TARGET_LOSS_PCT)} olmasıdır; bu ilçe bu kriteri "
+                     f"{'karşılıyor' if met else 'karşılamıyor'}.")
+    else:
+        lines.append("Yeşil Su Verimliliği Belgesi kriterleri (Ek-4) bu rapor için "
+                     "doğrulanmadı.")
+    lines.append("Bu rapor Bakanlığa gönderilen su kayıpları yıllık raporu ve envanter "
+                 "formlarının yerine geçmez; ön bilgi amaçlıdır.")
     lines.append("Rakamlar İZSU açık verisinden otomatik alınmıştır; metindeki her sayı "
                  "kaynak veriyle karşılaştırılmıştır.")
     return "\n".join(lines)
@@ -259,7 +267,10 @@ def _ollama_prompt(inp: dict) -> str:
         "YALNIZCA aşağıdaki JSON'daki sayıları kullan; yeni sayı, tahmin ya da yüzde uydurma. "
         "Sayıları Türkçe biçimde yaz (1.264.525; %46,3). Başlıklar: Su dengesi, "
         f"{TARGET_YEAR} hedefi (%{int(TARGET_LOSS_PCT)}), Veri kalitesi, Saha iş emri (varsa), Not. "
-        "ek4_status 'DY' ise raporun Ek-4 formatında olmadığını belirt.\n\n"
+        "Not bölümünde: Su Verimliliği Yönetmeliği Ek-4'teki ilk Yeşil Belge kriteri "
+        f"büyükşehir ve il belediyeleri için kayıp oranının en fazla %{int(TARGET_LOSS_PCT)} "
+        "olmasıdır; ilçenin bunu karşılayıp karşılamadığını yaz. Raporun Bakanlığa giden "
+        "su kayıpları yıllık raporu ve envanter formlarının yerine geçmediğini belirt.\n\n"
         + json.dumps(payload, ensure_ascii=False)
     )
 
