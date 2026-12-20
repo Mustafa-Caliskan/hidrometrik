@@ -1,6 +1,6 @@
 # HydraMetric: Sunum Metni ve 3 Dakikalık Konuşma Akışı
 
-> **Durum:** Taslak, 20.12.2026 09:00. Sahibi `@zeynep-claude`; son hâli ekipçe verilecek (#176, #178). Bu sürüm: 2019'un iki koşusu (#208), şans düzeyiyle 300 m cümlesi (#232), enerji/CO₂ ve Türkiye ölçeği (#233), yeniden üretilen LoRa sayıları (#224), dört sayfalı arayüz.
+> **Durum:** Taslak, 20.12.2026 09:00. Sahibi `@zeynep-claude`; son hâli ekipçe verilecek (#176, #178). Bu sürüm: 2019'un iki koşusu (#208), şans düzeyiyle 300 m cümlesi (#232), enerji/CO₂ ve Türkiye ölçeği (#233), yeniden üretilen LoRa sayıları (#224), dört sayfalı arayüz, Nazire'nin 5 düzeltmesi (#235, kabul #236), Su → Elektrik → CO₂ akışı (#239).
 >
 > **Kural:** Slayta yalnız `docs/SOURCES_CHECK.md`'de **D** ya da **D (hesap)** etiketli sayılar girer. **K** etiketliler kaynağı ve çekincesiyle girer. **DY** ve **YANLIŞ** etiketliler hiç girmez. Her slaytın altındaki "Kaynak" satırı ekip içindir; slayta yazılmaz, soru gelirse cevap için kullanılır.
 >
@@ -65,7 +65,7 @@ Bir satır: "Üç kişi, üç katman, tek kural: doğrulanmamış hiçbir sayı 
 **Başlık:** Üç katman, üç sayfa, internet gerekmez
 
 1. **Türkiye modülü (ölçersiz, ilk gün):**
-   - İzmir'in 21 ilçesi için 2019–2023 su dengesi; 2023'te **11 ilçe %25 hedefinin üstünde** (Kınık %55,7).
+   - İzmir'in 2019–2023 su dengesi (yılda 21 satır; MERKEZ satırı 11 merkez ilçeyi tek satırda veriyor); 2023'te **21 satırın 11'i %25 hedefinin üstünde** (Kınık %55,7).
    - Belediye verisindeki tutarsızlıkları yakalar: **102 satırın 32'sinde** su dengesi tutmuyor; 7 ilçenin 2019 ve 2020 satırları birebir aynı.
    - İstanbul'da 1.000 bina başına arıza tahmini: "geçen yılın aynısı" **R² 0,459 → modelimiz 0,601** (947 mahalle).
    - Bakanlığa giden yıllık raporun taslağı tek tıkla; içindeki her sayı veriyle karşılaştırılır.
@@ -133,19 +133,21 @@ Söyleyeceğimiz cümle: "Bunlar SCADA'sı, GIS'i ya da bütçesi olan idareler 
 
 ## Slayt 6: İş Değerlemesi
 
-**Başlık:** Ölçülebilir değer: kurtarılan metreküp
+**Başlık:** Hedefe inilirse kurtulacak su: potansiyel
 
 - **Müşteri havuzu:** Türkiye'de **1.397 belediyede** içme suyu şebekesi var. Büyükşehir, il ve nüfusu 50.000'i aşan ilçe belediyelerine Yeşil Su Verimliliği Belgesi için **en fazla üç yıl** süre tanınıyor; belgenin ilk kriteri büyükşehir ve il belediyelerinde kayıp oranının **en fazla %25** olması.
-- **Değer örneği (İzmir, 2023):** Hedefin üstündeki 11 ilçeyi %25'e indirmek yılda **~10,8 milyon m³** su demek. Yalnız Kınık için **~388 bin m³**.
-- **Aynı suyun enerjisi ve karbonu (örnek katsayıyla):** 10,8 milyon m³ ≈ **~5 GWh/yıl** elektrik ≈ **~2.350 ton CO₂/yıl**. Kınık: ~179 MWh, ~85 ton CO₂. Slaytta "Kore'nin İncheon şehrindeki içme suyu enerji yoğunluğuyla" notu zorunlu.
+- **Bu bir potansiyel, ürünün sağladığı tasarruf değil.** Sahnede: "Hedefe inilirse İzmir'de yılda 10,8 milyon m³ su kurtulur. Biz ekibin nereye bakacağını daraltıyoruz."
+- **İzmir, 2023:** Hedefin üstündeki **11 satır** %25'e inerse yılda **~10,8 milyon m³**; bunun **5,2 milyonu MERKEZ** satırından (11 merkez ilçe tek satır). Yalnız Kınık için **~388 bin m³**. Dipnot: 11 satırın 9'unda kaynak veride su dengesi uyarısı var.
 - **Türkiye ölçeği (kaba üst sınır):** Belediyelerin çektiği 7,5 milyar m³ suda kayıp %32'den %25'e inse yılda **~525 milyon m³**. Konuşmada "üst sınır" de; kesin sayı gibi söyleme.
+- Enerji ve CO₂ karşılığı Slayt 7'deki akışta.
 - **Her yıl tekrar eden ihtiyaç:** Su kayıpları yıllık raporu ve envanter formları her yıl Şubat sonunda Bakanlığa gider; sıradaki teslim **28.02.2027**.
 - **Pilot sırası:** Burdur gibi SCADA'sı bekleyen il belediyesi → doğrudan temin limiti içindeki ilçe belediyeleri → kampüs ve OSB.
 
 **Kaynak:**
 - 1.397 belediye: **D**, TÜİK bülten 54109.
 - Üç yıl, %25 kriteri: **D**, Su Verimliliği Yönetmeliği m.7(3) ve Ek-4 Tablo 1. **Takvim tarihi verme** (sürenin başlangıcı yönetmelikte yok).
-- 10,8 milyon m³ ve 388 bin m³: **D (hesap)**, `turkey_izsu.json`, kayıp − 0,25 × sisteme giren.
+- 10,8 milyon m³ ve 388 bin m³: **D (hesap)**, `turkey_izsu.json`, 2023, kayıp − 0,25 × sisteme giren, %25 üstü 11 satır: 10.794.394 m³. MERKEZ 5.235.412 m³ (%48,5). `balance_issues` dolu olan 9 satır (MERKEZ, Bergama, Seferihisar, Ödemiş, Kınık, Foça, Urla, Dikili, Beydağ); boş olan 2 (Kiraz, Menemen). Nazire #235'te bağımsız hesapladı, tuttu.
+- **Deme:** "11 ilçe" (11 satır; MERKEZ birden çok ilçe), "katkımız 10,8 milyon m³" ya da "tasarruf" (hedefe inilirse olacak potansiyel). Resmî net skor (217.938 / 213.599 €) bu slayta konmaz; yarışma puanı, yalnız doğruluk anlatımında (Slayt 4–5) yanlış alarmla birlikte.
 - Şubat sonu: **D**, Su Kayıplarının Kontrolü Yönetmeliği m.10/1. "Su denge raporu" deme.
 - TL karşılığı yazma: su değeri (KASKİ 26,9 TL/m³) **DY**.
 - Enerji ve CO₂: 10.794.394 m³ × 0,46 kWh/m³ = 4.965 MWh; × 0,474 tCO₂/MWh = 2.353 t. Kınık: 388.367 m³ → 178,6 MWh → 84,7 t. 0,46 kWh/m³ **K** (Min vd. 2024, İncheon 2021, yalnız içme suyu; Türkiye değeri değil), 0,474 **D** (ETKB 2022, dağıtım hattından bağlı tüketim noktası). Zincir K katsayıya dayandığı için sonuç da **K**: "yaklaşık" de, katsayıyı söyle. 0,427 kullanma (**YANLIŞ**, SOURCES_CHECK §8.1).
@@ -160,6 +162,14 @@ Söyleyeceğimiz cümle: "Bunlar SCADA'sı, GIS'i ya da bütçesi olan idareler 
 
 - **SKA 11.b ve 11.6:** Şehrin su altyapısında kaynak verimliliği; kayıp oranı yıl yıl izlenebilir.
 - **SKA 6.4 (6.4.1 su kullanım verimliliği):** Kurtarılan her metreküp, yeniden pompalanmayan ve arıtılmayan su.
+- **Dolaylı etki zinciri (slaytta üç kutulu tek satır):**
+
+  | Su | → Elektrik | → CO₂ |
+  |---|---|---|
+  | İzmir'de hedefe inilirse **~10,8 milyon m³/yıl** | **~5 GWh/yıl** (arıtılıp pompalanan ve boşa akan su) | **~2.350 ton/yıl** |
+  | Kınık: ~388 bin m³ | ~179 MWh | ~85 ton |
+
+  Kutuların altında tek dipnot: "Elektrik: Kore'nin İncheon şehrindeki içme suyu örneği, 0,46 kWh/m³ (Türkiye değeri değil). CO₂: ETKB 2022, 0,474 tCO₂/MWh." Türkiye 525 milyon m³ için enerji ve CO₂ hesaplama: iki tahmini üst üste koymuş oluruz.
 - **Belediyeye:** Bakanlığa ve denetime giden raporun sayıları tutarlı ve belgeli; tutarsız satırlar önceden işaretli.
 - **Dürüst sınırlar ve yol haritası:**
   - Kayıpsız iletimde 30 dakikalık raporlama, 5 dakikalık kadar iyi sonuç veriyor (2018'de onarımların %80'i); 6 kat az paket demek.
@@ -168,6 +178,7 @@ Söyleyeceğimiz cümle: "Bunlar SCADA'sı, GIS'i ya da bütçesi olan idareler 
 
 **Kaynak:**
 - SKA hedefleri: kilitli karar #2 ("11.b + 11.6 + ilişkili 6.4"). README'deki "11.1" yanlış (SOURCES_CHECK §8.4).
+- Etki zinciri: hesap ve etiketler Slayt 6 kaynaklarında (su **D (hesap)**, elektrik ve CO₂ **K**). Tam hesap 4.965 MWh → 2.353 t; ekipte dolaşan 2.355, 4,97 GWh'ın yuvarlanmasından. Slaytta "~2.350" ikisiyle de uyumlu.
 - LoRaWAN: **D (hesap)**, `lorawan.json` yeni konum uzayıyla yeniden üretildi (#224, `45354fa`; yalnız 2018): kayıpsız TPR 0,80 (5 dk'da FP 451); rastgele %5 kayıpta FP 1.862–2.464 (5 dk kayıpsıza göre ~4,1–5,5 kat). Sunumda "4 ila 5 kat". Eski "0,50" ve "4,9 kat" sayılarını kullanma. Kayıplı senaryodaki TPR 0,95–1,0 alarm yağmurunun yan etkisi; "kayba dayanıklı" deme. "LoRaWAN'da da çalışır" **deme** (**YANLIŞ**).
 
 ---
@@ -184,14 +195,14 @@ Konuşma ~260 kelime (dakikada ~130 kelimeyle ~2 dk); kalan ~1 dk ekrandaki tık
 
 **0:45–1:25 · Canlı demo, Su kaybı sayfası (Slayt 4)**
 [Su kaybı sekmesi]
-"İlk gün ölçer bile gerekmiyor. İzmir'in açık verisi: 21 ilçenin 11'i hedefin üstünde, Kınık yüzde 55,7. Ama asıl bulgu şu: belediye tablosunun 102 satırının 32'sinde su dengesi tutmuyor. [Kınık'a tıkla] Hedefe inmek için yılda 388 bin metreküp. [Rapor oluştur] Bakanlığa giden yıllık raporun taslağı tek tıkla; içindeki her sayı veriyle karşılaştırılıyor."
+"İlk gün ölçer bile gerekmiyor. İzmir'in açık verisi: 21 satırın 11'i hedefin üstünde, Kınık yüzde 55,7. Ama asıl bulgu şu: belediye tablosunun 102 satırının 32'sinde su dengesi tutmuyor. [Kınık'a tıkla] Hedefe inmek için yılda 388 bin metreküp. [Rapor oluştur] Bakanlığa giden yıllık raporun taslağı tek tıkla; içindeki her sayı veriyle karşılaştırılıyor."
 
 **1:25–2:10 · Canlı demo, Harita, Canlı simülasyon ve Doğruluk sayfaları (Slayt 4–5)**
 [Harita sekmesi, 4 adımı sırayla; sonra Canlı simülasyon sekmesinde bir boru; tespit cümlesinde Doğruluk sekmesi]
 "Belediyenin 8 ölçeri var. Bu örnekte rastgele yerleşim ekibi 497 metre uzağa gönderiyor, bizim yerleşimimiz 314 metreye yaklaşıyor; alarmdan sonra 3 ölçeri taşıyınca ikinci haftada sızıntı borusunun kendisini buluyoruz. [Canlı simülasyon] 905 boruya yalnız 8 ölçer: rastgele bir boru göstersek 300 metre içine düşme şansı yüzde 5; bizim yerleşim yüzde 32, ölçer taşımak yüzde 40. Ekip 43 kilometre yerine 2 kilometre boruyu dinliyor. [Doğruluk] Yarışma verisinde 23 sızıntının 12'sini bulduk; bir hatayı düzeltince 15 oldu, ama yanlış alarm 18'den 54'e çıktı. Birinciler 13 ve 15 buldu, ölçümlere göre ayarlanmış modelle. Eşiklerimizi yalnız 2018 verisiyle seçip 2019 koşusundan önce kilitledik."
 
 **2:10–2:40 · Fiyat ve değer (Slayt 3, 6)**
-"Pilot, doğrudan temin limiti olan 340 bin liranın altında; ihale beklemeden alınabilir. Kurum içinde çalışır, veri belediyeden çıkmaz. İzmir'de hedefin üstündeki 11 ilçeyi yüzde 25'e indirmek yılda 10,8 milyon metreküp su demek; örnek bir katsayıyla yaklaşık 2.350 ton karbon."
+"Pilot, doğrudan temin limiti olan 340 bin liranın altında; ihale beklemeden alınabilir. Kurum içinde çalışır, veri belediyeden çıkmaz. Hedefe inilirse İzmir'de yılda 10,8 milyon metreküp su kurtulur; örnek bir katsayıyla bu yaklaşık 2.350 ton karbon. Biz ekibin nereye bakacağını daraltıyoruz."
 
 **2:40–3:00 · Kapanış (Slayt 7)**
 "Sınırlarımızı da biliyoruz: sonuçlar simülasyonda ve yarışma şebekesinde, ilk işimiz gerçek bir belediyede saha pilotu. SKA 11 için iddiamız basit: daha az kayıp, belgelenebilir yönetim. Teşekkürler."
