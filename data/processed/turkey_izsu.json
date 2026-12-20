@@ -1,0 +1,1744 @@
+{
+  "meta": {
+    "schema": "turkey_izsu/v1",
+    "generated_at": "2026-12-20T03:45:35",
+    "git_commit": "55438e6",
+    "data_kind": "open_data",
+    "source": "İzmir Açık Veri — İZSU Su Kayıpları Yıllık Raporları (su-kayiplari.xlsx, 2019-2023)",
+    "stage": null,
+    "assumptions": [
+      "loss_pct = SU_KAYIPLARI / SISTEME_GIREN_SU_MIKTARI × 100",
+      "gap_to_25pct = loss_pct − 25 (pozitif: hedefin üstünde)",
+      "2019-2020 birebir aynı satırlar silinmedi, bayraklandı",
+      "SEFERİHİSAR-MENDERES 2022'den itibaren ayrı satır; kaynaktaki gibi bırakıldı"
+    ]
+  },
+  "target_loss_pct": 25.0,
+  "districts": [
+    {
+      "district": "ALİAĞA",
+      "year": 2019,
+      "system_input_m3": 4461680,
+      "revenue_m3": 3236133,
+      "unbilled_authorized_m3": 49304,
+      "loss_m3": 1176243,
+      "loss_pct": 26.36,
+      "physical_m3": 1167899,
+      "apparent_m3": 8344,
+      "gap_to_25pct": 1.36,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "BAYINDIR",
+      "year": 2019,
+      "system_input_m3": 1103760,
+      "revenue_m3": 748817,
+      "unbilled_authorized_m3": 51642,
+      "loss_m3": 303301,
+      "loss_pct": 27.48,
+      "physical_m3": 291643,
+      "apparent_m3": 11658,
+      "gap_to_25pct": 2.48,
+      "quality_flag": "duplicate_row_2019_2020",
+      "balance_issues": []
+    },
+    {
+      "district": "BERGAMA",
+      "year": 2019,
+      "system_input_m3": 6003932,
+      "revenue_m3": 2981239,
+      "unbilled_authorized_m3": 51443,
+      "loss_m3": 2971250,
+      "loss_pct": 49.49,
+      "physical_m3": 2969450,
+      "apparent_m3": 1800,
+      "gap_to_25pct": 24.49,
+      "quality_flag": "duplicate_row_2019_2020",
+      "balance_issues": []
+    },
+    {
+      "district": "BEYDAĞ",
+      "year": 2019,
+      "system_input_m3": 566112,
+      "revenue_m3": 269404,
+      "unbilled_authorized_m3": 41674,
+      "loss_m3": 255034,
+      "loss_pct": 45.05,
+      "physical_m3": 254937,
+      "apparent_m3": 97,
+      "gap_to_25pct": 20.05,
+      "quality_flag": "duplicate_row_2019_2020",
+      "balance_issues": []
+    },
+    {
+      "district": "DİKİLİ",
+      "year": 2019,
+      "system_input_m3": 2098515,
+      "revenue_m3": 1298167,
+      "unbilled_authorized_m3": 1479,
+      "loss_m3": 798869,
+      "loss_pct": 38.07,
+      "physical_m3": 797369,
+      "apparent_m3": 1500,
+      "gap_to_25pct": 13.07,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "FOÇA",
+      "year": 2019,
+      "system_input_m3": 6327585,
+      "revenue_m3": 2625489,
+      "unbilled_authorized_m3": 55181,
+      "loss_m3": 3646916,
+      "loss_pct": 57.64,
+      "physical_m3": 3612756,
+      "apparent_m3": 34160,
+      "gap_to_25pct": 32.64,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "KARABURUN",
+      "year": 2019,
+      "system_input_m3": 1323098,
+      "revenue_m3": 988842,
+      "unbilled_authorized_m3": 4861,
+      "loss_m3": 327566,
+      "loss_pct": 24.76,
+      "physical_m3": 325737,
+      "apparent_m3": 1829,
+      "gap_to_25pct": -0.24,
+      "quality_flag": "duplicate_row_2019_2020",
+      "balance_issues": [
+        {
+          "identity": "authorized=billed+unbilled",
+          "gap_m3": 1829.0
+        },
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 1529.0
+        }
+      ]
+    },
+    {
+      "district": "KEMALPAŞA",
+      "year": 2019,
+      "system_input_m3": 3876216,
+      "revenue_m3": 2924372,
+      "unbilled_authorized_m3": 45292,
+      "loss_m3": 906552,
+      "loss_pct": 23.39,
+      "physical_m3": 906274,
+      "apparent_m3": 278,
+      "gap_to_25pct": -1.61,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "KINIK",
+      "year": 2019,
+      "system_input_m3": 1305962,
+      "revenue_m3": 538043,
+      "unbilled_authorized_m3": 9790,
+      "loss_m3": 758129,
+      "loss_pct": 58.05,
+      "physical_m3": 756629,
+      "apparent_m3": 1500,
+      "gap_to_25pct": 33.05,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "KİRAZ",
+      "year": 2019,
+      "system_input_m3": 1162890,
+      "revenue_m3": 491202,
+      "unbilled_authorized_m3": 100000,
+      "loss_m3": 571688,
+      "loss_pct": 49.16,
+      "physical_m3": 571407,
+      "apparent_m3": 281,
+      "gap_to_25pct": 24.16,
+      "quality_flag": "duplicate_row_2019_2020",
+      "balance_issues": []
+    },
+    {
+      "district": "MENDERES",
+      "year": 2019,
+      "system_input_m3": 2152457,
+      "revenue_m3": 1811021,
+      "unbilled_authorized_m3": 10631,
+      "loss_m3": 330805,
+      "loss_pct": 15.37,
+      "physical_m3": 330805,
+      "apparent_m3": 0,
+      "gap_to_25pct": -9.63,
+      "quality_flag": "duplicate_row_2019_2020",
+      "balance_issues": []
+    },
+    {
+      "district": "MENEMEN",
+      "year": 2019,
+      "system_input_m3": 4479665,
+      "revenue_m3": 3051017,
+      "unbilled_authorized_m3": 276120,
+      "loss_m3": 1152528,
+      "loss_pct": 25.73,
+      "physical_m3": 1146328,
+      "apparent_m3": 6200,
+      "gap_to_25pct": 0.73,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "MERKEZ",
+      "year": 2019,
+      "system_input_m3": 219560296,
+      "revenue_m3": 152410192,
+      "unbilled_authorized_m3": 3840708,
+      "loss_m3": 63309396,
+      "loss_pct": 28.83,
+      "physical_m3": 63309396,
+      "apparent_m3": 0,
+      "gap_to_25pct": 3.83,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "SEFERİHİSAR",
+      "year": 2019,
+      "system_input_m3": 6241780,
+      "revenue_m3": 3464500,
+      "unbilled_authorized_m3": 56300,
+      "loss_m3": 2720980,
+      "loss_pct": 43.59,
+      "physical_m3": 2716910,
+      "apparent_m3": 4070,
+      "gap_to_25pct": 18.59,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "SELÇUK",
+      "year": 2019,
+      "system_input_m3": 1863072,
+      "revenue_m3": 1501687,
+      "unbilled_authorized_m3": 0,
+      "loss_m3": 361385,
+      "loss_pct": 19.4,
+      "physical_m3": 361385,
+      "apparent_m3": 0,
+      "gap_to_25pct": -5.6,
+      "quality_flag": "duplicate_row_2019_2020",
+      "balance_issues": []
+    },
+    {
+      "district": "TORBALI",
+      "year": 2019,
+      "system_input_m3": 6235915,
+      "revenue_m3": 4060858,
+      "unbilled_authorized_m3": 57343,
+      "loss_m3": 2117714,
+      "loss_pct": 33.96,
+      "physical_m3": 1903677,
+      "apparent_m3": 214037,
+      "gap_to_25pct": 8.96,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "TİRE",
+      "year": 2019,
+      "system_input_m3": 4823930,
+      "revenue_m3": 2878326,
+      "unbilled_authorized_m3": 51590,
+      "loss_m3": 1894014,
+      "loss_pct": 39.26,
+      "physical_m3": 1891560,
+      "apparent_m3": 2454,
+      "gap_to_25pct": 14.26,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "URLA",
+      "year": 2019,
+      "system_input_m3": 4350500,
+      "revenue_m3": 3480000,
+      "unbilled_authorized_m3": 170000,
+      "loss_m3": 700500,
+      "loss_pct": 16.1,
+      "physical_m3": 697000,
+      "apparent_m3": 1300,
+      "gap_to_25pct": -8.9,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "loss=physical+apparent",
+          "gap_m3": 2200.0
+        }
+      ]
+    },
+    {
+      "district": "ÇEŞME",
+      "year": 2019,
+      "system_input_m3": 8514453,
+      "revenue_m3": 5021828,
+      "unbilled_authorized_m3": 9217,
+      "loss_m3": 3483408,
+      "loss_pct": 40.91,
+      "physical_m3": 3481579,
+      "apparent_m3": 1829,
+      "gap_to_25pct": 15.91,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "ÖDEMİŞ",
+      "year": 2019,
+      "system_input_m3": 5533132,
+      "revenue_m3": 3623279,
+      "unbilled_authorized_m3": 73439,
+      "loss_m3": 1836414,
+      "loss_pct": 33.19,
+      "physical_m3": 1834679,
+      "apparent_m3": 1734,
+      "gap_to_25pct": 8.19,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "ALİAĞA",
+      "year": 2020,
+      "system_input_m3": 4635912,
+      "revenue_m3": 3529122,
+      "unbilled_authorized_m3": 54212,
+      "loss_m3": 1052578,
+      "loss_pct": 22.7,
+      "physical_m3": 1046216,
+      "apparent_m3": 6362,
+      "gap_to_25pct": -2.3,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "BAYINDIR",
+      "year": 2020,
+      "system_input_m3": 1103760,
+      "revenue_m3": 748817,
+      "unbilled_authorized_m3": 51642,
+      "loss_m3": 303301,
+      "loss_pct": 27.48,
+      "physical_m3": 291643,
+      "apparent_m3": 11658,
+      "gap_to_25pct": 2.48,
+      "quality_flag": "duplicate_row_2019_2020",
+      "balance_issues": []
+    },
+    {
+      "district": "BERGAMA",
+      "year": 2020,
+      "system_input_m3": 6003932,
+      "revenue_m3": 2981239,
+      "unbilled_authorized_m3": 51443,
+      "loss_m3": 2971250,
+      "loss_pct": 49.49,
+      "physical_m3": 2969450,
+      "apparent_m3": 1800,
+      "gap_to_25pct": 24.49,
+      "quality_flag": "duplicate_row_2019_2020",
+      "balance_issues": []
+    },
+    {
+      "district": "BEYDAĞ",
+      "year": 2020,
+      "system_input_m3": 566112,
+      "revenue_m3": 269404,
+      "unbilled_authorized_m3": 41674,
+      "loss_m3": 255034,
+      "loss_pct": 45.05,
+      "physical_m3": 254937,
+      "apparent_m3": 97,
+      "gap_to_25pct": 20.05,
+      "quality_flag": "duplicate_row_2019_2020",
+      "balance_issues": []
+    },
+    {
+      "district": "DİKİLİ",
+      "year": 2020,
+      "system_input_m3": 2098515,
+      "revenue_m3": 1298167,
+      "unbilled_authorized_m3": 1479,
+      "loss_m3": 798869,
+      "loss_pct": 38.07,
+      "physical_m3": 797369,
+      "apparent_m3": 1829,
+      "gap_to_25pct": 13.07,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "loss=physical+apparent",
+          "gap_m3": -329.0
+        }
+      ]
+    },
+    {
+      "district": "FOÇA",
+      "year": 2020,
+      "system_input_m3": 6327585,
+      "revenue_m3": 2625489,
+      "unbilled_authorized_m3": 55181,
+      "loss_m3": 3646916,
+      "loss_pct": 57.64,
+      "physical_m3": 3612756,
+      "apparent_m3": 34160,
+      "gap_to_25pct": 32.64,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "KARABURUN",
+      "year": 2020,
+      "system_input_m3": 1323098,
+      "revenue_m3": 988842,
+      "unbilled_authorized_m3": 4861,
+      "loss_m3": 327566,
+      "loss_pct": 24.76,
+      "physical_m3": 325737,
+      "apparent_m3": 1829,
+      "gap_to_25pct": -0.24,
+      "quality_flag": "duplicate_row_2019_2020",
+      "balance_issues": [
+        {
+          "identity": "authorized=billed+unbilled",
+          "gap_m3": 1829.0
+        },
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 1529.0
+        }
+      ]
+    },
+    {
+      "district": "KEMALPAŞA",
+      "year": 2020,
+      "system_input_m3": 3876216,
+      "revenue_m3": 2924372,
+      "unbilled_authorized_m3": 45292,
+      "loss_m3": 906552,
+      "loss_pct": 23.39,
+      "physical_m3": 906374,
+      "apparent_m3": 278,
+      "gap_to_25pct": -1.61,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "loss=physical+apparent",
+          "gap_m3": -100.0
+        }
+      ]
+    },
+    {
+      "district": "KINIK",
+      "year": 2020,
+      "system_input_m3": 1305962,
+      "revenue_m3": 538043,
+      "unbilled_authorized_m3": 979,
+      "loss_m3": 758129,
+      "loss_pct": 58.05,
+      "physical_m3": 756629,
+      "apparent_m3": 1500,
+      "gap_to_25pct": 33.05,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "authorized=billed+unbilled",
+          "gap_m3": 8811.0
+        }
+      ]
+    },
+    {
+      "district": "KİRAZ",
+      "year": 2020,
+      "system_input_m3": 1162890,
+      "revenue_m3": 491202,
+      "unbilled_authorized_m3": 100000,
+      "loss_m3": 571688,
+      "loss_pct": 49.16,
+      "physical_m3": 571407,
+      "apparent_m3": 281,
+      "gap_to_25pct": 24.16,
+      "quality_flag": "duplicate_row_2019_2020",
+      "balance_issues": []
+    },
+    {
+      "district": "MENDERES",
+      "year": 2020,
+      "system_input_m3": 2152457,
+      "revenue_m3": 1811021,
+      "unbilled_authorized_m3": 10631,
+      "loss_m3": 330805,
+      "loss_pct": 15.37,
+      "physical_m3": 330805,
+      "apparent_m3": 0,
+      "gap_to_25pct": -9.63,
+      "quality_flag": "duplicate_row_2019_2020",
+      "balance_issues": []
+    },
+    {
+      "district": "MENEMEN",
+      "year": 2020,
+      "system_input_m3": 4479665,
+      "revenue_m3": 3051017,
+      "unbilled_authorized_m3": 27612,
+      "loss_m3": 1152528,
+      "loss_pct": 25.73,
+      "physical_m3": 1146328,
+      "apparent_m3": 6200,
+      "gap_to_25pct": 0.73,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "authorized=billed+unbilled",
+          "gap_m3": 248508.0
+        }
+      ]
+    },
+    {
+      "district": "MERKEZ",
+      "year": 2020,
+      "system_input_m3": 227720240,
+      "revenue_m3": 160661739,
+      "unbilled_authorized_m3": 2019561,
+      "loss_m3": 65038940,
+      "loss_pct": 28.56,
+      "physical_m3": 62510008,
+      "apparent_m3": 2528932,
+      "gap_to_25pct": 3.56,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "SEFERİHİSAR",
+      "year": 2020,
+      "system_input_m3": 6241780,
+      "revenue_m3": 3464500,
+      "unbilled_authorized_m3": 56300,
+      "loss_m3": 2720980,
+      "loss_pct": 43.59,
+      "physical_m3": 2716910,
+      "apparent_m3": 4070,
+      "gap_to_25pct": 18.59,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "SELÇUK",
+      "year": 2020,
+      "system_input_m3": 1863072,
+      "revenue_m3": 1501687,
+      "unbilled_authorized_m3": 0,
+      "loss_m3": 361385,
+      "loss_pct": 19.4,
+      "physical_m3": 361385,
+      "apparent_m3": 0,
+      "gap_to_25pct": -5.6,
+      "quality_flag": "duplicate_row_2019_2020",
+      "balance_issues": []
+    },
+    {
+      "district": "TORBALI",
+      "year": 2020,
+      "system_input_m3": 6235915,
+      "revenue_m3": 4060858,
+      "unbilled_authorized_m3": 57343,
+      "loss_m3": 2117714,
+      "loss_pct": 33.96,
+      "physical_m3": 1903677,
+      "apparent_m3": 214037,
+      "gap_to_25pct": 8.96,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "TİRE",
+      "year": 2020,
+      "system_input_m3": 4823930,
+      "revenue_m3": 2878326,
+      "unbilled_authorized_m3": 5159,
+      "loss_m3": 1894014,
+      "loss_pct": 39.26,
+      "physical_m3": 1891560,
+      "apparent_m3": 2454,
+      "gap_to_25pct": 14.26,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "authorized=billed+unbilled",
+          "gap_m3": 46431.0
+        }
+      ]
+    },
+    {
+      "district": "URLA",
+      "year": 2020,
+      "system_input_m3": 4350500,
+      "revenue_m3": 3480000,
+      "unbilled_authorized_m3": 170000,
+      "loss_m3": 7005,
+      "loss_pct": 0.16,
+      "physical_m3": 697000,
+      "apparent_m3": 1300,
+      "gap_to_25pct": -24.84,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "input=authorized+loss",
+          "gap_m3": 693495.0
+        },
+        {
+          "identity": "loss=physical+apparent",
+          "gap_m3": -691295.0
+        }
+      ]
+    },
+    {
+      "district": "ÇEŞME",
+      "year": 2020,
+      "system_input_m3": 8514453,
+      "revenue_m3": 5021828,
+      "unbilled_authorized_m3": 9217,
+      "loss_m3": 3483408,
+      "loss_pct": 40.91,
+      "physical_m3": 3481579,
+      "apparent_m3": 1500,
+      "gap_to_25pct": 15.91,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "loss=physical+apparent",
+          "gap_m3": 329.0
+        }
+      ]
+    },
+    {
+      "district": "ÖDEMİŞ",
+      "year": 2020,
+      "system_input_m3": 5533132,
+      "revenue_m3": 3623279,
+      "unbilled_authorized_m3": 73439,
+      "loss_m3": 1836414,
+      "loss_pct": 33.19,
+      "physical_m3": 1834679,
+      "apparent_m3": 1735,
+      "gap_to_25pct": 8.19,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "ALİAĞA",
+      "year": 2021,
+      "system_input_m3": 4836192,
+      "revenue_m3": 3711147,
+      "unbilled_authorized_m3": 58842,
+      "loss_m3": 1066203,
+      "loss_pct": 22.05,
+      "physical_m3": 1059591,
+      "apparent_m3": 6612,
+      "gap_to_25pct": -2.95,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "BAYINDIR",
+      "year": 2021,
+      "system_input_m3": 810254,
+      "revenue_m3": 692050,
+      "unbilled_authorized_m3": 39068,
+      "loss_m3": 79136,
+      "loss_pct": 9.77,
+      "physical_m3": 75282,
+      "apparent_m3": 3854,
+      "gap_to_25pct": -15.23,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "BERGAMA",
+      "year": 2021,
+      "system_input_m3": 6198182,
+      "revenue_m3": 3222755,
+      "unbilled_authorized_m3": 1367,
+      "loss_m3": 2974060,
+      "loss_pct": 47.98,
+      "physical_m3": 2947195,
+      "apparent_m3": 26865,
+      "gap_to_25pct": 22.98,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "BEYDAĞ",
+      "year": 2021,
+      "system_input_m3": 537840,
+      "revenue_m3": 284788,
+      "unbilled_authorized_m3": 44393,
+      "loss_m3": 208659,
+      "loss_pct": 38.8,
+      "physical_m3": 208535,
+      "apparent_m3": 124,
+      "gap_to_25pct": 13.8,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "DİKİLİ",
+      "year": 2021,
+      "system_input_m3": 2345825,
+      "revenue_m3": 1573309,
+      "unbilled_authorized_m3": 83,
+      "loss_m3": 772433,
+      "loss_pct": 32.93,
+      "physical_m3": 745397,
+      "apparent_m3": 27036,
+      "gap_to_25pct": 7.93,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "FOÇA",
+      "year": 2021,
+      "system_input_m3": 7426237,
+      "revenue_m3": 4137432,
+      "unbilled_authorized_m3": 59199,
+      "loss_m3": 3229606,
+      "loss_pct": 43.49,
+      "physical_m3": 3155344,
+      "apparent_m3": 74262,
+      "gap_to_25pct": 18.49,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "KARABURUN",
+      "year": 2021,
+      "system_input_m3": 1696087,
+      "revenue_m3": 1176506,
+      "unbilled_authorized_m3": 15305,
+      "loss_m3": 504276,
+      "loss_pct": 29.73,
+      "physical_m3": 468627,
+      "apparent_m3": 35649,
+      "gap_to_25pct": 4.73,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "KEMALPAŞA",
+      "year": 2021,
+      "system_input_m3": 4461233,
+      "revenue_m3": 2903007,
+      "unbilled_authorized_m3": 34421,
+      "loss_m3": 1523805,
+      "loss_pct": 34.16,
+      "physical_m3": 1485305,
+      "apparent_m3": 38500,
+      "gap_to_25pct": 9.16,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "KINIK",
+      "year": 2021,
+      "system_input_m3": 1309769,
+      "revenue_m3": 556136,
+      "unbilled_authorized_m3": 3872,
+      "loss_m3": 749761,
+      "loss_pct": 57.24,
+      "physical_m3": 742790,
+      "apparent_m3": 6971,
+      "gap_to_25pct": 32.24,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "KİRAZ",
+      "year": 2021,
+      "system_input_m3": 1125491,
+      "revenue_m3": 487460,
+      "unbilled_authorized_m3": 80000,
+      "loss_m3": 558031,
+      "loss_pct": 49.58,
+      "physical_m3": 558025,
+      "apparent_m3": 6,
+      "gap_to_25pct": 24.58,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "MENDERES",
+      "year": 2021,
+      "system_input_m3": 2536935,
+      "revenue_m3": 2260427,
+      "unbilled_authorized_m3": 62818,
+      "loss_m3": 213690,
+      "loss_pct": 8.42,
+      "physical_m3": 212988,
+      "apparent_m3": 702,
+      "gap_to_25pct": -16.58,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "MENEMEN",
+      "year": 2021,
+      "system_input_m3": 5294083,
+      "revenue_m3": 3950609,
+      "unbilled_authorized_m3": 77206,
+      "loss_m3": 1266268,
+      "loss_pct": 23.92,
+      "physical_m3": 1255394,
+      "apparent_m3": 10874,
+      "gap_to_25pct": -1.08,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "MERKEZ",
+      "year": 2021,
+      "system_input_m3": 217889896,
+      "revenue_m3": 155921840,
+      "unbilled_authorized_m3": 862078,
+      "loss_m3": 61105978,
+      "loss_pct": 28.04,
+      "physical_m3": 57817508,
+      "apparent_m3": 3288470,
+      "gap_to_25pct": 3.04,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "SEFERİHİSAR",
+      "year": 2021,
+      "system_input_m3": 7672909,
+      "revenue_m3": 4569410,
+      "unbilled_authorized_m3": 90299,
+      "loss_m3": 3254114,
+      "loss_pct": 42.41,
+      "physical_m3": 3271000,
+      "apparent_m3": 8178,
+      "gap_to_25pct": 17.41,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "input=authorized+loss",
+          "gap_m3": -161915.0
+        },
+        {
+          "identity": "loss=physical+apparent",
+          "gap_m3": -25064.0
+        },
+        {
+          "identity": "authorized=billed+unbilled",
+          "gap_m3": 9901.0
+        },
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": -140715.0
+        }
+      ]
+    },
+    {
+      "district": "SELÇUK",
+      "year": 2021,
+      "system_input_m3": 1729746,
+      "revenue_m3": 1556513,
+      "unbilled_authorized_m3": 59979,
+      "loss_m3": 113254,
+      "loss_pct": 6.55,
+      "physical_m3": 113049,
+      "apparent_m3": 205,
+      "gap_to_25pct": -18.45,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "TORBALI",
+      "year": 2021,
+      "system_input_m3": 8701020,
+      "revenue_m3": 4867636,
+      "unbilled_authorized_m3": 64912,
+      "loss_m3": 3768472,
+      "loss_pct": 43.31,
+      "physical_m3": 3766239,
+      "apparent_m3": 2233,
+      "gap_to_25pct": 18.31,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "TİRE",
+      "year": 2021,
+      "system_input_m3": 4350273,
+      "revenue_m3": 3042681,
+      "unbilled_authorized_m3": 46013,
+      "loss_m3": 1261579,
+      "loss_pct": 29.0,
+      "physical_m3": 1260055,
+      "apparent_m3": 1524,
+      "gap_to_25pct": 4.0,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "URLA",
+      "year": 2021,
+      "system_input_m3": 6919200,
+      "revenue_m3": 5082342,
+      "unbilled_authorized_m3": 0,
+      "loss_m3": 1836858,
+      "loss_pct": 26.55,
+      "physical_m3": 0,
+      "apparent_m3": 0,
+      "gap_to_25pct": 1.55,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "loss=physical+apparent",
+          "gap_m3": 1836858.0
+        },
+        {
+          "identity": "authorized=billed+unbilled",
+          "gap_m3": 5082342.0
+        }
+      ]
+    },
+    {
+      "district": "ÇEŞME",
+      "year": 2021,
+      "system_input_m3": 9008814,
+      "revenue_m3": 6442867,
+      "unbilled_authorized_m3": 72787,
+      "loss_m3": 2493160,
+      "loss_pct": 27.67,
+      "physical_m3": 2278230,
+      "apparent_m3": 214930,
+      "gap_to_25pct": 2.67,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "ÖDEMİŞ",
+      "year": 2021,
+      "system_input_m3": 5353946,
+      "revenue_m3": 3760167,
+      "unbilled_authorized_m3": 63787,
+      "loss_m3": 1529992,
+      "loss_pct": 28.58,
+      "physical_m3": 1527567,
+      "apparent_m3": 2425,
+      "gap_to_25pct": 3.58,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "ALİAĞA",
+      "year": 2022,
+      "system_input_m3": 6299234,
+      "revenue_m3": 4929728,
+      "unbilled_authorized_m3": 93093,
+      "loss_m3": 1276363,
+      "loss_pct": 20.26,
+      "physical_m3": 1268253,
+      "apparent_m3": 8110,
+      "gap_to_25pct": -4.74,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 50.0
+        }
+      ]
+    },
+    {
+      "district": "BAYINDIR",
+      "year": 2022,
+      "system_input_m3": 831619,
+      "revenue_m3": 707010,
+      "unbilled_authorized_m3": 50909,
+      "loss_m3": 73700,
+      "loss_pct": 8.86,
+      "physical_m3": 71281,
+      "apparent_m3": 2419,
+      "gap_to_25pct": -16.14,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "BERGAMA",
+      "year": 2022,
+      "system_input_m3": 5650345,
+      "revenue_m3": 3011963,
+      "unbilled_authorized_m3": 26867,
+      "loss_m3": 2611515,
+      "loss_pct": 46.22,
+      "physical_m3": 2645643,
+      "apparent_m3": 34128,
+      "gap_to_25pct": 21.22,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "loss=physical+apparent",
+          "gap_m3": -68256.0
+        },
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": -7261.0
+        }
+      ]
+    },
+    {
+      "district": "BEYDAĞ",
+      "year": 2022,
+      "system_input_m3": 471387,
+      "revenue_m3": 271474,
+      "unbilled_authorized_m3": 41398,
+      "loss_m3": 158515,
+      "loss_pct": 33.63,
+      "physical_m3": 158515,
+      "apparent_m3": 0,
+      "gap_to_25pct": 8.63,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "DİKİLİ",
+      "year": 2022,
+      "system_input_m3": 1849912,
+      "revenue_m3": 1506765,
+      "unbilled_authorized_m3": 107,
+      "loss_m3": 343040,
+      "loss_pct": 18.54,
+      "physical_m3": 34304,
+      "apparent_m3": 0,
+      "gap_to_25pct": -6.46,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "loss=physical+apparent",
+          "gap_m3": 308736.0
+        }
+      ]
+    },
+    {
+      "district": "FOÇA",
+      "year": 2022,
+      "system_input_m3": 6687462,
+      "revenue_m3": 3871087,
+      "unbilled_authorized_m3": 4188,
+      "loss_m3": 2812187,
+      "loss_pct": 42.05,
+      "physical_m3": 2596046,
+      "apparent_m3": 216141,
+      "gap_to_25pct": 17.05,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "KARABURUN",
+      "year": 2022,
+      "system_input_m3": 1452305,
+      "revenue_m3": 1160145,
+      "unbilled_authorized_m3": 3190,
+      "loss_m3": 288970,
+      "loss_pct": 19.9,
+      "physical_m3": 250349,
+      "apparent_m3": 38621,
+      "gap_to_25pct": -5.1,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 262944.0
+        }
+      ]
+    },
+    {
+      "district": "KEMALPAŞA",
+      "year": 2022,
+      "system_input_m3": 4565246,
+      "revenue_m3": 3462612,
+      "unbilled_authorized_m3": 34421,
+      "loss_m3": 1068213,
+      "loss_pct": 23.4,
+      "physical_m3": 998273,
+      "apparent_m3": 69940,
+      "gap_to_25pct": -1.6,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "KINIK",
+      "year": 2022,
+      "system_input_m3": 1235782,
+      "revenue_m3": 537008,
+      "unbilled_authorized_m3": 3872,
+      "loss_m3": 698774,
+      "loss_pct": 56.55,
+      "physical_m3": 697073,
+      "apparent_m3": 1701,
+      "gap_to_25pct": 31.55,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "KİRAZ",
+      "year": 2022,
+      "system_input_m3": 937480,
+      "revenue_m3": 476614,
+      "unbilled_authorized_m3": 80244,
+      "loss_m3": 380593,
+      "loss_pct": 40.6,
+      "physical_m3": 380593,
+      "apparent_m3": 0,
+      "gap_to_25pct": 15.6,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 29.0
+        }
+      ]
+    },
+    {
+      "district": "MENDERES",
+      "year": 2022,
+      "system_input_m3": 2473908,
+      "revenue_m3": 2150227,
+      "unbilled_authorized_m3": 60533,
+      "loss_m3": 263148,
+      "loss_pct": 10.64,
+      "physical_m3": 261885,
+      "apparent_m3": 1263,
+      "gap_to_25pct": -14.36,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "MENEMEN",
+      "year": 2022,
+      "system_input_m3": 11719129,
+      "revenue_m3": 8992795,
+      "unbilled_authorized_m3": 110312,
+      "loss_m3": 2616021,
+      "loss_pct": 22.32,
+      "physical_m3": 2602110,
+      "apparent_m3": 13911,
+      "gap_to_25pct": -2.68,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "MERKEZ",
+      "year": 2022,
+      "system_input_m3": 220920966,
+      "revenue_m3": 156651564,
+      "unbilled_authorized_m3": 2516025,
+      "loss_m3": 61753377,
+      "loss_pct": 27.95,
+      "physical_m3": 58570269,
+      "apparent_m3": 3183108,
+      "gap_to_25pct": 2.95,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 2301346.0
+        }
+      ]
+    },
+    {
+      "district": "SEFERİHİSAR",
+      "year": 2022,
+      "system_input_m3": 7588140,
+      "revenue_m3": 4261174,
+      "unbilled_authorized_m3": 16036,
+      "loss_m3": 3310930,
+      "loss_pct": 43.63,
+      "physical_m3": 3306580,
+      "apparent_m3": 4350,
+      "gap_to_25pct": 18.63,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "SEFERİHİSAR-MENDERES",
+      "year": 2022,
+      "system_input_m3": 3680041,
+      "revenue_m3": 2794697,
+      "unbilled_authorized_m3": 47815,
+      "loss_m3": 837529,
+      "loss_pct": 22.76,
+      "physical_m3": 835881,
+      "apparent_m3": 1648,
+      "gap_to_25pct": -2.24,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "SELÇUK",
+      "year": 2022,
+      "system_input_m3": 1909565,
+      "revenue_m3": 1695103,
+      "unbilled_authorized_m3": 59012,
+      "loss_m3": 155450,
+      "loss_pct": 8.14,
+      "physical_m3": 153633,
+      "apparent_m3": 1817,
+      "gap_to_25pct": -16.86,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "TORBALI",
+      "year": 2022,
+      "system_input_m3": 7830062,
+      "revenue_m3": 5356370,
+      "unbilled_authorized_m3": 66761,
+      "loss_m3": 2406931,
+      "loss_pct": 30.74,
+      "physical_m3": 2398750,
+      "apparent_m3": 8181,
+      "gap_to_25pct": 5.74,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "TİRE",
+      "year": 2022,
+      "system_input_m3": 3948551,
+      "revenue_m3": 3077675,
+      "unbilled_authorized_m3": 51000,
+      "loss_m3": 819876,
+      "loss_pct": 20.76,
+      "physical_m3": 813346,
+      "apparent_m3": 6530,
+      "gap_to_25pct": -4.24,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "URLA",
+      "year": 2022,
+      "system_input_m3": 8007561,
+      "revenue_m3": 5272284,
+      "unbilled_authorized_m3": 13350,
+      "loss_m3": 2721927,
+      "loss_pct": 33.99,
+      "physical_m3": 2717577,
+      "apparent_m3": 4350,
+      "gap_to_25pct": 8.99,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "ÇEŞME",
+      "year": 2022,
+      "system_input_m3": 8835518,
+      "revenue_m3": 6594127,
+      "unbilled_authorized_m3": 85742,
+      "loss_m3": 2155649,
+      "loss_pct": 24.4,
+      "physical_m3": 1935736,
+      "apparent_m3": 219913,
+      "gap_to_25pct": -0.6,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "ÖDEMİŞ",
+      "year": 2022,
+      "system_input_m3": 5465483,
+      "revenue_m3": 3726914,
+      "unbilled_authorized_m3": 69224,
+      "loss_m3": 1669345,
+      "loss_pct": 30.54,
+      "physical_m3": 1666538,
+      "apparent_m3": 2807,
+      "gap_to_25pct": 5.54,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "ALİAĞA",
+      "year": 2023,
+      "system_input_m3": 4737299,
+      "revenue_m3": 3634113,
+      "unbilled_authorized_m3": 46326,
+      "loss_m3": 1056860,
+      "loss_pct": 22.31,
+      "physical_m3": 1050714,
+      "apparent_m3": 6146,
+      "gap_to_25pct": -2.69,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "BAYINDIR",
+      "year": 2023,
+      "system_input_m3": 827820,
+      "revenue_m3": 710963,
+      "unbilled_authorized_m3": 50720,
+      "loss_m3": 66137,
+      "loss_pct": 7.99,
+      "physical_m3": 61753,
+      "apparent_m3": 4384,
+      "gap_to_25pct": -17.01,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "BERGAMA",
+      "year": 2023,
+      "system_input_m3": 10302302,
+      "revenue_m3": 5507747,
+      "unbilled_authorized_m3": 22775,
+      "loss_m3": 4771780,
+      "loss_pct": 46.32,
+      "physical_m3": 4771780,
+      "apparent_m3": 34520,
+      "gap_to_25pct": 21.32,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "loss=physical+apparent",
+          "gap_m3": -34520.0
+        },
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 22775.0
+        }
+      ]
+    },
+    {
+      "district": "BEYDAĞ",
+      "year": 2023,
+      "system_input_m3": 501967,
+      "revenue_m3": 274117,
+      "unbilled_authorized_m3": 41476,
+      "loss_m3": 186376,
+      "loss_pct": 37.13,
+      "physical_m3": 186376,
+      "apparent_m3": 0,
+      "gap_to_25pct": 12.13,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "authorized=billed+unbilled",
+          "gap_m3": -2.0
+        }
+      ]
+    },
+    {
+      "district": "DİKİLİ",
+      "year": 2023,
+      "system_input_m3": 2048095,
+      "revenue_m3": 1565523,
+      "unbilled_authorized_m3": 1448,
+      "loss_m3": 628572,
+      "loss_pct": 30.69,
+      "physical_m3": 681124,
+      "apparent_m3": 0,
+      "gap_to_25pct": 5.69,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "input=authorized+loss",
+          "gap_m3": -146000.0
+        },
+        {
+          "identity": "loss=physical+apparent",
+          "gap_m3": -52552.0
+        },
+        {
+          "identity": "authorized=billed+unbilled",
+          "gap_m3": -1448.0
+        },
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": -200000.0
+        }
+      ]
+    },
+    {
+      "district": "FOÇA",
+      "year": 2023,
+      "system_input_m3": 5380971,
+      "revenue_m3": 3716781,
+      "unbilled_authorized_m3": 48895,
+      "loss_m3": 1615295,
+      "loss_pct": 30.02,
+      "physical_m3": 1565319,
+      "apparent_m3": 49976,
+      "gap_to_25pct": 5.02,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 20000.0
+        }
+      ]
+    },
+    {
+      "district": "KARABURUN",
+      "year": 2023,
+      "system_input_m3": 1375418,
+      "revenue_m3": 1213827,
+      "unbilled_authorized_m3": 7271,
+      "loss_m3": 154320,
+      "loss_pct": 11.22,
+      "physical_m3": 123371,
+      "apparent_m3": 31949,
+      "gap_to_25pct": -13.78,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "loss=physical+apparent",
+          "gap_m3": -1000.0
+        }
+      ]
+    },
+    {
+      "district": "KEMALPAŞA",
+      "year": 2023,
+      "system_input_m3": 4565246,
+      "revenue_m3": 3462612,
+      "unbilled_authorized_m3": 34421,
+      "loss_m3": 1068213,
+      "loss_pct": 23.4,
+      "physical_m3": 998273,
+      "apparent_m3": 69940,
+      "gap_to_25pct": -1.6,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "KINIK",
+      "year": 2023,
+      "system_input_m3": 1264525,
+      "revenue_m3": 555101,
+      "unbilled_authorized_m3": 4926,
+      "loss_m3": 704498,
+      "loss_pct": 55.71,
+      "physical_m3": 70297,
+      "apparent_m3": 1701,
+      "gap_to_25pct": 30.71,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "loss=physical+apparent",
+          "gap_m3": 632500.0
+        }
+      ]
+    },
+    {
+      "district": "KİRAZ",
+      "year": 2023,
+      "system_input_m3": 976717,
+      "revenue_m3": 490921,
+      "unbilled_authorized_m3": 83526,
+      "loss_m3": 402270,
+      "loss_pct": 41.19,
+      "physical_m3": 401592,
+      "apparent_m3": 678,
+      "gap_to_25pct": 16.19,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "MENDERES",
+      "year": 2023,
+      "system_input_m3": 2494037,
+      "revenue_m3": 2265076,
+      "unbilled_authorized_m3": 62408,
+      "loss_m3": 166553,
+      "loss_pct": 6.68,
+      "physical_m3": 165455,
+      "apparent_m3": 1098,
+      "gap_to_25pct": -18.32,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "MENEMEN",
+      "year": 2023,
+      "system_input_m3": 5476072,
+      "revenue_m3": 4037078,
+      "unbilled_authorized_m3": 64496,
+      "loss_m3": 1374498,
+      "loss_pct": 25.1,
+      "physical_m3": 1363598,
+      "apparent_m3": 10900,
+      "gap_to_25pct": 0.1,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "MERKEZ",
+      "year": 2023,
+      "system_input_m3": 222157483,
+      "revenue_m3": 156659050,
+      "unbilled_authorized_m3": 4723650,
+      "loss_m3": 60774783,
+      "loss_pct": 27.36,
+      "physical_m3": 57588309,
+      "apparent_m3": 3186474,
+      "gap_to_25pct": 2.36,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 268.0
+        }
+      ]
+    },
+    {
+      "district": "SEFERİHİSAR",
+      "year": 2023,
+      "system_input_m3": 6631275,
+      "revenue_m3": 3367452,
+      "unbilled_authorized_m3": 5622,
+      "loss_m3": 3258201,
+      "loss_pct": 49.13,
+      "physical_m3": 3258201,
+      "apparent_m3": 4737,
+      "gap_to_25pct": 24.13,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "loss=physical+apparent",
+          "gap_m3": -4737.0
+        },
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 5622.0
+        }
+      ]
+    },
+    {
+      "district": "SEFERİHİSAR-MENDERES",
+      "year": 2023,
+      "system_input_m3": 3684816,
+      "revenue_m3": 2889679,
+      "unbilled_authorized_m3": 47020,
+      "loss_m3": 748117,
+      "loss_pct": 20.3,
+      "physical_m3": 747554,
+      "apparent_m3": 563,
+      "gap_to_25pct": -4.7,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 47583.0
+        }
+      ]
+    },
+    {
+      "district": "SELÇUK",
+      "year": 2023,
+      "system_input_m3": 1930747,
+      "revenue_m3": 1739070,
+      "unbilled_authorized_m3": 58590,
+      "loss_m3": 132787,
+      "loss_pct": 6.88,
+      "physical_m3": 131372,
+      "apparent_m3": 1415,
+      "gap_to_25pct": -18.12,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "authorized=billed+unbilled",
+          "gap_m3": 300.0
+        },
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 60305.0
+        }
+      ]
+    },
+    {
+      "district": "TORBALI",
+      "year": 2023,
+      "system_input_m3": 6899361,
+      "revenue_m3": 5488484,
+      "unbilled_authorized_m3": 64464,
+      "loss_m3": 1346413,
+      "loss_pct": 19.52,
+      "physical_m3": 1332553,
+      "apparent_m3": 13860,
+      "gap_to_25pct": -5.48,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 78324.0
+        }
+      ]
+    },
+    {
+      "district": "TİRE",
+      "year": 2023,
+      "system_input_m3": 4071457,
+      "revenue_m3": 3214255,
+      "unbilled_authorized_m3": 51054,
+      "loss_m3": 806148,
+      "loss_pct": 19.8,
+      "physical_m3": 790572,
+      "apparent_m3": 15576,
+      "gap_to_25pct": -5.2,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 66630.0
+        }
+      ]
+    },
+    {
+      "district": "URLA",
+      "year": 2023,
+      "system_input_m3": 7300624,
+      "revenue_m3": 5155459,
+      "unbilled_authorized_m3": 0,
+      "loss_m3": 2044000,
+      "loss_pct": 28.0,
+      "physical_m3": 2010799,
+      "apparent_m3": 33201,
+      "gap_to_25pct": 3.0,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "input=authorized+loss",
+          "gap_m3": -2044000.0
+        },
+        {
+          "identity": "authorized=billed+unbilled",
+          "gap_m3": 2145165.0
+        },
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 134366.0
+        }
+      ]
+    },
+    {
+      "district": "ÇEŞME",
+      "year": 2023,
+      "system_input_m3": 8359546,
+      "revenue_m3": 6678162,
+      "unbilled_authorized_m3": 39123,
+      "loss_m3": 1642261,
+      "loss_pct": 19.65,
+      "physical_m3": 1435322,
+      "apparent_m3": 206939,
+      "gap_to_25pct": -5.35,
+      "quality_flag": null,
+      "balance_issues": []
+    },
+    {
+      "district": "ÖDEMİŞ",
+      "year": 2023,
+      "system_input_m3": 5968431,
+      "revenue_m3": 3840998,
+      "unbilled_authorized_m3": 91197,
+      "loss_m3": 2036236,
+      "loss_pct": 34.12,
+      "physical_m3": 2032715,
+      "apparent_m3": 3521,
+      "gap_to_25pct": 9.12,
+      "quality_flag": null,
+      "balance_issues": [
+        {
+          "identity": "input=revenue+non_revenue",
+          "gap_m3": 94718.0
+        }
+      ]
+    }
+  ],
+  "totals": [
+    {
+      "year": 2019,
+      "system_input_m3": 291984950.0,
+      "loss_m3": 89622692.0,
+      "loss_pct": 30.69,
+      "districts": 20,
+      "duplicate_rows": 7,
+      "loss_pct_without_duplicates": 30.42
+    },
+    {
+      "year": 2020,
+      "system_input_m3": 300319126.0,
+      "loss_m3": 90535076.0,
+      "loss_pct": 30.15,
+      "districts": 20,
+      "duplicate_rows": 7,
+      "loss_pct_without_duplicates": 29.85
+    },
+    {
+      "year": 2021,
+      "system_input_m3": 300203932.0,
+      "loss_m3": 88509335.0,
+      "loss_pct": 29.48,
+      "districts": 20,
+      "duplicate_rows": 0,
+      "loss_pct_without_duplicates": 29.48
+    },
+    {
+      "year": 2022,
+      "system_input_m3": 312359696.0,
+      "loss_m3": 88422053.0,
+      "loss_pct": 28.31,
+      "districts": 21,
+      "duplicate_rows": 0,
+      "loss_pct_without_duplicates": 28.31
+    },
+    {
+      "year": 2023,
+      "system_input_m3": 306954209.0,
+      "loss_m3": 84984318.0,
+      "loss_pct": 27.69,
+      "districts": 21,
+      "duplicate_rows": 0,
+      "loss_pct_without_duplicates": 27.69
+    }
+  ],
+  "summary": {
+    "latest_year": 2023,
+    "districts_above_target": [
+      "KINIK",
+      "SEFERİHİSAR",
+      "BERGAMA",
+      "KİRAZ",
+      "BEYDAĞ",
+      "ÖDEMİŞ",
+      "DİKİLİ",
+      "FOÇA",
+      "URLA",
+      "MERKEZ",
+      "MENEMEN"
+    ],
+    "duplicate_districts": [
+      "BAYINDIR",
+      "BERGAMA",
+      "BEYDAĞ",
+      "KARABURUN",
+      "KİRAZ",
+      "MENDERES",
+      "SELÇUK"
+    ],
+    "rows_with_balance_issues": 32
+  }
+}
