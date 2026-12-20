@@ -52,6 +52,10 @@ def test_static_frontend_is_served_offline():
     assert "İncheon" in html and "ETKB 2022" in html
     assert "DY" in html and "doğrulanamadı" in html
     assert 'step="0.1"' in html  # 26.9 is reachable on the TL/m3 slider (box/text consistent)
+    # audit #195: repeat transparency note in the benchmark table footnote
+    assert "854 toplam alarmın 824'ü resmî skorda tekrar (repeat, 0 €/FP değil) sayılır" in html
+    assert "operasyonel alarm yükünü azaltmak Yıl 2 hedefidir" in html
+    assert "Skor resmî net skordur (su değeri − ekip − FP cezası)" in html
 
 
 def test_logo_assets_are_served():
@@ -277,6 +281,7 @@ def test_upload_csv_semicolon_turkish_decimal_and_zero_vs_missing(tmp_data):
     assert rows["KINIK"]["loss_pct"] == pytest.approx(75.025, abs=0.01)  # 1500.5 / 2000 * 100
     assert rows["KINIK"]["gap_to_25pct"] == pytest.approx(50.025, abs=0.01)
     assert rows["KINIK"]["physical_m3"] is None
+    assert rows["KINIK"]["unbilled_authorized_m3"] is None  # column absent → null
     # 0 is a value (not missing): 0 / 1000 → 0.0 %
     assert rows["MENDERES"]["loss_pct"] == 0.0
     assert rows["MENDERES"]["gap_to_25pct"] == -25.0
@@ -284,6 +289,8 @@ def test_upload_csv_semicolon_turkish_decimal_and_zero_vs_missing(tmp_data):
     assert rows["EKSIK"]["loss_pct"] is None and rows["EKSIK"]["gap_to_25pct"] is None
     assert d["summary"]["latest_year"] == 2023
     assert d["summary"]["districts_above_target"] == ["KINIK"]
+    assert d["summary"]["duplicate_districts"] == []
+    assert d["summary"]["rows_with_balance_issues"] == 0
     assert d["summary"]["rows_with_missing_input"] == 1
     # nothing written to the data directory
     assert sorted(p.name for p in tmp_data.iterdir()) == before
@@ -346,6 +353,33 @@ def test_upload_csv_turkish_thousand_dots():
     assert rows["BINLIK"]["loss_pct"] == 100.0
     assert rows["ONDALIK"]["loss_m3"] == pytest.approx(0.427)
     assert rows["ONDALIK"]["loss_pct"] == pytest.approx(0.04, abs=0.01)
+
+
+def test_upload_csv_contract_quality_fields(tmp_data):
+    """CONTRACTS.md §3.7 parity for uploads: unbilled_authorized_m3, duplicate flag, balance issues."""
+    csv_text = (
+        "YIL;ILCE;SU_KAYIPLARI;SISTEME_GIREN_SU_MIKTARI;SATILAN_SU;BEDELSIZ_SU;FIZIKI_KAYIP;IDARI_KAYIP\n"
+        "2019;KINIK;1000;2000;500;100;400;100\n"
+        "2020;KINIK;1000;2000;500;100;400;100\n"
+        "2020;CESME;300;1000;600;50;250;50\n"
+    )
+    r = client.post("/api/turkey/upload-csv", files={"file": ("kalite.csv", csv_text.encode("utf-8"), "text/csv")})
+    assert r.status_code == 200
+    d = r.json()
+    rows = {(x["district"], x["year"]): x for x in d["districts"]}
+    # unbilled_authorized_m3 carried per row (BEDELSIZ_SU)
+    assert rows[("KINIK", 2019)]["unbilled_authorized_m3"] == 100.0
+    assert rows[("CESME", 2020)]["unbilled_authorized_m3"] == 50.0
+    # identical 2019 & 2020 rows are flagged in both years (same flag name as turkey_izsu.json)
+    assert rows[("KINIK", 2019)]["quality_flag"] == "duplicate_row_2019_2020"
+    assert rows[("KINIK", 2020)]["quality_flag"] == "duplicate_row_2019_2020"
+    assert rows[("CESME", 2020)]["quality_flag"] is None
+    # IWA identity where columns exist: loss != physical + apparent (1000 vs 500) → balance issue
+    assert rows[("KINIK", 2019)]["balance_issues"] == [{"identity": "loss=physical+apparent", "gap_m3": 500.0}]
+    assert rows[("KINIK", 2020)]["balance_issues"] == [{"identity": "loss=physical+apparent", "gap_m3": 500.0}]
+    assert rows[("CESME", 2020)]["balance_issues"] == []
+    assert d["summary"]["duplicate_districts"] == ["KINIK"]
+    assert d["summary"]["rows_with_balance_issues"] == 2
 
 
 # ---------------------------------------------------------------------------
