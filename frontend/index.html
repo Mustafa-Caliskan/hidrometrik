@@ -387,7 +387,9 @@
   #live-chart { width: 100%; height: 84px; display: block; }
   #live-chart .thr { stroke: var(--leak); stroke-dasharray: 4 4; stroke-width: 1.5; }
   #live-chart .bar { fill: var(--accent); } #live-chart .bar.over { fill: var(--leak); }
-  #live-chart text { font-size: 11px; fill: var(--ink-2); }
+  #live-chart text { font-size: 11px; fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+  .live-why p { margin: var(--s2) 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+  .live-why b { color: var(--ink); }
   .live-btns { display: flex; gap: var(--s2); }
   .live-btns button { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
   .live-btns button:disabled { opacity: .45; cursor: default; }
@@ -1846,7 +1848,29 @@ function liveResult() {
       <div><dt>${L.moved ? `${L.day}. gün, taşıma sonrası` : "Alarm anında"} en olası boru</dt><dd>${esc((L.location.pipe_ids || [])[0] || "—")}</dd></div>
       <div><dt>Sızan boruya uzaklık</dt><dd>${dist == null ? "boru yolu yok (vana/pompa)" : `${fmtNum(dist)} m`}</dd></div>
       ${LIVE.found != null ? `<div><dt>300 m içine girildiği gün</dt><dd>${fmtNum(LIVE.found)}. gün</dd></div>` : ""}
-    </dl></div>`;
+    </dl></div>${liveWhy()}`;
+}
+/* Alarmin neden o gun ciktigini ve yerin neden tutup tutmadigini yanittaki sayilarla anlatir */
+function liveWhy() {
+  const r = LIVE.run, L = LIVE.loc;
+  if (!r || !r.detected) return "";
+  const drop = r.pressure_drop_m || {};
+  const sens = (r.sensors || []).map((id) => ({ id, cm: Math.max(0, (drop[id] || 0) * 100) })).sort((a, b) => b.cm - a.cm);
+  const big = sens.filter((x) => x.cm >= 1).length;
+  const top = sens.slice(0, 2).map((x) => `${esc(x.id)} ${fmtNum(x.cm, 1)} cm`).join(", ");
+  const k = r.signal[r.alarm_day - 1];
+  const parts = [
+    `<b>Neden ${fmtNum(r.alarm_day)}. günde fark edildi?</b> Sızıntı saatte ${fmtNum(r.rate_m3h)} m³, günde ${fmtNum(r.rate_m3h * 24)} m³. Bu sızıntı en çok şu ölçerlerin basıncını düşürüyor: ${top}; 8 ölçerin ${big}'${["ında", "inde", "sinde", "ünde", "ünde", "inde", "sında", "sinde", "inde"][big] || "inde"} düşüş 1 cm'den fazla.`,
+    `Sistem her gün her ölçerin o güne kadarki ortalama basıncını, o ölçerin sızıntısız normaliyle karşılaştırır. Su kullanımı da basıncı her gün oynatır, ama bu oynama ölçerlerde birlikte ve bilinen bir desenle olur. Sızıntının deseni farklıdır: en çok yakındaki ölçeri düşürür. ${r.alarm_day === 1
+      ? `Bu desen ilk günde bile doğal oynamadan ayrılacak kadar belirgindi: sinyal eşiğin ${fmtNum(k, 1)} katı.`
+      : `İlk ${fmtNum(r.alarm_day - 1)} günde sinyal eşiğin altındaydı; her gün ortalamaya eklendikçe kanıt birikti ve ${fmtNum(r.alarm_day)}. günde eşiği geçti (${fmtNum(k, 1)} kat).`}`,
+    "Eşik, sızıntısız 4 haftada en fazla %5 yanlış alarm verecek şekilde önceden ayarlandı.",
+  ];
+  const med = r.expected && r.expected.median_alarm_day;
+  if (med && r.alarm_day < med - 2) parts.push(`<b>Şans payı:</b> Model tahmini ortalamada ${fmtNum(med)}. günü bekliyordu. Bu denemede günlük doğal oynama da sızıntıyla aynı yöne düştü, alarm erken geldi. Aynı boruyu yeniden çalıştırırsan daha geç çıkabilir.`);
+  if (med && r.alarm_day > med + 2) parts.push(`<b>Şans payı:</b> Model tahmini ortalamada ${fmtNum(med)}. günü bekliyordu. Bu denemede günlük doğal oynama sızıntının izini bir süre örttü, alarm geç geldi.`);
+  if (L && !L.hit_300m) parts.push(`<b>Fark etmek ile yerini bulmak ayrı iş.</b> Sistem, ölçerlerdeki deseni her borunun beklenen iziyle karşılaştırıp en çok benzeyeni gösterir. 8 ölçerden bakınca sızan borunun izi, ${L.distance_to_leak_m == null ? "başka bir basınç bölgesindeki" : `${fmtNum(L.distance_to_leak_m)} m ötedeki`} ${esc((L.location.pipe_ids || [])[0] || "")} borusunun iziyle karıştı. Daha çok ya da daha yakın ölçer bu iki boruyu ayırır; alarmdan sonra ölçer taşımanın amacı bu.`);
+  return `<div class="live-box live-why">${parts.map((t) => `<p>${t}</p>`).join("")}</div>`;
 }
 function liveFinish() {
   liveStop();
