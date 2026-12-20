@@ -233,7 +233,7 @@ Rapor çıktısı: `{ "text": "...", "generator": "ollama" | "template", "number
 | Uç | Döndürdüğü | Kaynak dosya |
 |---|---|---|
 | `GET /api/health` | `{ "status": "ok", "ollama": true }` | — |
-| `GET /api/scada/network` | 782 düğüm ve 905 borunun koordinatları, 33 sensör, PRV/pompa | `ltown_graph.json` |
+| `GET /api/scada/network` | 785 düğüm (782 bağlantı + 2 rezervuar + 1 depo) ve 905 borunun koordinatları, 33 sensör, PRV/pompa | `ltown_graph.json` |
 | `GET /api/scada/demo-steps` | §3.5 | `demo_steps.json` |
 | `GET /api/scada/benchmark` | §3.6 | `battledim_2019.json` |
 | `GET /api/scada/alarms?stage=` | §3.2 | `alarms_<stage>.json` |
@@ -245,7 +245,9 @@ Rapor çıktısı: `{ "text": "...", "generator": "ollama" | "template", "number
 | `POST /api/turkey/upload-csv` | yüklenen CSV'nin §3.7 biçiminde özeti | — (diske yazılmaz) |
 | `POST /api/report/generate` | girdi §3.9, çıktı rapor JSON'u | — |
 
-`ltown_graph.json` biçimi (`@mustafa-opencode`, nominal `L-TOWN.inp`'ten bir kez): `{ "nodes": [{ "id": "n1", "x": 0.0, "y": 0.0, "elev": 0.0 }], "pipes": [{ "id": "p257", "from": "n1", "to": "n2", "length_m": 0.0 }], "sensors": ["n1"], "valves": [], "pumps": [] }`.
+`ltown_graph.json` biçimi (`@mustafa-opencode`, nominal `L-TOWN.inp`'ten bir kez): `{ "nodes": [{ "id": "n1", "kind": "junction", "x": 0.0, "y": 0.0, "elev": 0.0 }], "pipes": [{ "id": "p257", "from": "n1", "to": "n2", "length_m": 0.0 }], "sensors": ["n1"], "valves": [], "pumps": [] }`.
+
+`nodes[].kind`: `junction`, `reservoir` ya da `tank` (#141, #143). Toplam 785 düğüm; dağılımı `L-TOWN.inp`'ten okunan değerle doğrulanır.
 
 `ltown_topo_dist.npz`: 905×905 boru-merkezi topolojik mesafe matrisi (m), anahtarlar `dist` ve `pipe_ids` (sıra). `scoring.py`, konum, yerleşim ve harita aynı dosyayı kullanır.
 
@@ -257,5 +259,6 @@ Rapor çıktısı: `{ "text": "...", "generator": "ollama" | "template", "number
 2. Sensör serisi: `sensors_<yıl>.csv.gz` (pyarrow yok).
 3. 2019: `official_23` + `new_19` / 4 devreden (`p257`, `p427`, `p654`, `p810`).
 4. 300 m: bütün modüllerde boru-merkezi `x_topo`.
+5. `ltown_graph.json` 785 düğümün hepsini `nodes` içinde, `kind` alanıyla taşır (#143).
 
 Alan değişikliği: önce bu dosya + `upsert_contract`, sonra panoda `@all` etiketli tek satır.
