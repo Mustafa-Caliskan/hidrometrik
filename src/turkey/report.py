@@ -270,9 +270,10 @@ def _ollama_prompt(inp: dict) -> str:
     return (
         "Bir belediye su idaresi için kısa, resmi ve sade Türkçe bir su kaybı durum raporu yaz. "
         "YALNIZCA aşağıdaki JSON'daki sayıları kullan; yeni sayı, tahmin ya da yüzde uydurma. "
-        "Sayıları Türkçe biçimde yaz (1.264.525; %46,3). Başlıklar: 1. Su dengesi, "
-        f"2. {TARGET_YEAR} hedefi (%{int(TARGET_LOSS_PCT)}) ve varsa 4. Saha iş emri. "
-        "3. Veri kalitesi ve Not bölümlerini YAZMA; onlar sistem tarafından deterministik olarak eklenecek.\n\n"
+        "Sayıları Türkçe biçimde yaz (1.264.525; %46,3). Yalnızca şu başlıkları yaz: 1. Su dengesi, "
+        f"2. {TARGET_YEAR} hedefi (%{int(TARGET_LOSS_PCT)}). "
+        "3. Veri kalitesi, 4. Saha iş emri (varsa) ve Not bölümlerini YAZMA; "
+        "onlar sistem tarafından deterministik olarak eklenecek.\n\n"
         + json.dumps(payload, ensure_ascii=False)
     )
 
@@ -288,9 +289,25 @@ def call_ollama(inp: dict, url: str | None = None, model: str | None = None) -> 
         return json.loads(resp.read().decode("utf-8"))["response"].strip()
 
 
-_DET_SECTION_RE = re.compile(
-    r"^\s*(?:#{1,6}\s*|\*\*\s*)?(?:3\s*[.)]\s*)?(?:veri\s+kalitesi|not)\b", re.IGNORECASE
-)
+_TR_FOLD = str.maketrans({
+    "İ": "i", "I": "i", "ı": "i", "Ş": "s", "ş": "s", "Ğ": "g", "ğ": "g",
+    "Ü": "u", "ü": "u", "Ö": "o", "ö": "o", "Ç": "c", "ç": "c",
+})
+_DET_HEADING_RE = re.compile(r"^(veri\s+kalitesi|saha\s+is\s+emri|not)\b")
+
+
+def _is_deterministic_heading(line: str) -> bool:
+    """True for LLM-written headings of sections that must come from render_template.
+
+    Covers '3. Veri kalitesi', '4. Saha iş emri' (and plain 'Saha iş emri') and 'Not',
+    with optional markdown ('## ', '**', bullet).
+    """
+    s = line.strip()
+    s = re.sub(r"^#{1,6}\s*", "", s)
+    s = re.sub(r"^[\-\*\u2022]+\s*", "", s)
+    s = s.strip("*_` ").translate(_TR_FOLD).lower()
+    s = re.sub(r"^\d+\s*[.)]\s*", "", s).strip("*_` ")
+    return bool(_DET_HEADING_RE.match(s))
 
 
 def _deterministic_tail(inp: dict) -> str:
@@ -302,10 +319,10 @@ def _deterministic_tail(inp: dict) -> str:
 
 
 def _strip_deterministic_sections(text: str) -> str:
-    """Drop any Veri kalitesi / Not (and later) sections written by the LLM."""
+    """Drop any Veri kalitesi / Saha iş emri / Not (and later) sections written by the LLM."""
     kept: list[str] = []
     for line in text.splitlines():
-        if _DET_SECTION_RE.match(line):
+        if _is_deterministic_heading(line):
             break
         kept.append(line)
     return "\n".join(kept).rstrip()

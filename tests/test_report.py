@@ -115,6 +115,30 @@ def test_ollama_written_veri_kalitesi_and_not_are_replaced_by_deterministic(inp)
     assert "Ek-4 ilk kriteri (büyükşehir/il idaresi ≤%25)" in out["text"]
 
 
+def test_ollama_field_order_saha_is_emri_not_duplicated(inp):
+    """#224: with Ollama on and field_order set, '4. Saha iş emri' must appear exactly once."""
+    raw = ("1. Su dengesi\nKayıp oranı %55,7.\n\n"
+           "2. 2028 hedefi\nHedefin 30,7 puan üstünde.\n\n"
+           "4. Saha iş emri\nLLM'in kendi saha iş emri metni.\n\n"
+           "3. Veri kalitesi\nLLM veri kalitesi metni.\n")
+    out = report.generate(inp, use_ollama=True, llm=lambda _: raw)
+    assert out["generator"] == "ollama" and out["numbers_checked"]
+    assert out["text"].count("4. Saha iş emri") == 1
+    assert "LLM'in kendi saha iş emri metni" not in out["text"]
+    assert "LLM veri kalitesi metni" not in out["text"]
+    assert "p257, p261, p430" in out["text"]  # deterministic field order (from template)
+    assert out["text"].count("\nNot\n") == 1
+
+
+def test_is_deterministic_heading_variants():
+    for line in ("3. Veri kalitesi", "### 3. Veri kalitesi", "**Veri kalitesi**",
+                 "4. Saha iş emri", "## 4. Saha iş emri", "**4. Saha iş emri**",
+                 "Saha iş emri", "- Not", "**Not:**", "Not"):
+        assert report._is_deterministic_heading(line), line
+    for line in ("1. Su dengesi", "2. 2028 hedefi", "Notlar ve öneriler", "Saha ekibi önerisi"):
+        assert not report._is_deterministic_heading(line), line
+
+
 def test_ollama_hallucination_falls_back_to_template(inp):
     out = report.generate(inp, use_ollama=True, llm=lambda _: "Kayıp oranı %48 ve 12 mahalle etkilendi.")
     assert out["generator"] == "template" and out["numbers_checked"]
