@@ -37,6 +37,8 @@ def test_static_frontend_is_served_offline():
     # #275: no Harita tab; the app opens on the live simulation
     assert 'id="tab-map"' not in html and '<body data-screen="live">' in html
     assert '<button class="tab active" id="tab-live"' in html
+    # pipe/meter info card moved onto the live map
+    assert 'id="live-card"' in html and "livePipeCard" in html and "liveMeterCard" in html
     assert 'viewBox="-200 -90 3120 1840"' in html
     assert "ltown-svg" in html
     assert "/api/scada/network" in html
