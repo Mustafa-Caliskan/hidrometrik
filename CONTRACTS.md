@@ -1,4 +1,4 @@
-# HidroMetrik: Ortak Sözleşmeler (Z0, v1)
+# HidroMetrik: Ortak Sözleşmeler (Z0, v1.2)
 
 > **Durum:** v1, Z0 (#129, #131 kararları, v3 plan 50bf9ad dosya adları). Sahibi `zeynep-claude`. Kilitlenmeden önce `manage_claim(path="CONTRACTS.md")`, kilitlendikten sonra `upsert_contract("api_endpoints")`.
 > **Kural:** Bir alan değişecekse önce bu dosya ve pano güncellenir, sonra `@all` etiketli tek satır mesaj atılır.
@@ -194,6 +194,19 @@ Slayt metni (#130–#131): "Eğitim ve eşik ayarı yalnızca 2018 verisiyle yap
 - `quality_flag`: `null` ya da `"duplicate_row_2019_2020"`.
 - İSKİ dosyası ilçe yerine mahalle satırları taşır: `faults_per_1000_buildings`, `pred_ridge`, `pred_naive`, `pre1980_share`. Ayrıca `metrics: { r2_naive, r2_ridge, n }` alanı var; `r2_*` değerleri yeniden üretilmezse `null` kalır.
 
+**v1.2 ek alanlar (geriye uyumlu, `src/turkey`):**
+
+- `turkey_izsu.json`:
+  - `districts[].balance_issues`: `[{ "identity": "loss=physical+apparent", "gap_m3": 632500.0 }]`. IWA özdeşliği 1 m³'ten fazla tutmayan satırlar. `identity` değerleri: `input=authorized+loss`, `loss=physical+apparent`, `authorized=billed+unbilled`, `input=revenue+non_revenue`. Sorun yoksa `[]`.
+  - `target_loss_pct`: `25.0`.
+  - `totals[]`: `{ year, system_input_m3, loss_m3, loss_pct, districts, duplicate_rows, loss_pct_without_duplicates }`, İzmir geneli.
+  - `summary`: `{ latest_year, districts_above_target[], duplicate_districts[], rows_with_balance_issues }`.
+- `turkey_iski.json`:
+  - Satır dizisinin adı `mahalleler`. Her satır ayrıca `district`, `mahalle`, `year` (2023), `buildings` (2017 bina sayısı), `faults` taşır.
+  - `metrics` ayrıca: `mae_naive`, `mae_ridge`, `cv` (metin), `ridge_alphas[]`, `target`, `features[]`. Değerlendirme 5 katlı out-of-fold.
+  - `matching`: `{ fault_keys, unmatched, matched_exact, matched_fuzzy, rows_all_years }`.
+- Açık veride `meta.stage` `null`.
+
 ### 3.8 LoRaWAN: `lorawan.json`, Z3 çıktısı (`src/ml/lorawan_sim.py`), `@zeynep-claude`
 
 ```json
@@ -209,6 +222,16 @@ Slayt metni (#130–#131): "Eğitim ve eşik ayarı yalnızca 2018 verisiyle yap
 
 - `loss_model`: `none`, `random` ya da `burst`.
 - `packing`: `single` ya da `batched`.
+- `tpr`, `delay_h_median`, `fp`: yalnızca `lorawan_sim.run(sensors, detector=f)` ile dolar; dedektör yoksa `null`.
+
+**v1.2 ek alanlar (geriye uyumlu):**
+
+- `rows[].delivered_share`: ulaşan okuma oranı (0–1).
+- `rows[].data_age_min_median`: ulaşan okumanın, ölçüm aralığının başından varışa kadar geçen süresi (dk, medyan).
+- `radio_budget[]`: `{ interval_min, packing, sf, readings_per_packet, app_payload_b, fits_payload, airtime_ms, packets_per_day, airtime_s_per_day, duty_cycle_pct, duty_cycle_ok, ttn_fair_use_ok }`. `ttn_fair_use_ok` yalnız TTN topluluk ağının 30 s/gün kuralıdır.
+- Paketli gönderim: 60 dk pencere; bir paket kaybolunca içindeki bütün okumalar düşer.
+
+**Dedektör arayüzü (`@mustafa-opencode`):** `f(df) -> { "tpr", "delay_h_median", "fp" }`. `df` sütunları: `timestamp`, `sensor_id`, `value` (kayıp okuma `NaN`), `arrival` (kayıpta `NaT`). Eksik değerleri dedektör kendisi ele alır.
 
 ### 3.9 Rapor girdisi: `report_input.json`, Z2 için
 LLM'e yalnızca bu dosya verilir. Ham sensör verisi verilmez.
@@ -219,12 +242,24 @@ LLM'e yalnızca bu dosya verilir. Ham sensör verisi verilmez.
   "municipality": "Örnek İlçe (İZSU verisi)",
   "year": 2023,
   "numbers": { "loss_pct": 46.3, "gap_to_25pct": 21.3, "lost_m3": null },
-  "ek4_status": "DY",
+  "ek4_status": "D",
   "field_order": { "alarm_id": "A-017", "pipe_ids": ["p257", "p261", "p430"], "radius_m": 300 }
 }
 ```
 
 Rapor çıktısı: `{ "text": "...", "generator": "ollama" | "template", "numbers_checked": true }`. `numbers_checked` alanı, metindeki her sayının `numbers` içinde bulunup bulunmadığını söyler.
+
+**v1.2 ek alanlar (geriye uyumlu, `src/turkey/report.py`):**
+
+- Girdi:
+  - `numbers` ayrıca `system_input_m3`, `physical_m3`, `apparent_m3`, `prev_loss_pct`, `balance_gaps_m3[]` taşır.
+  - `quality_flag` ve `balance_issues[]` (kimlik adları) `turkey_izsu.json`'dan aynen gelir.
+  - `ek4_status`: `D` (varsayılan) ya da `DY`. `D` ise rapor, Su Verimliliği Yönetmeliği Ek-4'ün ilk kriterini (büyükşehir ve il için kayıp ≤ %25) ilçe için değerlendirir (Z4, #154).
+  - `field_order` `null` olabilir; o zaman "Saha iş emri" bölümü yazılmaz.
+- Çıktı:
+  - `unverified_numbers[]`: metinde olup girdide bulunmayan sayılar.
+  - `fallback_reason`: Ollama istenip şablona düşüldüyse nedeni, yoksa `null`.
+- Çağrı: `report.generate(report.build_input(load_izsu(), district, year, field_order), use_ollama=False)`.
 
 ---
 
