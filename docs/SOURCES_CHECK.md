@@ -103,8 +103,8 @@ Kod: `src/turkey/` (PR #4). Ham veri: İzmir Açık Veri ve İBB Açık Veri, `H
 | Sayı | Durum |
 |---|---|
 | Ölçer yerleşimi: 8 ölçer = %96 tespit (#140) | Gürültüsüz ön deney; Mustafa slayta girmeyeceğini onayladı (#143). |
-| Deney A ara sonuçları (#142: 8 ölçer %51 / %20) | Ara sonuç; Nazire'nin son kontrolünden sonra güncellenecek. |
-| K2 tespit TPR'si, 2019 skoru, LoRaWAN TPR/gecikme | Henüz üretilmedi. `frozen_thresholds.json` commit'i ve 2019 tek koşusundan sonra eklenecek. |
+| Deney A ara sonuçları (#142: 8 ölçer %51 / %20) | Yerini PR #9'daki son sonuçlar aldı (§8.2). |
+| LoRaWAN kayıplı senaryolarda TPR %60–80 | Slayta girmez: yanlış alarm 4–7 kat artıyor, artış alarm yağmurunun yan etkisi (§8.3). |
 
 ## 7. Bilinçli olarak slayttan çıkarılanlar
 
@@ -114,3 +114,42 @@ Kod: `src/turkey/` (PR #4). Ham veri: İzmir Açık Veri ve İBB Açık Veri, `H
 - "Ek-4 başvuru formu"
 - "LoRaWAN cihaz başına günde 30 s ile sınırlı" (bu yalnız TTN kuralı)
 - "Yeşil Belge için son tarih şu gün" (başlangıç tarihi yönetmelikte yok)
+
+---
+
+## 8. Güncelleme: 20.12.2026 sabahı (K2, K3, LoRaWAN, arayüz)
+
+### 8.1 Hesaplayıcı katsayıları (Ekran 2, `frontend/index.html`)
+
+| İfade | Durum | Birincil kaynak | Not |
+|---|---|---|---|
+| "CO₂ = enerji × 0,427 t/MWh (ETKB 2024)" | **YANLIŞ** | ETKB "Türkiye Ulusal Elektrik Şebekesi Emisyon Faktörü Bilgi Formu" 2022, 2023, 2024; "Elektrik Üretimi ve Tüketim Noktası Emisyon Faktörleri Bilgi Formu" 2022 (enerji.gov.tr) | 2022–2024 formlarının hiçbirinde 0,427 yok. Şebeke formu yalnız proje marjlarını veriyor (2024: OM 0,7499, BM 0,3192, CM güneş-rüzgâr 0,6422). Elektrik **tüketimi** için doğru seri tüketim noktası faktörü: 2022'de dağıtım hattından bağlı **0,474**, iletim hattından bağlı 0,442 tCO₂/MWh; üretim ortalaması 0,438. Öneri: "0,474 tCO₂/MWh (ETKB, 2022, dağıtım hattından bağlı tüketim noktası)". 2023 tüketim noktası formu açılamadı. |
+| "0,46 kWh/m³ (Min et al. 2024, doi:10.3390/w16172473)" | K | Min vd., *Water* 16(17):2473, 30.08.2024 | Sayı ve atıf doğru, ama **Kore'nin İncheon şehri, 2021, yalnız içme suyu tarafı** (kanalizasyon 0,38 ayrı). Türkiye değeri değil; "İncheon (Kore) örneği" diye yazılsın. |
+| "su değeri KASKİ 2024 örneği ~26,9 TL/m³" | DY | — | Sayıştay KASKİ raporu ve kaski.gov.tr açılamadı. Doğrulanana kadar "varsayım" etiketiyle kalmalı; arayüzde varsayılan 27,0, metinde 26,9 yazıyor (tutarsız). |
+
+### 8.2 Kendi sonuçlarımız (kodla üretildi, yeniden üretilebilir)
+
+| İfade | Durum | Kaynak | Not |
+|---|---|---|---|
+| K2 2019 tek koşu: 23 olayda TPR %52,2, 18 yanlış alarm, 217.938 €, gecikme ortancası 505,4 sa | D (hesap) | `data/processed/battledim_2019.json` | Eşikler `0457745`'te (04:30:06) donduruldu, 2019 koşusu `17ee9a2`'de (04:31:58); `frozen_thresholds.json` o günden beri değişmedi. |
+| Tongji %56,5 / 264.873 €, Under Pressure %65,2 / 260.562 € | D | §5 | "Kalibre hidrolik model kullandılar" dipnotu JSON'da ve README'de var. |
+| Isolation Forest kıyası %4,3 (1/23) | D (hesap) | Aynı dosya | Yakalanan tek olay 2019 öncesinden devreden sızıntı; yeni 19'da %0. |
+| Deney A, 8 ölçer, 1 gün: rastgele %38 tespit / %12 300 m; bizim yerleşim %51 / %19 | D (hesap) | PR #9, `osp_exp_a.json` | Bizim %19, rastgele 100 koşunun p90'ının (%15) üstünde. Ön deneyden gelen eski yerleşim (`external_hyb8`) %14: rastgele bandın içinde, slayta girmez. Simülasyon; gürültü 0,05 m + günlük kayma 0,02 m varsayım. |
+| Deney B, 4 hafta, 300 m isabet: 8 sabit %32, alarmdan sonra 3 ölçer taşıma %40 (5 cm kurulum hatası), %55 (2 cm) | D (hesap) | PR #9, `osp_exp_b.json` | Simülasyon. Kazanç kurulum hatasına çok bağlı; 10 cm'de %33 (sabit 8'den farksız). |
+
+### 8.3 LoRaWAN gerçek koşusu
+
+| İfade | Durum | Kaynak | Not |
+|---|---|---|---|
+| Kayıpsız iletimde 5/15/30 dk raporlama aynı sonucu veriyor (TPR %50, 490–510 yanlış alarm, 2018'deki 10 onarım) | D (hesap) | `data/processed/lorawan.json` (PR #10) | Yanlış alarm sayısı üst sınır: 2018'deki onarılmamış sızıntılar da alarm üretiyor. |
+| "Dedektör LoRaWAN paket kaybına dayanıklı" | **YANLIŞ** | Aynı | Ölçerler farklı anlarda veri kaybedince yanlış alarm 4–7 kat artıyor. Eşzamanlı kayıp ve tek ölçer kaybı zararsız. Dayanıklı sürüm Yıl 2 yol haritası. |
+
+### 8.4 README ve arayüzde düzeltilecekler
+
+| Yer | Sorun | Öneri |
+|---|---|---|
+| `README.md` satır 4: "`11.b` + `11.1`" | Kilitli karar #2 "SKA 11.b + 11.6 + ilişkili 6.4" diyor. 11.1 konut hedefi, su kaybıyla ilgisi yok. | "`11.b` + `11.6`" |
+| Ekran 2 CO₂ satırı | §8.1 | 0,474, ETKB 2022, dağıtım |
+| Ekran 2 kWh/m³ satırı | §8.1 | "İncheon (Kore) 2021 içme suyu örneği" |
+| İSKİ panelinin kaynak etiketi | 80 karakterde kesildiği için "…su arıza sayısı 2020" görünüyor; gerçek kaynak 2020–2023, hedef 2023. | Kesmeyi kaldır ya da "hedef: 2023" ekle. |
+
