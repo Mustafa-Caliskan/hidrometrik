@@ -34,3 +34,29 @@ Burdur gibi SCADA projesi bekleyen veya bütçesi kısıtlı belediyeler için; 
 - `src/api/` — FastAPI sunucusu (önceden hesaplanmış `.json`/`.npz` verileri `<10 ms` hızla servis eder)
 - `frontend/` — 2 sade, etkileşimli ekran + 4 adımlı hareketli L-Town demosu + Türkiye 2028 uyum paneli
 - `tests/` — Birim ve veri sızıntısı koruma testleri
+
+## Çalıştırma (API + tek sayfa arayüz + Docker)
+
+```bash
+pip install -r requirements.txt
+uvicorn src.api.app:app --host 0.0.0.0 --port 8000   # http://localhost:8000
+```
+
+- Tek sayfa arayüz (`frontend/index.html`) aynı porttan `StaticFiles` ile gelir; build yok, CORS yok, tamamen çevrimdışıdır.
+- On-prem Docker: `docker compose up --build` (veya `docker build -t hidrometrik . && docker run --rm -p 8000:8000 hidrometrik`).
+- Ortam değişkenleri: `DATA_DIR` (varsayılan `data/processed`), `OLLAMA_URL` (varsayılan `http://localhost:11434`; rapor şablon-öncelikli, LLM isteğe bağlı ve sayı doğrulamalı).
+- API uçları: `/api/health`, `/api/scada/network`, `/api/scada/demo-steps`, `/api/scada/benchmark`,
+  `/api/scada/alarms?stage=eval_2019` (`&method=iforest` kıyası), `/api/scada/locations?stage=`,
+  `/api/osp/placement?k=8&mode=hybrid`, `/api/osp/roving`, `/api/lorawan`, `/api/turkey/izsu`,
+  `/api/turkey/iski`, `POST /api/turkey/upload-csv`, `POST /api/report/generate`.
+- Yeniden üretim (ham veri `HIDROMETRIK_RAW_DIR` gerekir): `python -m src.ml.ltown_topology` →
+  `python -m src.ml.sensitivity` → `python -m src.ml.detect calibrate` → `configs/frozen_thresholds.json`
+  commit → `python -m src.ml.detect eval-2019`.
+
+### K2 2019 tek koşu özeti (dondurma commit'i `0457745`)
+
+- CUSUM (36 kanal: 33 basınç + 3 debi; `PUMP_1` rejimi + T1 seviyesi + çapraz Ridge; kanal başına 2018 eşiği):
+  23 olayda 12 TP / 18 FP / 11 FN → **TPR %52,2**, skor **217.938 €**, medyan gecikme 505,4 sa;
+  `new_19` alt kümesi TPR %52,6 (143.031 €). Kıyas: Tongji %56,5 (264.873 €) ve Under Pressure %65,2
+  (260.562 €) — iki kazanan da kalibre hidrolik model kullandı; IF kıyası %4,3.
+- 1–7 Ocak 2018 temiz pencerede FP=0; eşikler yalnız 2018'de seçilip 2019 koşusundan önce commit edildi.
