@@ -88,14 +88,14 @@ Bir satır: "Üç kişi, üç katman, tek kural: doğrulanmamış hiçbir sayı 
 **Başlık:** Kalibre hidrolik model olmadan, dürüst ölçülmüş tespit
 
 - **Hidrolik model şartı yok:** 2020 yarışmasının birincileri kalibre hidrolik model kullandı (Tongji %56,5, Under Pressure %65,2). Biz yalnız sensör verisiyle **%52,2**'ye ulaştık. Küçük belediyede kalibre model de yok.
-- **Kopya çekmeyen değerlendirme:** Alarm eşikleri yalnız 2018 verisiyle seçildi ve 2019 testinden **önce** commit edildi (`0457745`, 2019 koşusu 2 dakika sonra). 2019'un cevap dosyaları kodda yasak; okumaya çalışan kod durur.
+- **Kilitli eşikle değerlendirme:** Alarm eşikleri yalnız 2018 verisiyle seçildi ve 2019 koşusundan **önce** commit edildi (`0457745`, 2019 koşusu 2 dakika sonra). 2019'un cevap dosyaları kodda yasak; okumaya çalışan kod durur.
 - **Ölçer yerleşimi 300 metreyi hedefliyor:** Yalnız "sızıntıyı duy" değil, "300 m içinde yerini ayırt et" diye seçiliyor.
 - **Alarmdan sonra ölçer taşıma:** 4 haftalık simülasyonda 300 m isabeti 8 sabit ölçerde **%32**; alarm sonrası 3 ölçeri taşıyınca **%40**.
 - **Yapay zekâ rapor yazar ama sayı uyduramaz:** Yerel model (Ollama) raporu yeniden yazar; içindeki her sayı veriyle karşılaştırılır, tutmazsa şablon kullanılır.
 
 **Kaynak:**
 - Tongji / Under Pressure: **D**, Vrachimis vd. BattLeDIM ön baskısı (Zenodo 6641304), Tablo 4. Kıyasta "kalibre model kullandılar" dipnotu **zorunlu**; "onları geçtik" deme.
-- Dondurma: **D (hesap)**, git geçmişi, SOURCES_CHECK §8.2.
+- Dondurma: **D (hesap)**, git geçmişi, SOURCES_CHECK §8.2. **"2019'u hiç görmedik" deme:** 2019'a geliştirme sırasında bir ön denetimde bakıldı (arayüzdeki not; DECISIONS §3'te de yasaklı ifade).
 - %32 → %40: **D (hesap)**, `osp_exp_b.json`; kazanç yeni yerin normal basıncının bilinmesine bağlı (5 cm hatada %40, 10 cm'de %33). Soru gelirse bunu söyle.
 - Eski "8 ölçer = %96" sayısını kullanma (gürültüsüz ön deney, §6).
 
@@ -154,7 +154,7 @@ Konuşma ~260 kelime (dakikada ~130 kelimeyle ~2 dk); kalan ~1 dk ekrandaki tık
 
 **1:25–2:10 · Canlı demo, Ekran 1 (Slayt 4–5)**
 [L-Town sekmesi, 4 adımı sırayla]
-"Belediyenin 8 ölçeri var. Bu örnekte rastgele yerleşim sızıntıyı duyuyor ama ekibi 497 metre uzağa gönderiyor; bizim yerleşimimiz 314 metreye yaklaşıyor. Alarmdan sonra 3 ölçeri taşıyınca ikinci haftada sızıntı borusunun kendisini buluyoruz. Bütün borularda ortalama: 300 metre isabeti sabit 8 ölçerde yüzde 32, taşıyınca yüzde 40. Tespit modelimiz yarışma verisinde 23 sızıntının yüzde 52'sini buldu. Birinciler yüzde 57 ve 65 aldı, ama kalibre hidrolik modelle. Biz yalnız sensör verisiyle çalıştık ve eşiklerimizi test verisini görmeden önce kilitledik."
+"Belediyenin 8 ölçeri var. Bu örnekte rastgele yerleşim sızıntıyı duyuyor ama ekibi 497 metre uzağa gönderiyor; bizim yerleşimimiz 314 metreye yaklaşıyor. Alarmdan sonra 3 ölçeri taşıyınca ikinci haftada sızıntı borusunun kendisini buluyoruz. Bütün borularda ortalama: 300 metre isabeti sabit 8 ölçerde yüzde 32, taşıyınca yüzde 40. Tespit modelimiz yarışma verisinde 23 sızıntının yüzde 52'sini buldu. Birinciler yüzde 57 ve 65 aldı, ama kalibre hidrolik modelle. Biz yalnız sensör verisiyle çalıştık; eşikleri yalnız 2018 verisiyle seçip 2019 koşusundan önce kilitledik."
 
 **2:10–2:40 · Fiyat ve değer (Slayt 3, 6)**
 "Pilot, doğrudan temin limiti olan 340 bin liranın altında; ihale beklemeden alınabilir. Kurum içinde çalışır, veri belediyeden çıkmaz. İzmir'de hedefin üstündeki 11 ilçeyi yüzde 25'e indirmek yılda 10,8 milyon metreküp su demek."
@@ -168,7 +168,8 @@ Konuşma ~260 kelime (dakikada ~130 kelimeyle ~2 dk); kalan ~1 dk ekrandaki tık
 
 | Soru | Cevap | Dayanak |
 |---|---|---|
-| "Kazananlardan düşük skor almışsınız." | Evet. Onlar kalibre hidrolik model kullandı; küçük belediyede o model yok. Biz yalnız veriyle %52,2'ye geldik ve eşikleri testten önce kilitledik. | SOURCES_CHECK §5, §8.2 |
+| "Kazananlardan düşük skor almışsınız." | Evet. Onlar kalibre hidrolik model kullandı; küçük belediyede o model yok. Biz yalnız veriyle %52,2'ye geldik; eşikleri yalnız 2018 verisiyle seçip 2019 koşusundan önce kilitledik. | SOURCES_CHECK §5, §8.2 |
+| "2019 verisine hiç bakmadınız mı?" | Baktık: geliştirme sırasında bir ön denetimde. Eşikler bu veriye göre seçilmedi; yalnız 2018'deki 10 onarımla seçildi ve 2019 koşusundan önce commit edildi (`0457745`). Arayüzde de bu yazıyor. | Ekran 1 kıyas tablosu notu; SOURCES_CHECK §8.2 |
 | "18 yanlış alarm çok değil mi?" | Bir yıllık veride 18. Yerleşim ve 300 m daraltma, ekibin her alarmda tüm şebekeyi değil kısa bir hattı gezmesini sağlıyor. | `battledim_2019.json` |
 | "Gerçek bir belediyede denendi mi?" | Hayır. Türkiye modülü gerçek açık veriyle çalışıyor; tespit ve yerleşim yarışma şebekesinde ve simülasyonda. İlk hedef saha pilotu. | — |
 | "LoRaWAN'la çalışır mı?" | Kayıpsız iletimde 30 dakikalık raporlama yeterli. Ölçerler farklı anlarda veri kaybederse yanlış alarm artıyor; kayba dayanıklı sürüm Yıl 2'de. | SOURCES_CHECK §8.3 |
