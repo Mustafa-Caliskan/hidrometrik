@@ -84,16 +84,12 @@
   #status-pill.down::before { background: var(--leak); }
 
   /* ---------- sayfa ---------- */
-  main { max-width: 1440px; margin: 0 auto; padding: var(--s6) var(--s6) var(--s7); }
+  main { max-width: 1440px; margin: 0 auto; padding: var(--s4) var(--s6) var(--s5); }
   .screen { display: none; }
   .screen.active { display: block; }
-  .section { margin-top: var(--s7); }
-  .section-head { margin-bottom: var(--s4); }
-  .section-head p { color: var(--ink-2); max-width: 78ch; margin-top: var(--s1); }
   .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s5); min-width: 0; }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
   .split.wide-left { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
-  .side { position: sticky; top: var(--side-top, 96px); min-width: 0; }
   .tag { font-size: 13px; color: var(--ink-2); }
   .tag.warn { color: var(--warn); }
   .tag.flag { display: block; cursor: help; }
@@ -161,20 +157,32 @@
   #ltown-svg .search-zone { fill: none; stroke: var(--candidate); stroke-width: 5; display: none; }
   #ltown-svg .search-zone.visible { display: block; }
 
+  /* ---------- alt bolumler: ekranda tek konu ---------- */
+  .views { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s6); }
+  .view-btn { height: 40px; padding: 0 var(--s4); border: 1px solid var(--line-strong); border-radius: 20px; background: none; color: var(--ink-2); font-weight: 500; cursor: pointer; }
+  .view-btn:hover { background: var(--hover); color: var(--ink); }
+  .view-btn.active { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
+  .view { display: none; }
+  .view.active { display: block; }
+  .lead { margin-bottom: var(--s5); }
+  .lead h2 { font: 600 32px/1.2 var(--display); letter-spacing: -.025em; color: var(--ink); }
+  .lead p { margin-top: var(--s2); font-size: 17px; color: var(--ink-2); }
+  .lead.with-field { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s5); }
+  .big table { font-size: 17px; }
+  .big th { font-size: 14px; background: var(--page); }
+  .big th, .big td { padding-block: 13px; }
+  .link-btn { border: 0; background: none; padding: var(--s3) 0; color: var(--accent); font-weight: 600; cursor: pointer; }
+  .impact-name { font-size: 17px; font-weight: 600; }
+  .big-num { margin-top: var(--s4); font: 600 52px/1.05 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .big-num small { font-size: 22px; font-weight: 500; letter-spacing: -.01em; margin-left: 6px; }
+  .big-sub { color: var(--ink-2); margin: var(--s1) 0 var(--s5); }
+  #to-report { margin-top: var(--s5); }
+  #cusum-wrap { max-width: 760px; }
+  .legend [hidden] { display: none; }
+  .view .note { font-size: 15px; max-width: 90ch; }
+  .view details > summary { font-size: 15px; padding: var(--s2) 0; }
+
   /* ---------- sayilar ---------- */
-  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--s5); border-top: 1px solid var(--line); }
-  .kpi { padding: var(--s3) 0; border-bottom: 1px solid var(--line); min-width: 0; }
-  .kpi-grid .kpi:nth-child(odd) { padding-right: var(--s4); }
-  .kpi-grid .kpi:nth-child(even) { padding-left: var(--s4); border-left: 1px solid var(--line); }
-  .k-label { font-size: 13px; color: var(--ink-2); }
-  .k-val { font-size: 26px; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
-  .k-val.dim { font-size: 18px; font-weight: 400; letter-spacing: 0; color: var(--ink-2); }
-  .k-val.bad { color: var(--leak); }
-  .k-val.good { color: var(--ok); }
-  .k-sub { font-size: 13px; color: var(--ink-2); }
-  .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
-  .kpi-strip .kpi { padding: var(--s5); border-bottom: 0; }
-  .kpi-strip .kpi + .kpi { border-left: 1px solid var(--line); }
   .extra .row { font-size: 13px; padding: var(--s2) 0; border-bottom: 1px solid var(--line); color: var(--ink-2); display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--s3); }
   .extra .row b { font-weight: 400; }
   .extra .row span { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -183,13 +191,13 @@
   details[open] > summary { margin-bottom: var(--s1); }
 
   /* ---------- ortalama cubuklari ---------- */
-  .bars { display: grid; gap: var(--s4); }
-  .bar { display: grid; grid-template-columns: minmax(170px, 250px) minmax(0, 1fr) 64px; gap: var(--s4); align-items: center; }
-  .bar .b-track { height: 20px; background: var(--hover); border-radius: 3px; }
+  .bars { display: grid; gap: var(--s5); margin-bottom: var(--s5); }
+  .bar { display: grid; grid-template-columns: minmax(200px, 310px) minmax(0, 1fr) 84px; gap: var(--s4); align-items: center; font-size: 18px; }
+  .bar .b-track { height: 32px; background: var(--line); border-radius: 3px; }
   .bar .b-fill { height: 100%; background: var(--bar); border-radius: 3px; }
   .bar.main .b-fill { background: var(--accent); }
   .bar.main .b-name { font-weight: 600; }
-  .bar .b-val { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .bar .b-val { font: 600 30px/1 var(--display); letter-spacing: -.02em; text-align: right; font-variant-numeric: tabular-nums; }
 
   /* ---------- tablolar ---------- */
   .table-wrap { overflow-x: auto; }
@@ -211,7 +219,8 @@
   tr.clickable.sel:hover td { background: var(--tint); }
   .bad { color: var(--leak); }
   .good { color: var(--ok); }
-  .bar-track { position: relative; height: 6px; background: var(--line); border-radius: 3px; width: 64px; display: inline-block; vertical-align: middle; margin-right: var(--s2); overflow: hidden; }
+  .bar-track { position: relative; height: 10px; background: var(--line); border-radius: 3px; width: 130px; display: inline-block; vertical-align: middle; margin-right: var(--s2); overflow: hidden; }
+  .bar-track.wide { width: min(38vw, 480px); margin-right: var(--s4); }
   .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--leak); }
   .bar-fill.ok { background: var(--ok); }
 
@@ -233,9 +242,9 @@
   .btn { height: 40px; border: 0; border-radius: 6px; padding: 0 var(--s4); font-size: 14px; font-weight: 600; cursor: pointer; background: var(--btn); color: var(--btn-ink); }
   .btn:hover { background: var(--btn-hover); }
   .btn:disabled { opacity: .5; cursor: not-allowed; }
-  .report-box { margin-top: var(--s4); border-top: 1px solid var(--line); padding-top: var(--s4); max-height: 420px; overflow: auto; }
-  .report-box pre { margin: 0; white-space: pre-wrap; font: inherit; font-size: 14px; line-height: 1.6; max-width: 75ch; }
-  .badge-row { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); margin-bottom: var(--s3); }
+  .report-box { margin-top: var(--s4); }
+  .report-box pre { margin: 0; white-space: pre-wrap; font: inherit; font-size: 16px; line-height: 1.65; max-width: 75ch; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); margin-top: var(--s4); }
   .msg { margin-top: var(--s2); font-size: 13px; }
   .msg.err { color: var(--leak); }
   .msg.ok { color: var(--ok); }
@@ -243,7 +252,7 @@
   #cusum-svg { display: block; width: 100%; height: auto; }
   #izsu-meta, #iski-meta, #bench-meta { font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
 
-  footer { max-width: 1440px; margin: 0 auto; padding: var(--s5) var(--s6) var(--s6); color: var(--ink-2); font-size: 13px; border-top: 1px solid var(--line); }
+  footer { max-width: 1440px; margin: 0 auto; padding: 0 var(--s6) var(--s4); color: var(--ink-2); font-size: 13px; }
   footer p { max-width: 100ch; }
 
   @media (min-width: 1081px) and (max-height: 820px) {
@@ -266,10 +275,6 @@
     .story h2 { min-height: 0; }
     .facts { margin-top: var(--s4); }
     .split, .split.wide-left { grid-template-columns: minmax(0, 1fr); }
-    .side { position: static; }
-    .kpi-strip { grid-template-columns: 1fr 1fr; }
-    .kpi-strip .kpi:nth-child(3) { border-left: 0; }
-    .kpi-strip .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
   }
   @media (max-width: 760px) {
     .topbar-in { height: auto; flex-wrap: wrap; gap: var(--s3) var(--s5); padding: var(--s3) var(--s4) 0; }
@@ -287,9 +292,13 @@
     .legend { padding-inline: var(--s4); }
     .story, .panel { padding: var(--s5) var(--s4); }
     .hero { font-size: 64px; }
-    .bar { grid-template-columns: minmax(0, 1fr) 56px; gap: var(--s1) var(--s3); }
+    .lead h2 { font-size: 26px; }
+    .lead.with-field { align-items: flex-start; flex-direction: column; gap: var(--s3); }
+    .views { margin-bottom: var(--s5); }
+    .big table { font-size: 15px; }
+    .bar-track { width: 60px; }
+    .bar { grid-template-columns: minmax(0, 1fr) 72px; gap: var(--s1) var(--s3); }
     .bar .b-track { grid-column: 1 / -1; grid-row: 2; height: 12px; }
-    .kpi-strip .kpi { padding: var(--s4); }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
@@ -304,9 +313,9 @@
       <h1 class="brand-product">HydraMetric</h1>
     </div>
     <nav class="tabs" aria-label="Ekranlar">
-      <button class="tab active" id="tab-map" data-screen="map">Sızıntı</button>
-      <button class="tab" id="tab-results" data-screen="results">Sonuçlar</button>
-      <button class="tab" id="tab-turkey" data-screen="turkey">Türkiye 2028</button>
+      <button class="tab active" id="tab-map" data-screen="map">Harita</button>
+      <button class="tab" id="tab-results" data-screen="results">Doğruluk</button>
+      <button class="tab" id="tab-turkey" data-screen="turkey">Su kaybı</button>
     </nav>
     <span id="status-pill">Yerel, çevrimdışı</span>
     <button class="theme-btn" id="theme-btn" type="button">Koyu tema</button>
@@ -322,10 +331,10 @@
       <div class="legend">
         <div class="ramp">Sızıntının yarattığı basınç düşüşü<i></i><small><span>0</span><span id="ramp-max"></span></small></div>
         <span><svg><line x1="2" y1="7" x2="16" y2="7" style="stroke:var(--leak);stroke-width:4"/></svg>Sızan boru</span>
-        <span><svg><line x1="2" y1="7" x2="16" y2="7" style="stroke:var(--candidate);stroke-width:4"/></svg>En olası 3 boru</span>
-        <span><svg><circle cx="9" cy="7" r="5.5" style="fill:var(--meter)"/></svg>Ölçer</span>
-        <span><svg><circle cx="9" cy="7" r="6" style="fill:none;stroke:var(--candidate);stroke-width:2"/></svg>300 m bölgesi (yaklaşık)</span>
-        <span><svg><circle cx="9" cy="7" r="5.5" style="fill:var(--accent)"/></svg>Taşınan ölçer</span>
+        <span data-when="alarm"><svg><line x1="2" y1="7" x2="16" y2="7" style="stroke:var(--candidate);stroke-width:4"/></svg>En olası 3 boru</span>
+        <span data-when="meter"><svg><circle cx="9" cy="7" r="5.5" style="fill:var(--meter)"/></svg>Ölçer</span>
+        <span data-when="alarm"><svg><circle cx="9" cy="7" r="6" style="fill:none;stroke:var(--candidate);stroke-width:2"/></svg>300 m bölgesi (yaklaşık)</span>
+        <span data-when="moved"><svg><circle cx="9" cy="7" r="5.5" style="fill:var(--accent)"/></svg>Taşınan ölçer</span>
         <span><svg><rect x="4" y="2" width="10" height="10" style="fill:var(--ink-2)"/></svg>Su kaynağı, depo</span>
       </div>
     </div>
@@ -344,157 +353,183 @@
     </aside>
   </section>
 
-  <!-- ================= EKRAN 2: SONUCLAR ================= -->
+  <!-- ================= EKRAN 2: DOGRULUK ================= -->
   <section id="screen-results" class="screen">
-    <div id="avg-card" style="display:none">
-      <div class="section-head">
-        <h2>Bütün borularda ortalama ne diyor?</h2>
-        <p>Her borudaki sızıntı tek tek denendi (6 m³/sa, 4 hafta). Çubuklar, sızıntıların yüzde kaçında gösterilen yerin gerçek yere 300 m'den yakın olduğunu gösterir.</p>
-      </div>
-      <div class="panel">
+    <div class="views" role="group" aria-label="Doğruluk bölümleri">
+      <button class="view-btn active" data-view="placement">Ölçer yerleşimi</button>
+      <button class="view-btn" data-view="contest">Yarışma sonucu</button>
+    </div>
+
+    <div class="view active" id="view-placement">
+      <div id="avg-card" style="display:none">
+        <div class="lead">
+          <h2>Doğru bölgeyi ne sıklıkla buluyoruz?</h2>
+          <p>Doğru bölge: gösterdiğimiz yer, sızıntıya 300 metreden yakın.</p>
+        </div>
         <div class="bars" id="avg-bars"></div>
         <p class="note" id="avg-note"></p>
         <details>
-          <summary>Bütün düzenler ve varsayımlar</summary>
+          <summary>Bütün sonuçlar ve varsayımlar</summary>
+          <p class="note" id="avg-more"></p>
           <div class="table-wrap" id="avg-wrap"></div>
         </details>
+        <details id="failure-card" style="display:none">
+          <summary>Kaçırdığımız bir sızıntı</summary>
+          <div id="failure-body"></div>
+        </details>
       </div>
-    </div>
-
-    <div class="section split">
-      <div class="panel">
-        <h3>Tek bir ölçerde sızıntı böyle birikir</h3>
-        <p class="mini" id="cusum-label">—</p>
+      <details>
+        <summary>Tek bir ölçerde sızıntının izi</summary>
+        <p class="note" id="cusum-label">—</p>
         <div id="cusum-wrap">
           <svg id="cusum-svg" viewBox="0 0 620 190" role="img" aria-label="CUSUM grafiği"></svg>
           <div id="cusum-empty" class="placeholder" style="display:none">CUSUM serisi bu demoda yok.</div>
         </div>
         <p class="note" id="cusum-note" style="display:none"></p>
-      </div>
-      <div class="panel" id="failure-card" style="display:none">
-        <h3>Kaçırdığımız bir sızıntı</h3>
-        <div id="failure-body"></div>
-      </div>
+      </details>
     </div>
 
-    <div class="section">
-      <div class="section-head">
-        <h2>BattLeDIM yarışmasında nerede olurduk?</h2>
-        <p>Yarışmanın simülasyonla üretilmiş 2019 verisi. Bir sızıntı, yeri 300 m içinde gösterilirse yakalanmış sayılır.</p>
+    <div class="view" id="view-contest">
+      <div class="lead">
+        <h2 id="bench-title">BattLeDIM yarışmasıyla kıyas</h2>
+        <p>BattLeDIM, sızıntı bulma yarışması. Veriler simülasyonla üretilmiş.</p>
       </div>
-      <div class="panel">
-        <div class="table-wrap" id="bench-wrap"></div>
+      <div class="table-wrap big" id="bench-wrap"></div>
+      <p class="note" id="bench-note"></p>
+      <details>
+        <summary>Bütün satırlar ve yöntem</summary>
+        <div class="table-wrap" id="bench-all"></div>
         <p class="note" id="bench-footnote"></p>
         <p class="note" id="bench-meta"></p>
-      </div>
+      </details>
     </div>
   </section>
 
-  <!-- ================= EKRAN 3: TURKIYE 2028 ================= -->
+  <!-- ================= EKRAN 3: SU KAYBI ================= -->
   <section id="screen-turkey" class="screen">
-    <div class="kpi-strip" id="tr-kpis"></div>
+    <div class="views" role="group" aria-label="Su kaybı bölümleri">
+      <button class="view-btn active" data-view="districts">İlçeler</button>
+      <button class="view-btn" data-view="report">Rapor</button>
+      <button class="view-btn" data-view="faults">Arızalar</button>
+      <button class="view-btn" data-view="own">Kendi veriniz</button>
+    </div>
 
-    <div class="section split wide-left">
-      <div class="panel">
-        <div class="section-head">
-          <h2>İzmir'de ilçelerin su kaybı</h2>
+    <div class="view active" id="view-districts">
+      <div class="lead with-field">
+        <div>
+          <h2 id="izsu-title">İzmir'de ilçelerin su kaybı</h2>
+          <p id="izsu-sub">2028 hedefi: en fazla %25 kayıp.</p>
         </div>
-        <div class="controls">
-          <label class="field">Yıl
-            <select id="izsu-year"></select>
-          </label>
-          <span class="mini">Hedef en fazla %25. Bir ilçe seçince yandaki hesap o ilçeye geçer.</span>
-        </div>
-        <div class="table-wrap" id="izsu-table-wrap"></div>
-        <p class="note">2019 ve 2020'de birebir aynı olan satırlar silinmedi, işaretlendi. Kayıp kalemleri birbirini tutmayan satırlar da ayrıca işaretlenir. Boş hücre, sıfır değil eksik veridir.</p>
-        <p class="note" id="izsu-meta"></p>
+        <label class="field">Yıl <select id="izsu-year"></select></label>
       </div>
-
-      <div class="side" id="tr-side">
+      <div class="split wide-left">
+        <div>
+          <div class="table-wrap big" id="izsu-table-wrap"></div>
+          <button class="link-btn" id="izsu-more" type="button"></button>
+        </div>
         <div class="panel">
-          <div class="section-head"><h2>Hedefe inilirse ne kazanılır?</h2></div>
-          <p id="impact-target">—</p>
-          <div class="kpi-grid" id="impact-kpis"></div>
-          <div class="slider-row">
-            <label for="kwh-slider">Enerji yoğunluğu (kWh/m³)</label>
-            <input id="kwh-num" type="number" step="0.01" min="0" max="2" value="0.46" aria-label="Enerji yoğunluğu değeri">
-            <input id="kwh-slider" type="range" min="0.2" max="1.0" step="0.01" value="0.46">
-            <span class="mini" id="kwh-tag"></span>
-          </div>
-          <div class="slider-row">
-            <label for="tl-slider">Su değeri (TL/m³)</label>
-            <input id="tl-num" type="number" step="0.1" min="0" max="200" value="26.9" aria-label="Su değeri">
-            <input id="tl-slider" type="range" min="5" max="60" step="0.1" value="26.9">
-            <span class="mini" id="tl-tag"></span>
-          </div>
+          <p id="impact-target" class="impact-name">—</p>
+          <div id="impact-kpis"></div>
+          <button class="btn" id="to-report" type="button">Bu ilçenin raporunu hazırla</button>
           <details>
-            <summary>Hesap ve kaynaklar</summary>
-            <p class="note" style="margin-top:0">
+            <summary>Hesabı değiştir</summary>
+            <div class="slider-row">
+              <label for="kwh-slider">Enerji yoğunluğu (kWh/m³)</label>
+              <input id="kwh-num" type="number" step="0.01" min="0" max="2" value="0.46" aria-label="Enerji yoğunluğu değeri">
+              <input id="kwh-slider" type="range" min="0.2" max="1.0" step="0.01" value="0.46">
+              <span class="mini" id="kwh-tag"></span>
+            </div>
+            <div class="slider-row">
+              <label for="tl-slider">Su değeri (TL/m³)</label>
+              <input id="tl-num" type="number" step="0.1" min="0" max="200" value="26.9" aria-label="Su değeri">
+              <input id="tl-slider" type="range" min="5" max="60" step="0.1" value="26.9">
+              <span class="mini" id="tl-tag"></span>
+            </div>
+            <p class="note" id="impact-tl"></p>
+            <p class="note">
               Kurtarılacak su = sisteme giren su × (kayıp % − 25) / 100. Enerji = su × kWh/m³.
               CO₂ = enerji × 0,474 tCO2/MWh (ETKB 2022, dağıtım hattından bağlı tüketim noktası). Değer = su × su değeri.
               0,46 kWh/m³: İncheon (Kore) örneği, yalnız içme suyu (Min et al. 2024, doi:10.3390/w16172473).
               26,9 TL/m³: KASKİ 2024 örneği, <b>DY (doğrulanamadı)</b>.
             </p>
           </details>
-          <p class="note">Bu, ulaşılabilecek en yüksek kazançtır. Gerçek kazanç sahada ölçülür.</p>
-        </div>
-
-        <div class="panel" style="margin-top:24px">
-          <div class="section-head"><h2>Su kaybı raporu taslağı</h2></div>
-          <div class="controls">
-            <label class="field">İlçe
-              <select id="report-district"></select>
-            </label>
-            <label class="field inline">
-              <input type="checkbox" id="report-ollama"> Yerel yapay zekâ ile yaz
-            </label>
-            <button class="btn" id="report-btn">Rapor oluştur</button>
-          </div>
-          <p class="mini">Rapordaki her sayı yüklenen veriden gelir. Yapay zekâ veride olmayan bir sayı yazarsa hazır şablon kullanılır.</p>
-          <div id="report-msg" class="msg" role="status"></div>
-          <div id="report-out" style="display:none" class="report-box">
-            <div class="badge-row" id="report-badges"></div>
-            <pre id="report-text"></pre>
-          </div>
         </div>
       </div>
+      <details>
+        <summary>Veri uyarıları ve kaynak</summary>
+        <p class="note">Kopya satır: 2019 ve 2020 verisi birebir aynı. Denge uyarısı: kayıp kalemleri birbirini tutmuyor.
+          Bu satırlar silinmedi, işaretlendi. Boş hücre, sıfır değil eksik veridir.</p>
+        <p class="note" id="izsu-meta"></p>
+      </details>
     </div>
 
-    <div class="section panel">
-      <div class="section-head">
-        <h2>İstanbul'da bina sayısına göre en çok arıza çıkan mahalleler</h2>
-        <p>1.000 bina başına arıza. Büyük mahalle haksız yere öne çıkmasın diye bina sayısına bölünür.</p>
+    <div class="view" id="view-report">
+      <div class="lead">
+        <h2>Su kaybı raporu taslağı</h2>
+        <p>İlçeyi seç, taslak metin hazırlansın.</p>
       </div>
-      <div class="table-wrap" id="iski-table-wrap"></div>
-      <p class="note" id="iski-note"></p>
-      <p class="note" id="iski-meta"></p>
+      <div class="controls">
+        <label class="field">İlçe
+          <select id="report-district"></select>
+        </label>
+        <button class="btn" id="report-btn">Rapor oluştur</button>
+        <label class="field inline">
+          <input type="checkbox" id="report-ollama"> Yerel yapay zekâ ile yaz
+        </label>
+      </div>
+      <div id="report-msg" class="msg" role="status"></div>
+      <div id="report-out" style="display:none" class="report-box panel">
+        <pre id="report-text"></pre>
+        <div class="badge-row" id="report-badges"></div>
+      </div>
+      <p class="note">Yapay zekâ veride olmayan bir sayı yazarsa hazır şablon kullanılır.</p>
     </div>
 
-    <div class="section panel">
-      <div class="section-head">
+    <div class="view" id="view-faults">
+      <div class="lead">
+        <h2>İstanbul'da borular en çok nerede arızalanıyor?</h2>
+        <p id="iski-sub">Çağrı merkezine gelen arıza, 1.000 bina başına.</p>
+      </div>
+      <div class="table-wrap big" id="iski-table-wrap"></div>
+      <details>
+        <summary>Tahmin modeli ve kaynak</summary>
+        <p class="note" id="iski-note"></p>
+        <div class="table-wrap" id="iski-all"></div>
+        <p class="note" id="iski-meta"></p>
+      </details>
+    </div>
+
+    <div class="view" id="view-own">
+      <div class="lead">
         <h2>Kendi verinizi deneyin</h2>
-        <p>Dosya yalnızca bu bilgisayarda okunur, kaydedilmez.</p>
+        <p>Dosya bu bilgisayardan çıkmaz ve kaydedilmez.</p>
       </div>
       <div class="controls">
         <input type="file" id="csv-file" class="sr-only" accept=".csv,.txt">
         <label class="file-pick" for="csv-file"><span id="csv-name" aria-live="polite">CSV dosyası seç</span></label>
         <button class="btn" id="csv-btn">Dosyayı özetle</button>
       </div>
-      <p class="mini">
-        Gereken sütunlar: <code>YIL</code>, <code>ILCE</code>, <code>SU_KAYIPLARI</code>, <code>SISTEME_GIREN_SU_MIKTARI</code>.
-        İsteğe bağlı: <code>SATILAN_SU</code>, <code>FIZIKI_KAYIP</code>, <code>IDARI_KAYIP</code>.
-        Ayırıcı <code>;</code> ya da <code>,</code> olabilir.
-      </p>
       <div id="csv-msg" class="msg" role="status"></div>
       <div class="table-wrap scroll-y" id="csv-out"></div>
+      <details>
+        <summary>Dosyada hangi sütunlar olmalı?</summary>
+        <p class="note">
+          Gerekli: <code>YIL</code>, <code>ILCE</code>, <code>SU_KAYIPLARI</code>, <code>SISTEME_GIREN_SU_MIKTARI</code>.
+          İsteğe bağlı: <code>SATILAN_SU</code>, <code>FIZIKI_KAYIP</code>, <code>IDARI_KAYIP</code>.
+          Ayırıcı <code>;</code> ya da <code>,</code> olabilir.
+        </p>
+      </details>
     </div>
   </section>
 </main>
 
 <footer>
-  <p>HydraMetric, YokKota takımı, KodRota Ulusal Hackathon 2026. Hesaplar önceden yapılmıştır, ekran yalnızca sonuçları okur.
-  Mevzuat: Su Kayıplarının Kontrolü Yönetmeliği (RG 08.05.2014/28994; değ. 31.08.2019/30874), Teknik Usuller Tebliği (RG 16.07.2015/29418),
-  Su Verimliliği Yönetmeliği (RG 27.12.2024/32765). Yarışma sonuçları: Vrachimis vd., BattLeDIM ön baskısı, Zenodo 6641304, Tablo 4.</p>
+  <details>
+    <summary>Mevzuat ve kaynaklar</summary>
+    <p>Su Kayıplarının Kontrolü Yönetmeliği (RG 08.05.2014/28994; değ. 31.08.2019/30874), Teknik Usuller Tebliği (RG 16.07.2015/29418),
+    Su Verimliliği Yönetmeliği (RG 27.12.2024/32765). Yarışma sonuçları: Vrachimis vd., BattLeDIM ön baskısı, Zenodo 6641304, Tablo 4.
+    Hesaplar önceden yapılmıştır, ekran sonuçları okur. YokKota takımı, KodRota Ulusal Hackathon 2026.</p>
+  </details>
 </footer>
 
 <script>
@@ -561,6 +596,20 @@ document.querySelectorAll(".tab").forEach((btn) => {
     if (btn.dataset.screen !== "map") stopAuto();
     if (btn.dataset.screen === "turkey") initTurkey();
   });
+});
+
+function showView(name) {
+  const view = $("view-" + name), screen = view.closest(".screen");
+  screen.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v === view));
+  screen.querySelectorAll(".view-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.view === name);
+    b.setAttribute("aria-pressed", b.dataset.view === name);
+  });
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll(".view-btn").forEach((b) => {
+  b.setAttribute("aria-pressed", b.classList.contains("active"));
+  b.addEventListener("click", () => showView(b.dataset.view));
 });
 
 /* ---------------- tema ---------------- */
@@ -856,6 +905,8 @@ function renderStep(i) {
   }
   // active sensors (amber): ALL nodes listed in st.sensors, drawn from node coordinates
   drawStepSensors(st);
+  const shown = { alarm: !!loc, meter: (st.sensors || []).length > 0, moved: (st.moved_to || []).length > 0 };
+  document.querySelectorAll(".legend [data-when]").forEach((e) => { e.hidden = !shown[e.dataset.when]; });
 
   $("step-story").textContent = stepStory(st, demo.leak || {});
 
@@ -999,7 +1050,7 @@ function renderFailure() {
   card.style.display = "block";
   const share = typeof fe.share_of_pipes === "number" ? ` Boruların ${frac(fe.share_of_pipes)} kadarı böyle.` : "";
   $("failure-body").innerHTML =
-    `<p style="margin-top:8px"><b>${esc(fe.pipe_id || "—")}</b> borusundaki sızıntıyı iki yerleşim de 4 haftada fark edemedi: basınç izi ölçüm hatasının altında kalıyor.${esc(share)}</p>
+    `<p class="note"><b>${esc(fe.pipe_id || "—")}</b> borusundaki sızıntıyı iki yerleşim de 4 haftada fark edemedi: basınç izi ölçüm hatasının altında kalıyor.${esc(share)}</p>
      <p class="note">Küçük sızıntılarda (3 m³/sa) bu çok daha sık olur ve ölçerleri taşımak da fark yaratmaz.</p>`;
 }
 
@@ -1029,15 +1080,17 @@ function renderAverage() {
 
   const fu = rows.filter((r) => r.mode === "follow_up_mobile3").sort((a, b) => a.mobile_bias_m - b.mobile_bias_m);
   const ex = d.example_selection || {};
+  $("avg-note").textContent = "Simülasyon: her boruda saatte 6 m³ sızıntı, 4 hafta." +
+    (fu.length > 1 ? ` Taşımanın sonucu, yeni yerin normal basıncının ne kadar iyi bilindiğine göre ${frac(Math.min(...fu.map((r) => r.isolate_300m_rate)), 0)} ile ${frac(Math.max(...fu.map((r) => r.isolate_300m_rate)), 0)} arasında değişir.` : "");
   const parts = ["Oranlar bütün sızıntılara göredir; fark edilmeyenler de paydaya girer."];
   if (fu.length > 1) {
-    parts.push("Taşımanın kazancı, yeni yerin normal basıncının ne kadar iyi bilindiğine bağlıdır: " +
+    parts.push("Yeni yerin normal basıncındaki hataya göre taşımanın sonucu: " +
       fu.map((r) => `${fmtNum(r.mobile_bias_m * 100)} cm hatayla ${frac(r.isolate_300m_rate, 0)}`).join(", ") + ".");
   }
   if (ex.share_of_pipes != null) {
     parts.push(`Haritadaki örnek anlatım için seçildi; boruların ${frac(ex.share_of_pipes, 0)} kadarı böyle davranır.`);
   }
-  $("avg-note").textContent = parts.join(" ");
+  $("avg-more").textContent = parts.join(" ");
 
   const head = ["Düzen", "Yeni yerin normal basınç hatası", "Fark edilen", "300 m içinde", "Alarm anında 300 m içinde",
     "İlk taşımadan sonra", "Ölçerler yerinde kalsaydı", "Alarm başına taşıma"];
@@ -1053,26 +1106,25 @@ function renderBenchmark() {
   const b = state.bench;
   const wrap = $("bench-wrap");
   if (!b || !Array.isArray(b.rows)) { wrap.innerHTML = '<div class="placeholder">Benchmark verisi yok.</div>'; return; }
-  const cols = ["Takım", "Sızıntılar", "Yakalanan", "Yanlış alarm", "Ortanca gecikme", "Net skor", "Ayarlanmış hidrolik model"];
+  const isOurs = (r) => String(r.team || "").startsWith("HidroMetrik"), isIf = (r) => /\(IF\)/.test(r.team || "");
+  const name = (r) => isOurs(r) ? (isIf(r) ? "HydraMetric, Isolation Forest denemesi" : "HydraMetric") : r.team;
   const subsets = { official_23: "Yarışmanın 23'ü", new_19: "2019'da başlayan 19" };
-  const html = [];
-  html.push("<table><thead><tr>" + cols.map((c, i) => `<th${i >= 2 && i <= 5 ? ' class="num"' : ""}>${esc(c)}</th>`).join("") + "</tr></thead><tbody>");
-  b.rows.forEach((r) => {
-    const ours = String(r.team || "").startsWith("HidroMetrik");
-    const isIf = /\(IF\)/.test(r.team || "");
-    const name = ours ? (isIf ? "HydraMetric, Isolation Forest denemesi" : "HydraMetric") : r.team;
-    html.push(`<tr${ours && !isIf ? ' class="hl"' : ""}>
-      <td>${esc(name)}</td>
-      <td>${esc(subsets[r.subset] || r.subset || "—")}</td>
-      <td class="num">${r.tpr == null ? "—" : `${fmtNum(Math.round(r.tpr * r.events))} / ${fmtNum(r.events)}`}</td>
-      <td class="num">${r.fp == null ? "—" : fmtNum(r.fp)}</td>
-      <td class="num">${r.delay_h_median == null ? "—" : `${fmtNum(r.delay_h_median / 24)} gün`}</td>
-      <td class="num">${fmtEuro(r.score_eur)}</td>
-      <td>${r.uses_calibrated_model === true ? "Kullandı" : (r.uses_calibrated_model === false ? "Kullanmadı" : "—")}</td>
-    </tr>`);
-  });
-  html.push("</tbody></table>");
-  wrap.innerHTML = html.join("");
+  const num = (v) => `<td class="num">${v}</td>`;
+  const caught = (r) => r.tpr == null ? "—" : `${fmtNum(Math.round(r.tpr * r.events))} / ${fmtNum(r.events)}`;
+  const table = (cols, rows) => `<table><thead><tr>${cols.map(([c, n]) => `<th${n ? ' class="num"' : ""}>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`;
+  const delay = (r) => r.delay_h_median == null ? "—" : `${fmtNum(r.delay_h_median / 24)} gün`;
+
+  const main = b.rows.filter((r) => r.subset === "official_23" && !isIf(r)).sort((x, y) => y.tpr - x.tpr);
+  const us = main.find(isOurs);
+  if (us) $("bench-title").textContent = `Sızıntı bulma yarışmasında ${us.events} sızıntının ${Math.round(us.tpr * us.events)} tanesini bulurduk.`;
+  wrap.innerHTML = table([["Takım"], ["Bulunan sızıntı", 1], ["Yanlış alarm", 1], ["Net skor", 1]], main.map((r) =>
+    `<tr${isOurs(r) ? ' class="hl"' : ""}><td>${esc(name(r))}</td>${num(caught(r))}${num(r.fp == null ? "—" : fmtNum(r.fp))}${num(fmtEuro(r.score_eur))}</tr>`).join(""));
+  $("bench-note").textContent = "Diğer iki takım ölçümlere göre ayarlanmış hidrolik model kullandı. Biz kullanmadık." +
+    (us ? ` Bulduğumuz sızıntıyı ortanca ${delay(us)} sonra fark ettik.` : "");
+  $("bench-all").innerHTML = table([["Takım"], ["Sızıntılar"], ["Yakalanan", 1], ["Yanlış alarm", 1], ["Ortanca gecikme", 1], ["Net skor", 1], ["Ayarlanmış hidrolik model"]],
+    b.rows.map((r) => `<tr${isOurs(r) && !isIf(r) ? ' class="hl"' : ""}><td>${esc(name(r))}</td><td>${esc(subsets[r.subset] || r.subset || "—")}</td>
+      ${num(caught(r))}${num(r.fp == null ? "—" : fmtNum(r.fp))}${num(delay(r))}${num(fmtEuro(r.score_eur))}
+      <td>${r.uses_calibrated_model === true ? "Kullandı" : (r.uses_calibrated_model === false ? "Kullanmadı" : "—")}</td></tr>`).join(""));
   const meta = b.meta || {};
   $("bench-footnote").textContent = "Kazanan takımlar ölçümlere göre ayarlanmış hidrolik model kullandı. Biz alarmı yalnız ölçümlerden veriyoruz, yeri bulurken ayarlanmamış hazır modeli kullanıyoruz. Gecikme, 2019'da başlayan ve yakalanan sızıntıların ortancasıdır." +
     " Eğitim ve eşik ayarı yalnızca 2018 verisiyle yapıldı. 2019'a geliştirme sırasında bir ön denetimde bakıldı; eşikler bu veriye göre seçilmedi." +
@@ -1118,7 +1170,7 @@ async function initMap() {
 }
 
 /* =====================================================================
-   EKRAN 2 — Türkiye 2028 uyum: İZSU, İSKİ, CSV, rapor
+   EKRAN 3 — Su kaybı: İZSU, rapor, İSKİ, CSV
    ===================================================================== */
 async function initTurkey() {
   if (state.izsu && state.iski) return;
@@ -1129,7 +1181,6 @@ async function initTurkey() {
   if (rb.status === "fulfilled") { state.iski = rb.value; renderIski(); } else {
     $("iski-table-wrap").innerHTML = `<div class="placeholder">İSKİ verisi yok: ${esc(rb.reason.message)}</div>`;
   }
-  renderTopKpis();
 }
 
 function izsuRows(year) {
@@ -1152,9 +1203,12 @@ function renderIzu() {
     state.izsuYear = Number(sel.value);
     state.selected = null;
     renderIzuTable();
+    renderReportControls();
     renderImpact();
   };
   $("izsu-meta").textContent = data.meta && data.meta.source ? "Kaynak: " + data.meta.source : "";
+  $("izsu-more").onclick = () => { state.izsuAll = !state.izsuAll; renderIzuTable(); };
+  $("to-report").onclick = () => { $("report-district").value = state.selected; showView("report"); runReport(); };
   renderIzuTable();
   renderReportControls();
   renderImpact();
@@ -1168,23 +1222,25 @@ function renderIzuTable() {
   if (!state.selected || !rows.some((r) => r.district === state.selected)) {
     state.selected = worstDistrict(year);
   }
-  const head = `<thead><tr><th>İlçe</th><th class="num">Sisteme giren (m³)</th><th class="num">Kayıp (m³)</th>
-    <th>Kayıp oranı</th><th class="num">Hedefe fark</th><th>Veri uyarısı</th></tr></thead>`;
-  const body = rows.map((r) => {
+  const over = rows.filter((r) => r.gap_to_25pct > 0).length;
+  const tot = (data.totals || []).find((t) => t.year === year);
+  $("izsu-title").textContent = `İzmir'de ${rows.length} ilçenin ${over} tanesi hedefin üstünde.`;
+  $("izsu-sub").textContent = "2028 hedefi: en fazla %25 kayıp." + (tot ? ` İzmir geneli ${year} yılında ${pctNum(tot.loss_pct, 1)}.` : "");
+  const FIRST = 8;
+  $("izsu-more").hidden = rows.length <= FIRST;
+  $("izsu-more").textContent = state.izsuAll ? "Daha az göster" : `${rows.length} ilçenin tümünü göster`;
+  const head = `<thead><tr><th>İlçe</th><th>Kayıp oranı</th><th class="num">Kaybolan su (m³)</th><th>Veri uyarısı</th></tr></thead>`;
+  const body = (state.izsuAll ? rows : rows.slice(0, FIRST)).map((r) => {
     const flag = [];
     if (r.quality_flag === "duplicate_row_2019_2020") flag.push(["Kopya satır", "2019 ve 2020 satırları birebir aynı"]);
-    if (Array.isArray(r.balance_issues) && r.balance_issues.length) flag.push(["Denge uyarısı", "Fiziki ve idari kaybın toplamı, toplam kayıpla tutmuyor"]);
-    const gapCls = r.gap_to_25pct == null ? "" : (r.gap_to_25pct > 0 ? "bad" : "good");
+    if (Array.isArray(r.balance_issues) && r.balance_issues.length) flag.push(["Denge uyarısı", "Kayıp kalemleri birbirini tutmuyor"]);
     const barW = Math.max(0, Math.min(100, r.loss_pct == null ? 0 : r.loss_pct));
-    const barCls = r.gap_to_25pct == null ? "" : (r.gap_to_25pct > 0 ? "" : "ok");
-    const sel = r.district === state.selected ? " sel" : "";
-    return `<tr class="clickable${sel}" data-district="${esc(r.district)}">
+    const ok = r.gap_to_25pct != null && r.gap_to_25pct <= 0;
+    return `<tr class="clickable${r.district === state.selected ? " sel" : ""}" data-district="${esc(r.district)}">
       <td><b>${esc(r.district)}</b></td>
-      <td class="num">${fmtNum(r.system_input_m3)}</td>
+      <td class="bar-cell"><span class="bar-track"><span class="bar-fill${ok ? " ok" : ""}" style="width:${barW}%"></span></span>${pctNum(r.loss_pct, 1)}</td>
       <td class="num">${fmtNum(r.loss_m3)}</td>
-      <td class="bar-cell"><span class="bar-track"><span class="bar-fill ${barCls}" style="width:${barW}%"></span></span>${pctNum(r.loss_pct, 1)}</td>
-      <td class="num ${gapCls}">${r.gap_to_25pct == null ? "—" : (r.gap_to_25pct > 0 ? "+" : "") + fmtNum(r.gap_to_25pct, 1)}</td>
-      <td>${flag.length ? flag.map(([t, why]) => `<span class="tag warn flag" title="${esc(why)}">${esc(t)}</span>`).join("") : '<span class="muted">—</span>'}</td>
+      <td>${flag.map(([t, why]) => `<span class="tag warn flag" title="${esc(why)}">${esc(t)}</span>`).join("")}</td>
     </tr>`;
   }).join("");
   $("izsu-table-wrap").innerHTML = `<table>${head}<tbody>${body}</tbody></table>`;
@@ -1195,34 +1251,6 @@ function renderIzuTable() {
       renderImpact();
     });
   });
-}
-
-function renderTopKpis() {
-  const cards = [];
-  if (state.izsu) {
-    const data = state.izsu;
-    const ly = data.summary && data.summary.latest_year;
-    const tot = (data.totals || []).find((t) => t.year === ly);
-    const above = (data.summary && data.summary.districts_above_target) || [];
-    const dups = (data.summary && data.summary.duplicate_districts) || [];
-    const nly = ly ? izsuRows(ly).length : null;
-    cards.push(`<div class="kpi"><div class="k-label">İzmir geneli su kaybı, ${ly || ""}</div>
-      <div class="k-val">${tot ? pctNum(tot.loss_pct, 1) : "—"}</div>
-      <div class="k-sub">hedef en fazla %25${tot ? ", " + fmtNum(tot.loss_m3) + " m³ kayıp" : ""}</div></div>`);
-    cards.push(`<div class="kpi"><div class="k-label">Hedefi aşan ilçe, ${ly || ""}</div>
-      <div class="k-val">${above.length} <span class="muted">/ ${nly || "—"}</span></div>
-      <div class="k-sub">${above.slice(0, 3).map(esc).join(", ")}${above.length > 3 ? " …" : ""}</div></div>`);
-    cards.push(`<div class="kpi"><div class="k-label">2019 ve 2020 verisi aynı olan ilçe</div>
-      <div class="k-val">${dups.length}</div>
-      <div class="k-sub">silinmedi, işaretlendi: ${dups.slice(0, 3).map(esc).join(", ")}${dups.length > 3 ? " …" : ""}</div></div>`);
-  }
-  if (state.iski && state.iski.metrics) {
-    const m = state.iski.metrics;
-    cards.push(`<div class="kpi"><div class="k-label">İstanbul arıza tahmini (R²)</div>
-      <div class="k-val">${m.r2_naive != null ? fmtNum(m.r2_naive, 2) : "—"} → ${m.r2_ridge != null ? fmtNum(m.r2_ridge, 2) : "—"}</div>
-      <div class="k-sub">geçen yılı tekrarlamak → modelimiz, ${m.n != null ? fmtNum(m.n) : "—"} mahalle</div></div>`);
-  }
-  $("tr-kpis").innerHTML = cards.join("");
 }
 
 function currentImpactRow() {
@@ -1241,6 +1269,7 @@ function renderImpact() {
   if (!row) {
     $("impact-target").textContent = "Bir ilçe satırı seçin.";
     $("impact-kpis").innerHTML = "";
+    $("impact-tl").textContent = "";
     return;
   }
   const gap = row.gap_to_25pct;
@@ -1250,23 +1279,18 @@ function renderImpact() {
   const energy = volume * kwh;
   const co2 = energy / 1000 * 0.474; // tCO2e (0.474 tCO2/MWh, ETKB 2022 — dağıtım hattından bağlı tüketim noktası)
   const value = volume * tl;
-  $("impact-target").innerHTML = over
-    ? `<b>${esc(row.district)} (${state.izsuYear})</b>: kayıp ${pctNum(row.loss_pct, 1)}, hedefin <b class="bad">+${fmtNum(gap, 1)} puan</b> üstünde. Sistem girişi ${fmtNum(sysIn)} m³.`
-    : `<b>${esc(row.district)} (${state.izsuYear})</b>: ${gap == null ? "kayıp oranı hesaplanamadı." : "kayıp oranı %25 hedefi içinde; kurtarılacak hacim yok."}`;
-  $("impact-kpis").innerHTML = [
-    { l: "Kurtarılacak su", v: fmtNum(volume), s: over ? "m³, %25 hedefine inilirse" : "m³, zaten hedefte" },
-    { l: "Enerji", v: fmtNum(energy), s: "kWh" },
-    { l: "Karbon", v: fmtNum(co2, 1), s: "ton CO₂" },
-    { l: "Suyun değeri", v: fmtNum(value), s: "TL, varsayım, doğrulanmadı", cls: "dim" },
-  ].map((k) => `<div class="kpi"><div class="k-label">${esc(k.l)}</div>
-      <div class="k-val ${k.cls || ""}">${esc(k.v)}</div><div class="k-sub">${esc(k.s)}</div></div>`).join("");
+  $("impact-target").textContent = row.district;
+  $("impact-kpis").innerHTML = over
+    ? `<p class="big-num">${fmtNum(volume)}<small>m³</small></p>
+       <p class="big-sub">Kayıp ${pctNum(row.loss_pct, 1)} yerine %25 olsa bir yılda en fazla bu kadar su kurtulur.</p>
+       <dl class="facts"><div><dt>Enerji</dt><dd>${fmtNum(energy)} kWh</dd></div><div><dt>Karbon</dt><dd>${fmtNum(co2, 1)} ton CO₂</dd></div></dl>`
+    : `<p class="big-sub">${gap == null ? "Veri eksik olduğu için kayıp oranı hesaplanamadı." : `Kayıp ${pctNum(row.loss_pct, 1)}. Hedefin içinde.`}</p>`;
+  $("impact-tl").textContent = over ? `Suyun değeri: ${fmtNum(value)} TL (varsayım, doğrulanmadı).` : "";
 }
 
 function renderReportControls() {
   const sel = $("report-district");
-  const data = state.izsu;
-  const ly = (data.summary && data.summary.latest_year) || state.izsuYear;
-  const names = izsuRows(ly).filter((d) => d.loss_pct != null)
+  const names = izsuRows(state.izsuYear).filter((d) => d.loss_pct != null)
     .sort((a, b) => b.loss_pct - a.loss_pct).map((d) => d.district);
   sel.innerHTML = names.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
   if (names.includes("KINIK")) sel.value = "KINIK";
@@ -1308,16 +1332,18 @@ function renderIski() {
   const m = data.metrics || {};
   $("iski-meta").textContent = data.meta && data.meta.source ? "Kaynak: " + data.meta.source : "";
   const rows = (data.mahalleler || []).slice().sort((a, b) => (b.faults_per_1000_buildings || 0) - (a.faults_per_1000_buildings || 0)).slice(0, 12);
-  const head = `<thead><tr><th>Mahalle</th><th>İlçe</th><th class="num">Bina</th><th class="num">Arıza</th>
-    <th class="num">Arıza / 1.000 bina</th><th class="num">Modelimizin tahmini</th><th class="num">Geçen yılı tekrarlamak</th>
-    <th class="num">1980 öncesi bina payı</th></tr></thead>`;
-  const body = (rows.length ? rows : []).map((r) => `<tr>
+  const th = (cols) => `<thead><tr>${cols.map(([c, n]) => `<th${n ? ' class="num wrap"' : ""}>${c}</th>`).join("")}</tr></thead>`;
+  const top = Math.max(...rows.map((r) => r.faults_per_1000_buildings || 0), 1);
+  $("iski-table-wrap").innerHTML = `<table>${th([["Mahalle"], ["İlçe"], ["1.000 binada arıza"]])}<tbody>${rows.slice(0, 8).map((r) => `<tr>
+      <td><b>${esc(r.mahalle)}</b></td><td>${esc(r.district)}</td>
+      <td><span class="bar-track wide"><span class="bar-fill" style="width:${(100 * r.faults_per_1000_buildings / top).toFixed(1)}%"></span></span><b>${fmtNum(r.faults_per_1000_buildings)}</b></td></tr>`).join("")}</tbody></table>`;
+  if (rows.length) $("iski-sub").textContent = `Çağrı merkezine gelen arıza, 1.000 bina başına, ${rows[0].year}.`;
+  $("iski-all").innerHTML = `<table>${th([["Mahalle"], ["İlçe"], ["Bina", 1], ["Arıza", 1], ["Arıza / 1.000 bina", 1], ["Modelimizin tahmini", 1], ["Geçen yılı tekrarlamak", 1], ["1980 öncesi bina payı", 1]])}<tbody>${rows.map((r) => `<tr>
       <td><b>${esc(r.mahalle)}</b></td><td>${esc(r.district)}</td>
       <td class="num">${fmtNum(r.buildings)}</td><td class="num">${fmtNum(r.faults)}</td>
-      <td class="num"><b>${fmtNum(r.faults_per_1000_buildings, 1)}</b></td>
+      <td class="num">${fmtNum(r.faults_per_1000_buildings, 1)}</td>
       <td class="num">${fmtNum(r.pred_ridge, 1)}</td><td class="num">${fmtNum(r.pred_naive, 1)}</td>
-      <td class="num">${r.pre1980_share == null ? "—" : frac(r.pre1980_share)}</td></tr>`).join("");
-  $("iski-table-wrap").innerHTML = `<table>${head}<tbody>${body}</tbody></table>`;
+      <td class="num">${r.pre1980_share == null ? "—" : frac(r.pre1980_share)}</td></tr>`).join("")}</tbody></table>`;
   $("iski-note").textContent =
     `En yoğun 12 mahalle. ${m.n != null ? fmtNum(m.n) + " mahallede" : ""} R²: geçen yılı tekrarlamak ${fmtNum(m.r2_naive, 3)}, modelimiz (Ridge) ${fmtNum(m.r2_ridge, 3)}.` +
     (m.mae_naive != null && m.mae_ridge != null ? ` Ortalama hata: ${fmtNum(m.mae_naive, 1)} → ${fmtNum(m.mae_ridge, 1)}.` : "");
@@ -1356,14 +1382,6 @@ async function uploadCsv() {
     msg.textContent = "CSV özetlenemedi: " + err.message;
   }
 }
-
-/* Sag sutun ekrandan uzunsa alt kenarindan yapisir; boylece hicbir bolumu erisilmez kalmaz. */
-function placeSide() {
-  const side = $("tr-side");
-  side.style.setProperty("--side-top", Math.min(96, window.innerHeight - side.offsetHeight - 24) + "px");
-}
-new ResizeObserver(placeSide).observe($("tr-side"));
-window.addEventListener("resize", placeSide);
 
 /* ---------------- wire events & start ---------------- */
 ["kwh-slider", "tl-slider"].forEach((id) => $(id).addEventListener("input", renderImpact));
