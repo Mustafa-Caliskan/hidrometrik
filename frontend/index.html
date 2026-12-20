@@ -139,23 +139,67 @@
   #play-btn { flex: 0 0 84px; align-self: center; padding: 0; height: 40px; text-align: center; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink); font-weight: 600; font-size: 14px; }
   #play-btn:hover { background: var(--hover); }
 
-  #ltown-svg .pipe { stroke: var(--pipe); stroke: color-mix(in srgb, var(--pipe-hi) var(--drop, 0%), var(--pipe)); stroke-width: 6; stroke-linecap: round; fill: none; }
-  #ltown-svg .pipe.cand, #ltown-svg .pipe.cand1 { stroke: var(--candidate); stroke-width: 14; }
-  #ltown-svg .leak-halo { stroke: var(--page); stroke-width: 24; stroke-linecap: round; }
-  #ltown-svg .leak-line { stroke: var(--leak); stroke-width: 15; stroke-linecap: round; }
-  #ltown-svg .leak-wave { fill: none; stroke: var(--leak); stroke-width: 5; animation: wave 2.6s ease-out infinite; }
-  @keyframes wave { from { r: 24px; opacity: .9; } to { r: 115px; opacity: 0; } }
-  #ltown-svg .leak-label { font: 600 34px "Segoe UI", -apple-system, sans-serif; fill: var(--ink); paint-order: stroke; stroke: var(--page); stroke-width: 12px; stroke-linejoin: round; }
+  #ltown-svg .pipe { stroke: var(--pipe); stroke: color-mix(in srgb, var(--pipe-hi) var(--drop, 0%), var(--pipe)); stroke-width: calc(6px / var(--zk, 1)); stroke-linecap: round; fill: none; }
+  #ltown-svg .pipe.cand, #ltown-svg .pipe.cand1 { stroke: var(--candidate); stroke-width: calc(14px / var(--zk, 1)); }
+  #ltown-svg .leak-halo { stroke: var(--page); stroke-width: calc(24px / var(--zk, 1)); stroke-linecap: round; }
+  #ltown-svg .leak-line { stroke: var(--leak); stroke-width: calc(15px / var(--zk, 1)); stroke-linecap: round; }
+  #ltown-svg .leak-wave { fill: none; stroke: var(--leak); stroke-width: calc(5px / var(--zk, 1)); animation: wave 2.6s ease-out infinite; }
+  @keyframes wave { from { r: calc(24px / var(--zk, 1)); opacity: .9; } to { r: calc(115px / var(--zk, 1)); opacity: 0; } }
+  #ltown-svg .leak-label { font: 600 calc(34px / var(--zk, 1)) "Segoe UI", -apple-system, sans-serif; fill: var(--ink); paint-order: stroke; stroke: var(--page); stroke-width: calc(12px / var(--zk, 1)); stroke-linejoin: round; }
   #ltown-svg .node { fill: none; stroke: none; }
   #ltown-svg .node.reservoir, #ltown-svg .node.tank { fill: var(--ink-2); }
   #ltown-svg .valve, #ltown-svg .pump { fill: none; }
   #ltown-svg .demo-sensor { transition: transform 1.4s cubic-bezier(.65, 0, .2, 1); }
-  #ltown-svg .demo-sensor circle { fill: var(--meter); stroke: var(--page); stroke-width: 7; }
+  #ltown-svg .demo-sensor circle { fill: var(--meter); stroke: var(--page); stroke-width: calc(7px / var(--zk, 1)); r: calc(24px / var(--zk, 1)); }
   #ltown-svg .demo-sensor.moved circle { fill: var(--accent); }
-  #ltown-svg .moved-ghost { fill: none; stroke: var(--accent); stroke-width: 4; stroke-dasharray: 8 7; opacity: .7; }
-  #ltown-svg .moved-path { stroke: var(--accent); stroke-width: 4; stroke-dasharray: 12 14; opacity: .4; }
-  #ltown-svg .search-zone { fill: none; stroke: var(--candidate); stroke-width: 5; display: none; }
+  #ltown-svg .moved-ghost { fill: none; stroke: var(--accent); stroke-width: calc(4px / var(--zk, 1)); r: calc(18px / var(--zk, 1)); stroke-dasharray: 8 7; opacity: .7; }
+  #ltown-svg .moved-path { stroke: var(--accent); stroke-width: calc(4px / var(--zk, 1)); stroke-dasharray: 12 14; opacity: .4; }
+  #ltown-svg .search-zone { fill: none; stroke: var(--candidate); stroke-width: calc(4px / var(--zk, 1)); stroke-dasharray: 16 12; display: none; }
   #ltown-svg .search-zone.visible { display: block; }
+  #ltown-svg { touch-action: none; cursor: grab; }
+  #ltown-svg.dragging { cursor: grabbing; }
+  #field { transition: opacity .15s; }
+  #field.stale { opacity: 0; }
+  #ltown-svg .pipe.zone { stroke: color-mix(in srgb, var(--candidate) 55%, var(--pipe)); stroke-width: calc(10px / var(--zk, 1)); }
+  #ltown-svg .pipe-hit { stroke: transparent; stroke-width: calc(26px / var(--zk, 1)); stroke-linecap: round; cursor: pointer; pointer-events: stroke; }
+  #ltown-svg .pipe-hit:hover { stroke: color-mix(in srgb, var(--ink) 16%, transparent); }
+  #ltown-svg .pick-line { stroke: var(--ink); stroke-width: calc(11px / var(--zk, 1)); stroke-linecap: round; pointer-events: none; }
+  #ltown-svg .pick-end { fill: var(--ink); r: calc(9px / var(--zk, 1)); pointer-events: none; }
+  #ltown-svg .demo-sensor { cursor: pointer; }
+  .map-zoom { position: absolute; top: 20px; right: 28px; display: flex; flex-direction: column; align-items: flex-end; gap: var(--s2); }
+  .map-zoom .zbtns { display: flex; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; background: var(--surface); }
+  .map-zoom button { min-width: 40px; height: 36px; border: 0; background: var(--surface); color: var(--ink); font-size: 18px; cursor: pointer; }
+  .map-zoom button + button { border-left: 1px solid var(--line); }
+  .map-zoom button.fit { padding: 0 var(--s3); font-size: 13px; font-weight: 600; }
+  .map-zoom button:hover { background: var(--hover); }
+  .map-zoom .hint { font-size: 12px; color: var(--ink-2); background: color-mix(in srgb, var(--page) 85%, transparent); padding: 2px 6px; border-radius: 4px; }
+  .pipe-card { position: absolute; top: 20px; left: 28px; width: 310px; max-height: calc(100% - 40px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s4); box-shadow: 0 6px 24px rgba(0, 0, 0, .12); font-size: 13px; }
+  .pipe-card[hidden] { display: none; }
+  .pipe-card h3 { margin: 0 0 4px; font-size: 18px; }
+  .pipe-card .status { margin: 0 0 var(--s3); color: var(--ink-2); }
+  .pipe-card .status b { color: var(--ink); }
+  .pipe-card dl { margin: 0; }
+  .pipe-card dl div { display: flex; justify-content: space-between; gap: var(--s3); padding: 6px 0; border-top: 1px solid var(--line); }
+  .pipe-card dt { color: var(--ink-2); }
+  .pipe-card dd { margin: 0; text-align: right; font-weight: 600; }
+  .pipe-card dd small { display: block; font-weight: 400; color: var(--ink-2); }
+  .pipe-card .note { margin: var(--s3) 0 0; font-size: 12px; color: var(--ink-2); }
+  .pipe-card .x { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 22px; color: var(--ink-2); cursor: pointer; line-height: 1; }
+  .izmir-map { position: relative; margin: var(--s3) 0 var(--s2); }
+  .izmir-map svg { display: block; width: 100%; height: auto; max-height: 480px; }
+  .izmir-map .ilce { stroke: var(--surface); stroke-width: .35; cursor: pointer; transition: fill .2s; }
+  .izmir-map .ilce:hover { stroke: var(--ink); stroke-width: .6; }
+  .izmir-map .ilce.sel { stroke: var(--ink); stroke-width: 1; }
+  .izmir-map text { font: 600 3px var(--display); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: .7px; stroke-linejoin: round; pointer-events: none; text-anchor: middle; }
+  .izmir-map .c-ok, .izmir-legend .c-ok { fill: color-mix(in srgb, var(--ok) 40%, var(--surface)); background: color-mix(in srgb, var(--ok) 40%, var(--surface)); }
+  .izmir-map .c1, .izmir-legend .c1 { fill: color-mix(in srgb, var(--leak) 25%, var(--surface)); background: color-mix(in srgb, var(--leak) 25%, var(--surface)); }
+  .izmir-map .c2, .izmir-legend .c2 { fill: color-mix(in srgb, var(--leak) 52%, var(--surface)); background: color-mix(in srgb, var(--leak) 52%, var(--surface)); }
+  .izmir-map .c3, .izmir-legend .c3 { fill: color-mix(in srgb, var(--leak) 85%, var(--surface)); background: color-mix(in srgb, var(--leak) 85%, var(--surface)); }
+  .izmir-map .c-na, .izmir-legend .c-na { fill: var(--hover); background: var(--hover); }
+  .izmir-legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: 12px; color: var(--ink-2); margin-bottom: var(--s3); }
+  .izmir-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -2px; border: 1px solid var(--line); }
+  .izmir-tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 8px 10px; font-size: 12px; line-height: 1.45; box-shadow: 0 4px 16px rgba(0, 0, 0, .12); max-width: 280px; z-index: 2; }
+  .izmir-tip[hidden] { display: none; }
 
   /* ---------- alt bolumler: ekranda tek konu ---------- */
   .views { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s6); }
@@ -333,10 +377,16 @@
         <span><svg><line x1="2" y1="7" x2="16" y2="7" style="stroke:var(--leak);stroke-width:4"/></svg>Sızan boru</span>
         <span data-when="alarm"><svg><line x1="2" y1="7" x2="16" y2="7" style="stroke:var(--candidate);stroke-width:4"/></svg>En olası 3 boru</span>
         <span data-when="meter"><svg><circle cx="9" cy="7" r="5.5" style="fill:var(--meter)"/></svg>Ölçer</span>
-        <span data-when="alarm"><svg><circle cx="9" cy="7" r="6" style="fill:none;stroke:var(--candidate);stroke-width:2"/></svg>300 m bölgesi (yaklaşık)</span>
+        <span data-when="alarm"><svg><line x1="2" y1="7" x2="16" y2="7" style="stroke:color-mix(in srgb, var(--candidate) 55%, var(--pipe));stroke-width:4"/></svg>Aranacak borular (boru boyunca 300 m)</span>
+        <span data-when="alarm"><svg><circle cx="9" cy="7" r="6" style="fill:none;stroke:var(--candidate);stroke-width:2;stroke-dasharray:3 2"/></svg>Kuş uçuşu 300 m</span>
         <span data-when="moved"><svg><circle cx="9" cy="7" r="5.5" style="fill:var(--accent)"/></svg>Taşınan ölçer</span>
         <span><svg><rect x="4" y="2" width="10" height="10" style="fill:var(--ink-2)"/></svg>Su kaynağı, depo</span>
       </div>
+      <div class="map-zoom">
+        <div class="zbtns"><button type="button" id="zoom-in" aria-label="Yakınlaştır">+</button><button type="button" id="zoom-out" aria-label="Uzaklaştır">−</button><button type="button" class="fit" id="zoom-fit">Sığdır</button></div>
+        <span class="hint">Kaydırarak yakınlaş, sürükle; boruya ya da ölçere tıkla</span>
+      </div>
+      <div class="pipe-card" id="pipe-card" hidden></div>
     </div>
     <div class="steps-bar" id="step-buttons"></div>
     <aside class="story">
@@ -424,6 +474,8 @@
       </div>
       <div class="split wide-left">
         <div>
+          <div class="izmir-map" id="izmir-map"><svg id="izmir-svg" role="img" aria-label="İzmir ilçelerinin su kaybı haritası"></svg><div class="izmir-tip" id="izmir-tip" hidden></div></div>
+          <div class="izmir-legend" id="izmir-legend"></div>
           <div class="table-wrap big" id="izsu-table-wrap"></div>
           <button class="link-btn" id="izsu-more" type="button"></button>
         </div>
@@ -460,6 +512,7 @@
         <p class="note">Kopya satır: 2019 ve 2020 verisi birebir aynı. Denge uyarısı: kayıp kalemleri birbirini tutmuyor.
           Bu satırlar silinmedi, işaretlendi. Boş hücre, sıfır değil eksik veridir.</p>
         <p class="note" id="izsu-meta"></p>
+        <p class="note" id="izmir-note"></p>
       </details>
     </div>
 
@@ -662,6 +715,16 @@ function renderNetwork(graph) {
   svg.appendChild(gPipes);
   state.leakLayer = svgEl("g", { id: "leak-layer" }); // sizinti her zaman aday borularin ustunde
   svg.appendChild(state.leakLayer);
+  // tiklama icin genis, gorunmez boru katmani + secilen borunun vurgusu
+  const gHit = svgEl("g", { id: "hit-layer" });
+  graph.pipes.forEach((p) => {
+    const a = pos[p.from], b = pos[p.to];
+    if (!a || !b) return;
+    gHit.appendChild(svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "pipe-hit", "data-pipe": p.id }));
+  });
+  svg.appendChild(gHit);
+  state.pickLayer = svgEl("g", { id: "pick-layer" });
+  svg.appendChild(state.pickLayer);
 
   const gNodes = svgEl("g", { id: "nodes-layer" });
   graph.nodes.forEach((n) => {
@@ -708,6 +771,137 @@ function renderNetwork(graph) {
 
   $("graph-meta").textContent =
     `${graph.nodes.length} düğüm, ${graph.pipes.length} boru, ${graph.sensors.length} ölçer, ${(graph.valves || []).length} basınç düşürücü vana, ${(graph.pumps || []).length} pompa`;
+}
+
+/* ---------- yakinlastirma, kaydirma, boru / olcer bilgi karti ---------- */
+const VB0 = { x: -200, y: -90, w: 3120, h: 1840 };
+state.vb = { ...VB0 };
+function setViewBox(vb) {
+  const svg = $("ltown-svg");
+  state.vb = vb;
+  svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  svg.style.setProperty("--zk", Math.sqrt(VB0.w / vb.w).toFixed(3));
+  const cv = $("field");
+  cv.classList.add("stale");
+  clearTimeout(state.fieldTimer);
+  state.fieldTimer = setTimeout(() => { renderField(); cv.classList.remove("stale"); }, 180);
+}
+function clampVB(vb) {
+  const mx = vb.w * 0.5, my = vb.h * 0.5;
+  return { ...vb,
+    x: Math.min(VB0.x + VB0.w - vb.w + mx, Math.max(VB0.x - mx, vb.x)),
+    y: Math.min(VB0.y + VB0.h - vb.h + my, Math.max(VB0.y - my, vb.y)) };
+}
+function zoomAt(f, sx, sy) {
+  const svg = $("ltown-svg"), vb = state.vb;
+  const w = Math.min(VB0.w, Math.max(VB0.w / 10, vb.w * f));
+  f = w / vb.w;
+  if (Math.abs(f - 1) < 1e-6) return;
+  let px = vb.x + vb.w / 2, py = vb.y + vb.h / 2;
+  if (sx != null) {
+    const pt = new DOMPoint(sx, sy).matrixTransform(svg.getScreenCTM().inverse());
+    px = pt.x; py = pt.y;
+  }
+  setViewBox(w === VB0.w ? { ...VB0 } : clampVB({ x: px - (px - vb.x) * f, y: py - (py - vb.y) * f, w, h: vb.h * f }));
+}
+function initMapZoom() {
+  const svg = $("ltown-svg");
+  if (!svg || svg.tagName.toLowerCase() !== "svg") return;
+  svg.addEventListener("wheel", (e) => { e.preventDefault(); zoomAt(Math.exp(e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+  let drag = null;
+  svg.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, vb: { ...state.vb }, moved: false, target: e.target, id: e.pointerId };
+  });
+  svg.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    if (!drag.moved) { drag.moved = true; svg.setPointerCapture(drag.id); svg.classList.add("dragging"); }
+    const s = svg.getScreenCTM().a;
+    setViewBox(clampVB({ ...drag.vb, x: drag.vb.x - dx / s, y: drag.vb.y - dy / s }));
+  });
+  svg.addEventListener("pointerup", () => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    svg.classList.remove("dragging");
+    if (d.moved) return;
+    const t = d.target && d.target.closest ? d.target : null;
+    const sensor = t && t.closest("[data-step-sensor]");
+    const pipe = t && t.closest("[data-pipe]");
+    if (sensor) showPick({ kind: "sensor", id: sensor.dataset.stepSensor });
+    else if (pipe) showPick({ kind: "pipe", id: pipe.dataset.pipe });
+    else showPick(null);
+  });
+  svg.addEventListener("pointercancel", () => { drag = null; svg.classList.remove("dragging"); });
+  $("zoom-in").onclick = () => zoomAt(0.6);
+  $("zoom-out").onclick = () => zoomAt(1 / 0.6);
+  $("zoom-fit").onclick = () => setViewBox({ ...VB0 });
+}
+function dropCm(nodeIds) {
+  const drop = dropMap();
+  if (!drop) return null;
+  const v = nodeIds.map((n) => drop[n]).filter((x) => typeof x === "number");
+  return v.length ? 100 * v.reduce((a, b) => a + Math.max(0, b), 0) / v.length : null;
+}
+function pipeCard(pid) {
+  const p = state.graph.pipes.find((x) => x.id === pid) || {};
+  const a = state.nodePos[p.from] || {}, b = state.nodePos[p.to] || {};
+  const [dia, c, toLeak] = (state.pipeInfo && state.pipeInfo.pipes[pid]) || [];
+  const st = (state.demo && state.demo.steps[state.step]) || {};
+  const leakId = state.demo && state.demo.leak && state.demo.leak.pipe_id;
+  const cands = (st.location && st.location.pipe_ids) || [];
+  const zone = state.pipeInfo && state.pipeInfo.zones && state.pipeInfo.zones[state.step];
+  const k = cands.indexOf(pid);
+  let status = st.location ? "Bu adımda aranan bölgenin dışında." : "Bu adımda henüz alarm yok.";
+  if (zone && zone.pipes.includes(pid)) status = "<b>Ekibin arayacağı bölgede:</b> en olası borudan boru boyunca 300 m içinde.";
+  if (k >= 0) status = `<b>Sistemin ${k + 1}. olası borusu.</b>${k === 0 ? " Turuncu daire bunun ortasına çizilir." : ""}`;
+  if (pid === leakId) status = "<b>Sızan boru.</b> Bu örnekte sızıntı burada başlatıldı (simülasyon)." + (k === 0 ? " Sistem de burayı 1. sırada gösteriyor." : "");
+  const dc = dropCm([p.from, p.to]);
+  const rows = [
+    ["Uzunluk", `${fmtNum(p.length_m, 1)} m`],
+    ["Çap", dia != null ? `${fmtNum(dia)} mm` : "—"],
+    ["İç yüzey katsayısı", c != null ? `${fmtNum(c)}<small>Hazen-Williams C; yüksek = daha düzgün</small>` : "—"],
+    ["Uçların yüksekliği", `${fmtNum(a.elev, 1)} → ${fmtNum(b.elev, 1)} m`],
+    ["Sızan boruya uzaklık", pid === leakId ? "0 m" : (toLeak == null
+      ? "—<small>Arada vana ya da pompa var; boru yolu yok</small>" : `${fmtNum(toLeak)} m<small>boru boyunca</small>`)],
+    ["Sızıntının yarattığı basınç düşüşü", dc == null ? "—" : `${fmtNum(dc, 1)} cm`],
+  ];
+  return `<button class="x" type="button" aria-label="Kapat">×</button><h3>Boru ${esc(pid)}</h3><p class="status">${status}</p>
+    <dl>${rows.map(([t, v]) => `<div><dt>${esc(t)}</dt><dd>${v}</dd></div>`).join("")}</dl>
+    <p class="note">L-Town örnek şebekesi. Çap ve katsayı ayarlanmamış (nominal) modelden; gerçek bir borunun ölçümü değildir.</p>`;
+}
+function sensorCard(nid) {
+  const n = state.nodePos[nid] || {};
+  const st = (state.demo && state.demo.steps[state.step]) || {};
+  const moved = (st.moved_to || []).includes(nid);
+  const dc = dropCm([nid]);
+  const official = ((state.graph && state.graph.sensors) || []).includes(nid);
+  const rows = [
+    ["Yer (düğüm)", esc(nid)],
+    ["Yükseklik", `${fmtNum(n.elev, 1)} m`],
+    ["Sızıntının buradaki basınç düşüşü", dc == null ? "—" : `${fmtNum(dc, 1)} cm`],
+    ["Yarışmanın 33 ölçer noktasından", official ? "Evet" : "Hayır"],
+  ];
+  return `<button class="x" type="button" aria-label="Kapat">×</button><h3>Ölçer</h3>
+    <p class="status">${moved ? "<b>Alarmdan sonra buraya taşındı.</b>" : `<b>${esc(st.title || "")}</b> düzeninde.`}</p>
+    <dl>${rows.map(([t, v]) => `<div><dt>${esc(t)}</dt><dd>${v}</dd></div>`).join("")}</dl>
+    <p class="note">Ölçer bulunduğu noktadaki basıncı ölçer. Sistem bütün ölçerlerdeki düşüş desenini, her borudaki olası sızıntının deseniyle karşılaştırıp en çok benzeyen boruyu gösterir.</p>`;
+}
+function showPick(pick) {
+  state.picked = pick;
+  const card = $("pipe-card"), L = state.pickLayer;
+  if (L) L.innerHTML = "";
+  if (!pick || !state.graph) { card.hidden = true; card.innerHTML = ""; return; }
+  card.innerHTML = pick.kind === "pipe" ? pipeCard(pick.id) : sensorCard(pick.id);
+  card.hidden = false;
+  card.querySelector(".x").onclick = () => showPick(null);
+  if (pick.kind === "pipe" && L) {
+    const p = state.graph.pipes.find((x) => x.id === pick.id);
+    const a = p && state.nodePos[p.from], b = p && state.nodePos[p.to];
+    if (a && b) L.append(svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "pick-line" }),
+      svgEl("circle", { cx: a.x, cy: a.y, r: 9, class: "pick-end" }), svgEl("circle", { cx: b.x, cy: b.y, r: 9, class: "pick-end" }));
+  }
 }
 
 /* Basinc dususu (demo_steps.json, 1. adim): borular ve zemin ayni degerle boyanir */
@@ -903,10 +1097,17 @@ function renderStep(i) {
       state.searchZone.setAttribute("class", "search-zone visible");
     }
   }
+  // arama bolgesi: en olasi borudan boru boyunca 300 m icindeki borular (ltown_pipes.json)
+  const zone = state.pipeInfo && state.pipeInfo.zones && state.pipeInfo.zones[i];
+  if (zone) zone.pipes.forEach((pid) => {
+    const el = state.pipeEls[pid];
+    if (el && !/cand/.test(el.getAttribute("class"))) el.setAttribute("class", "pipe zone");
+  });
   // active sensors (amber): ALL nodes listed in st.sensors, drawn from node coordinates
   drawStepSensors(st);
   const shown = { alarm: !!loc, meter: (st.sensors || []).length > 0, moved: (st.moved_to || []).length > 0 };
   document.querySelectorAll(".legend [data-when]").forEach((e) => { e.hidden = !shown[e.dataset.when]; });
+  if (state.picked) showPick(state.picked);
 
   $("step-story").textContent = stepStory(st, demo.leak || {});
 
@@ -1136,6 +1337,8 @@ async function initMap() {
   try {
     state.graph = await getJSON("/api/scada/network");
     renderNetwork(state.graph);
+    try { state.pipeInfo = await getJSON("/assets/ltown_pipes.json"); } catch (_) { state.pipeInfo = null; }
+    initMapZoom();
   } catch (err) {
     $("ltown-svg").outerHTML = `<div class="placeholder">Ağ verisi yüklenemedi: ${esc(err.message)}</div>`;
   }
@@ -1175,7 +1378,7 @@ async function initMap() {
 async function initTurkey() {
   if (state.izsu && state.iski) return;
   const [ra, rb] = await Promise.allSettled([getJSON("/api/turkey/izsu"), getJSON("/api/turkey/iski")]);
-  if (ra.status === "fulfilled") { state.izsu = ra.value; renderIzu(); } else {
+  if (ra.status === "fulfilled") { state.izsu = ra.value; renderIzu(); initIzmirMap(); } else {
     $("izsu-table-wrap").innerHTML = `<div class="placeholder">İZSU verisi yok: ${esc(ra.reason.message)}</div>`;
   }
   if (rb.status === "fulfilled") { state.iski = rb.value; renderIski(); } else {
@@ -1244,12 +1447,71 @@ function renderIzuTable() {
     </tr>`;
   }).join("");
   $("izsu-table-wrap").innerHTML = `<table>${head}<tbody>${body}</tbody></table>`;
+  renderIzmirMap();
   $("izsu-table-wrap").querySelectorAll("tr.clickable").forEach((tr) => {
     tr.addEventListener("click", () => {
       state.selected = tr.dataset.district;
       renderIzuTable();
       renderImpact();
     });
+  });
+}
+
+/* ---------- İzmir ilçe haritası (OSM sınırları, İZSU kayıp oranı) ---------- */
+async function initIzmirMap() {
+  try { state.izmir = await getJSON("/assets/izmir_ilce.json"); } catch (err) {
+    $("izmir-map").innerHTML = `<div class="placeholder">İlçe sınırları yüklenemedi: ${esc(err.message)}</div>`;
+    return;
+  }
+  const g = state.izmir, [x0, y0, x1, y1] = g.bbox_km, pad = 3, svg = $("izmir-svg"), tip = $("izmir-tip");
+  svg.setAttribute("viewBox", `${x0 - pad} ${y0 - pad} ${x1 - x0 + 2 * pad} ${y1 - y0 + 2 * pad}`);
+  svg.innerHTML = "";
+  const gp = svgEl("g"), gl = svgEl("g");
+  g.districts.forEach((d) => { d.el = svgEl("path", { d: d.d, class: "ilce" }); d.el.dataset.izsu = d.izsu; d.el.dataset.name = d.name; gp.appendChild(d.el); });
+  g.districts.filter((d) => d.izsu !== "MERKEZ").forEach((d) => {
+    const t = svgEl("text", { x: d.label[0], y: d.label[1] + 1 }); t.textContent = d.name; gl.appendChild(t);
+  });
+  const mk = g.districts.filter((d) => d.izsu === "MERKEZ");
+  if (mk.length) {
+    const t = svgEl("text", { x: mk.reduce((s, d) => s + d.label[0], 0) / mk.length, y: mk.reduce((s, d) => s + d.label[1], 0) / mk.length + 1 });
+    t.textContent = `Merkez (${mk.length} ilçe)`; gl.appendChild(t);
+  }
+  svg.append(gp, gl);
+  gp.addEventListener("pointermove", (e) => {
+    const el = e.target.closest(".ilce"); if (!el) { tip.hidden = true; return; }
+    const r = izsuRows(state.izsuYear).find((x) => x.district === el.dataset.izsu);
+    const merkez = el.dataset.izsu === "MERKEZ";
+    const head = `<b>${esc(el.dataset.name)}</b>${merkez ? `<br><span class="muted">İZSU bu ilçeyi ${mk.length} merkez ilçeyle tek satırda veriyor (MERKEZ)</span>` : ""}`;
+    const body = r ? `<br>${state.izsuYear} kayıp oranı: <b>${pctNum(r.loss_pct, 1)}</b><br>Kayıp: ${fmtNum(r.loss_m3)} m³<br>Hedefe fark: ${r.gap_to_25pct == null ? "—" : (r.gap_to_25pct > 0 ? "+" : "") + fmtNum(r.gap_to_25pct, 1) + " puan"}<br><span class="muted">Tıkla: tablo ve hesap bu ilçeye geçer</span>`
+      : `<br>${state.izsuYear} için İZSU verisi yok`;
+    tip.innerHTML = head + body;
+    const box = $("izmir-map").getBoundingClientRect();
+    tip.hidden = false;
+    tip.style.left = Math.min(box.width - 290, e.clientX - box.left + 14) + "px";
+    tip.style.top = (e.clientY - box.top + 14) + "px";
+  });
+  gp.addEventListener("pointerleave", () => { tip.hidden = true; });
+  gp.addEventListener("click", (e) => {
+    const el = e.target.closest(".ilce");
+    if (!el || !izsuRows(state.izsuYear).some((x) => x.district === el.dataset.izsu)) return;
+    state.selected = el.dataset.izsu;
+    renderIzuTable();
+    renderImpact();
+  });
+  $("izmir-legend").innerHTML = [["c-ok", "%25 ve altı (hedefte)"], ["c1", "%25–35"], ["c2", "%35–45"], ["c3", "%45 üstü"], ["c-na", "veri yok"]]
+    .map(([c, t]) => `<span><i class="${c}"></i>${t}</span>`).join("");
+  $("izmir-note").textContent = "Harita: © OpenStreetMap katkıcıları, sınırlar sadeleştirildi. İZSU 11 merkez ilçeyi tek satırda (MERKEZ) veriyor; hangi ilçeleri kapsadığı kaynakta yazmıyor, tabloda adı geçmeyen 11 ilçe olduğu varsayıldı. SEFERİHİSAR-MENDERES ayrı bir şebeke satırı, haritada yeri yok.";
+  renderIzmirMap();
+}
+function lossClass(r) {
+  if (!r || r.loss_pct == null) return "c-na";
+  return r.loss_pct <= 25 ? "c-ok" : r.loss_pct <= 35 ? "c1" : r.loss_pct <= 45 ? "c2" : "c3";
+}
+function renderIzmirMap() {
+  if (!state.izmir || !state.izsu) return;
+  const rows = Object.fromEntries(izsuRows(state.izsuYear).map((r) => [r.district, r]));
+  state.izmir.districts.forEach((d) => {
+    if (d.el) d.el.setAttribute("class", `ilce ${lossClass(rows[d.izsu])}${d.izsu === state.selected ? " sel" : ""}`);
   });
 }
 
