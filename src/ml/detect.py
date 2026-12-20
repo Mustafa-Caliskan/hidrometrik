@@ -1085,7 +1085,6 @@ def eval_2019(
 
     model = BaselineModel.from_dict(cfg["primary"])
     model.k = float(cfg["params"]["k"])
-    model.h = float(cfg["params"]["h"])
 
     scada = load_scada(2019, raw_path, stage="eval_2019")
     index = scada.pressures.index
