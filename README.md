@@ -1,7 +1,7 @@
 # HydraMetric — Akıllı ve Düşük Maliyetli Kentsel Su Kayıp Yönetim Sistemi
 
 > **KodRota Ulusal Hackathon (19–20 Aralık 2026, Burdur MAKÜ) — Takım YokKota** (Mustafa Çalışkan, Nazire, Zeynep)
-> **BM SKA 11:** Sürdürülebilir Şehirler ve Topluluklar (`11.b` + `11.1`, ölçülebilir destek: `6.4 / 6.4.1`)
+> **BM SKA 11:** Sürdürülebilir Şehirler ve Topluluklar (`11.b` + `11.6`, ölçülebilir destek: `6.4 / 6.4.1`)
 > **Kod Teslimi:** 20 Aralık 2026, 12:00 | **Jüri Sunumu:** 20 Aralık 2026, 17:00
 
 ## Tek Cümlede HydraMetric
