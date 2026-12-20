@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="hm-title hm-desc">
+  <title id="hm-title">HidroMetrik sembolü</title>
+  <desc id="hm-desc">Su damlası içinde nabız şeklinde basınç sinyali ve iki düğüm.</desc>
+  <defs>
+    <linearGradient id="hm-drop" x1="14" y1="7" x2="50" y2="57" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+  <g id="hm-mark">
+    <path d="M32 5.2C32 5.2 12.4 26.2 12.4 39.1C12.4 50.1 21.2 58.6 32 58.6C42.8 58.6 51.6 50.1 51.6 39.1C51.6 26.2 32 5.2 32 5.2Z" fill="url(#hm-drop)"/>
+    <path d="M19.6 42.6H25.6L30.4 32.9L35.4 48.1L39.5 39.9H44.6" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="19.6" cy="42.6" r="3.1" fill="#FFFFFF"/>
+    <circle cx="44.6" cy="42.6" r="3.1" fill="#FFFFFF"/>
+  </g>
+</svg>
