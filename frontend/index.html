@@ -1057,7 +1057,7 @@ function renderBenchmark() {
       <td>${esc(name)}</td>
       <td>${esc(subsets[r.subset] || r.subset || "—")}</td>
       <td class="num">${r.tpr == null ? "—" : `${fmtNum(Math.round(r.tpr * r.events))} / ${fmtNum(r.events)}`}</td>
-      <td class="num">${r.fp == null ? "—" : fmtNum(r.fp)}${ours && !isIf ? "*" : ""}</td>
+      <td class="num">${r.fp == null ? "—" : fmtNum(r.fp)}</td>
       <td class="num">${r.delay_h_median == null ? "—" : `${fmtNum(r.delay_h_median / 24)} gün`}</td>
       <td class="num">${fmtEuro(r.score_eur)}</td>
       <td>${r.uses_calibrated_model === true ? "Kullandı" : (r.uses_calibrated_model === false ? "Kullanmadı" : "—")}</td>
@@ -1066,8 +1066,9 @@ function renderBenchmark() {
   html.push("</tbody></table>");
   wrap.innerHTML = html.join("");
   const meta = b.meta || {};
-  $("bench-footnote").textContent = "* Sistem 2019 boyunca 854 alarm verdi: 12 sızıntı, 18 yanlış alarm ve aynı olaylar için 824 tekrar. Yarışma tekrarlara ceza vermez, ama sahada azaltılmaları gerekir. Kazanan takımlar ölçümlere göre ayarlanmış hidrolik model kullandı. Biz alarmı yalnız ölçümlerden veriyoruz, yeri bulurken ayarlanmamış hazır modeli kullanıyoruz. Gecikme, 2019'da başlayan ve yakalanan sızıntıların ortancasıdır." +
-    " Eğitim ve eşik ayarı yalnızca 2018 verisiyle yapıldı. 2019'a geliştirme sırasında bir ön denetimde bakıldı; eşikler bu veriye göre seçilmedi.";
+  $("bench-footnote").textContent = "Kazanan takımlar ölçümlere göre ayarlanmış hidrolik model kullandı. Biz alarmı yalnız ölçümlerden veriyoruz, yeri bulurken ayarlanmamış hazır modeli kullanıyoruz. Gecikme, 2019'da başlayan ve yakalanan sızıntıların ortancasıdır." +
+    " Eğitim ve eşik ayarı yalnızca 2018 verisiyle yapıldı. 2019'a geliştirme sırasında bir ön denetimde bakıldı; eşikler bu veriye göre seçilmedi." +
+    " 854 toplam alarmın 824'ü resmî skorda tekrar (repeat, 0 €/FP değil) sayılır; operasyonel alarm yükünü azaltmak Yıl 2 hedefidir. Skor resmî net skordur (su değeri − ekip − FP cezası).";
   $("bench-meta").textContent = `Eşiklerin dondurulduğu sürüm: ${meta.frozen_commit || "—"}. Tek 2019 koşusu: ${dtLabel(meta.generated_at)}.`;
 }
 
