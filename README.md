@@ -1,10 +1,10 @@
-# HydraMetric — Akıllı ve Düşük Maliyetli Kentsel Su Kayıp Yönetim Sistemi
+# HidroMetrik — Akıllı ve Düşük Maliyetli Kentsel Su Kayıp Yönetim Sistemi
 
 > **KodRota Ulusal Hackathon (19–20 Aralık 2026, Burdur MAKÜ) — Takım YokKota** (Mustafa Çalışkan, Nazire, Zeynep)
 > **BM SKA 11:** Sürdürülebilir Şehirler ve Topluluklar (`11.b` + `11.6`, ölçülebilir destek: `6.4 / 6.4.1`)
 > **Kod Teslimi:** 20 Aralık 2026, 12:00 | **Jüri Sunumu:** 20 Aralık 2026, 17:00
 
-## Tek Cümlede HydraMetric
+## Tek Cümlede HidroMetrik
 Burdur gibi SCADA projesi bekleyen veya bütçesi kısıtlı belediyeler için; **1. günden mevcut arıza/kayıp kayıtlarıyla öncelik çıkaran**, eldeki az sayıdaki **gezici/sabit basınç ölçeri en verimli noktalara yerleştiren**, sensör verisinden **gizli boru kaçağını asfalt patlamadan yakalayıp ekibi 300 m'lik arama bölgesine yönlendiren** kurum içi (on-prem Docker) yerli karar destek yazılımı.
 
 ## 3 Katmanlı Mimari
@@ -43,6 +43,11 @@ uvicorn src.api.app:app --host 0.0.0.0 --port 8000   # http://localhost:8000
 ```
 
 - Tek sayfa arayüz (`frontend/index.html`) aynı porttan `StaticFiles` ile gelir; build yok, CORS yok, tamamen çevrimdışıdır.
+- Arayüzde 4 sekme var:
+  - **Operatör paneli** (açılış ekranı): L-Town'da bir boruda sızıntı simülasyonu. Alarm, gezici ölçer taşıma, 300 m arama bölgesi ve onarım adımları görünür. Boru ve ölçer bilgi kartları ile ölçer bağlantı sağlığı (simülasyon) burada.
+  - **Su kaybı**: ilçe karşılaştırması ve rapor. Ayrıca İstanbul arızaları ve kendi CSV verinizle analiz.
+  - **Doğruluk**: 300 m isabet kıyası (rastgele, sabit 8 ölçer, alarm sonrası 3 ölçer taşıma).
+  - **Yönetim** (prototip, hidrolik hesap yok): EPANET `.inp` yükleme ya da örnek şebeke (L-Town; uydurma mahalle, kasaba ve ilçe). Mesafeye göre ölçer yerleşimi ve harita katmanları (yükselti, eğim, çap, C, yıl, arıza). Canlı olay kartı: taşıma ekibi, iş emri ve onarım onayı kararları burada verilir. İşlem günlüğünde çözülen boru parçası ve tarih tutulur. Kayıtlar tarayıcıda (localStorage) saklanır.
 - On-prem Docker: `docker compose up --build` (veya `docker build -t hidrometrik . && docker run --rm -p 8000:8000 hidrometrik`).
 - Ortam değişkenleri: `DATA_DIR` (varsayılan `data/processed`), `OLLAMA_URL` (varsayılan `http://localhost:11434`; rapor şablon-öncelikli, LLM isteğe bağlı ve sayı doğrulamalı).
 - API uçları: `/api/health`, `/api/scada/network`, `/api/scada/demo-steps`, `/api/scada/benchmark`,
