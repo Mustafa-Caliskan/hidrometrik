@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/assets/hydra-uygulama-ikonu.svg">
-<title>HydraMetric</title>
+<title>HidroMetrik</title>
 <script>
   // Tema, sayfa cizilmeden once secilir; secim tarayicida saklanir, varsayilan acik
   try { document.documentElement.dataset.theme = localStorage.getItem("theme") === "dark" ? "dark" : "light"; }
@@ -211,6 +211,10 @@
   .views { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s6); }
   .view-btn { height: 40px; padding: 0 var(--s4); border: 1px solid var(--line-strong); border-radius: 20px; background: none; color: var(--ink-2); font-weight: 500; cursor: pointer; }
   .view-btn:hover { background: var(--hover); color: var(--ink); }
+  .more-views { margin-top: var(--s6); font-size: 13px; color: var(--ink-2); }
+  .view-btn.link { height: auto; padding: 0; border: 0; border-radius: 0; font-size: 13px; text-decoration: underline; }
+  .view-btn.link:hover { background: none; }
+  .view-btn.link.active { background: none; color: var(--ink); font-weight: 600; text-decoration: none; }
   .view-btn.active { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
   .view { display: none; }
   .view.active { display: block; }
@@ -343,6 +347,14 @@
   .live-map.city .legend .ramp { display: none; }
   .live-reach { position: absolute; right: 150px; top: calc(var(--bar-h) + 12px); font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
   .live-view, .live-reach { z-index: 3; }
+  .live-map .pipe-card { z-index: 4; }
+  .live-map .pipe-card.right { left: auto; right: 28px; top: calc(var(--bar-h) + 60px); }
+  .live-map.picking .live-hint { display: none; }
+  .pipe-card .btn { margin-top: var(--s3); width: 100%; }
+  .pipe-card .mdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+  #live-svg .lpick { stroke: #fff; stroke-width: 14px; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(0,0,0,.85)); pointer-events: none; }
+  #live-svg .lpick-ring { fill: none; stroke: #fff; stroke-width: 8px; filter: drop-shadow(0 0 6px rgba(0,0,0,.85)); pointer-events: none; }
+  #live-svg .lsens { cursor: pointer; }
   .live-reach[aria-pressed="true"] { background: var(--ink); color: var(--page); border-color: var(--ink); }
   #live-svg .lreach { display: none; }
   .live-map.reach #live-svg .lreach { display: inline; }
@@ -385,6 +397,10 @@
   .seg button + button { border-left: 1px solid var(--line-strong); }
   .seg button.on { background: var(--btn); color: var(--btn-ink); }
   .live-ctrls { display: grid; gap: var(--s3); margin-bottom: var(--s4); }
+  .live-map:not(.running):not(.reach) .legend { display: none; }
+  .live-set > div, .live-set > label { display: block; margin-top: var(--s3); }
+  .live-set > summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+  .live-set[open] > summary { margin-bottom: var(--s2); }
   .live-ctrls .lbl { font-size: 12px; color: var(--ink-2); margin-bottom: 4px; }
   .live-ctrls select { font: inherit; font-size: 13px; padding: 6px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); }
   .live-box { border-top: 1px solid var(--line); padding-top: var(--s3); margin-top: var(--s3); }
@@ -458,20 +474,19 @@
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
-<body data-screen="map">
+<body data-screen="live">
 
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand">
       <img class="brand-logo on-light" src="/assets/hydra-amblem-acik-zemin.svg" alt="">
       <img class="brand-logo on-dark" src="/assets/hydra-amblem-koyu-zemin.svg" alt="">
-      <h1 class="brand-product">HydraMetric</h1>
+      <h1 class="brand-product">HidroMetrik</h1>
     </div>
     <nav class="tabs" aria-label="Ekranlar">
-      <button class="tab active" id="tab-map" data-screen="map">Harita</button>
-      <button class="tab" id="tab-results" data-screen="results">Doğruluk</button>
+      <button class="tab active" id="tab-live" data-screen="live">Canlı simülasyon</button>
       <button class="tab" id="tab-turkey" data-screen="turkey">Su kaybı</button>
-      <button class="tab" id="tab-live" data-screen="live">Canlı simülasyon</button>
+      <button class="tab" id="tab-results" data-screen="results">Doğruluk</button>
     </nav>
     <span id="status-pill">Yerel, çevrimdışı</span>
     <button class="theme-btn" id="theme-btn" type="button">Koyu tema</button>
@@ -480,19 +495,17 @@
 
 <main>
   <!-- ================= EKRAN 1: SIZINTI HARITASI ================= -->
-  <section id="screen-map" class="screen active">
+  <!-- #275: Harita sekmesi kaldirildi; bolum gizli kalir, Dogruluk ve Canli simulasyon onun verisini kullanir -->
+  <section id="screen-map" class="screen">
     <div class="map-side">
       <canvas id="field" aria-hidden="true"></canvas>
       <svg id="ltown-svg" viewBox="-200 -90 3120 1840" role="img" aria-label="L-Town şebeke haritası"></svg>
       <div class="legend">
         <div class="ramp">Sızıntının yarattığı basınç düşüşü<i></i><small><span>0</span><span id="ramp-max"></span></small></div>
         <span><svg><line x1="2" y1="7" x2="16" y2="7" style="stroke:var(--leak);stroke-width:4"/></svg>Sızan boru</span>
-        <span data-when="alarm"><svg><line x1="2" y1="7" x2="16" y2="7" style="stroke:var(--candidate);stroke-width:4"/></svg>En olası 3 boru</span>
         <span data-when="meter"><svg><circle cx="9" cy="7" r="5.5" style="fill:var(--meter)"/></svg>Ölçer</span>
-        <span data-when="alarm"><svg><line x1="2" y1="7" x2="16" y2="7" style="stroke:color-mix(in srgb, var(--candidate) 55%, var(--pipe));stroke-width:4"/></svg>Aranacak borular</span>
-        <span data-when="alarm"><svg><circle cx="9" cy="7" r="6" style="fill:none;stroke:var(--candidate);stroke-width:2;stroke-dasharray:3 2"/></svg>Kuş uçuşu 300 m</span>
+        <span data-when="alarm"><svg><circle cx="9" cy="7" r="6" style="fill:none;stroke:var(--candidate);stroke-width:2;stroke-dasharray:3 2"/></svg>Aranacak 300 m</span>
         <span data-when="moved"><svg><circle cx="9" cy="7" r="5.5" style="fill:var(--accent)"/></svg>Taşınan ölçer</span>
-        <span><svg><rect x="4" y="2" width="10" height="10" style="fill:var(--ink-2)"/></svg>Su kaynağı, depo</span>
       </div>
       <div class="map-zoom">
         <div class="zbtns"><button type="button" id="zoom-in" aria-label="Yakınlaştır">+</button><button type="button" id="zoom-out" aria-label="Uzaklaştır">−</button><button type="button" class="fit" id="zoom-fit">Sığdır</button></div>
@@ -517,12 +530,13 @@
   </section>
 
   <!-- ================= EKRAN 4: CANLI SIMULASYON ================= -->
-  <section id="screen-live" class="screen" aria-label="Canlı simülasyon">
+  <section id="screen-live" class="screen active" aria-label="Canlı simülasyon">
     <div class="live-map city" id="live-map">
       <button type="button" class="live-view" id="live-view" aria-pressed="true">Sade görünüm</button>
       <button type="button" class="live-reach" id="live-reach" aria-pressed="false">Ölçer alanları</button>
-      <svg id="live-svg" viewBox="-200 -90 3120 1840" role="img" aria-label="Canlı simülasyon haritası: boruya tıklayınca orada sızıntı başlar"></svg>
-      <div class="live-hint" id="live-hint">Bir boruya tıkla, orada sızıntı başlasın. Ya da sağdan rastgele bir boru seç.</div>
+      <svg id="live-svg" viewBox="-200 -90 3120 1840" role="img" aria-label="Canlı simülasyon haritası: boruya ya da ölçere tıklayınca bilgisi açılır"></svg>
+      <div class="live-hint" id="live-hint">Bir boruya tıkla: bilgisini gör, oradan sızıntı başlat. Ya da sağdan rastgele bir boru seç.</div>
+      <div class="pipe-card" id="live-card" hidden></div>
       <div class="legend">
         <div class="ramp">Sızıntının yarattığı basınç düşüşü (sistem bunu görmez, yalnız ölçerlerdeki değeri görür)<i></i><small><span>0</span><span id="live-ramp-max"></span></small></div>
         <span><svg><line x1="2" y1="7" x2="16" y2="7" style="stroke:var(--leak);stroke-width:4"/></svg>Sızan boru</span>
@@ -543,10 +557,12 @@
       <p class="when">Canlı simülasyon · 4 hafta</p>
       <h2 id="live-title">Bir boru patlat: sistem ne zaman fark ediyor, nereyi gösteriyor?</h2>
       <div class="live-ctrls">
-        <div><div class="lbl">Ölçer yerleşimi (8 ölçer)</div>
-          <div class="seg" role="group" aria-label="Ölçer yerleşimi"><button type="button" data-layout="fixed8" class="on" aria-pressed="true">Bizim yerleşim</button><button type="button" data-layout="random8" aria-pressed="false">Rastgele</button></div></div>
-        <label><div class="lbl">Sızıntı büyüklüğü</div><select id="live-rate"><option value="3">Küçük: 3 m³/sa</option><option value="6" selected>Orta: 6 m³/sa</option><option value="12">Büyük: 12 m³/sa</option></select></label>
         <button class="btn" type="button" id="live-random">Rastgele bir boru patlat</button>
+        <details class="live-set"><summary>Ayarlar</summary>
+          <div><div class="lbl">Ölçer yerleşimi (8 ölçer)</div>
+            <div class="seg" role="group" aria-label="Ölçer yerleşimi"><button type="button" data-layout="fixed8" class="on" aria-pressed="true">Bizim yerleşim</button><button type="button" data-layout="random8" aria-pressed="false">Rastgele</button></div></div>
+          <label><div class="lbl">Sızıntı büyüklüğü</div><select id="live-rate"><option value="3">Küçük: 3 m³/sa</option><option value="6" selected>Orta: 6 m³/sa</option><option value="12">Büyük: 12 m³/sa</option></select></label>
+        </details>
       </div>
       <div id="live-result"></div>
       <div id="live-pred"></div>
@@ -618,8 +634,6 @@
     <div class="views" role="group" aria-label="Su kaybı bölümleri">
       <button class="view-btn active" data-view="districts">İlçeler</button>
       <button class="view-btn" data-view="report">Rapor</button>
-      <button class="view-btn" data-view="faults">Arızalar</button>
-      <button class="view-btn" data-view="own">Kendi veriniz</button>
     </div>
 
     <div class="view active" id="view-districts">
@@ -656,18 +670,10 @@
               <input id="kwh-slider" type="range" min="0.2" max="1.0" step="0.01" value="0.46">
               <span class="mini" id="kwh-tag"></span>
             </div>
-            <div class="slider-row">
-              <label for="tl-slider">Su değeri (TL/m³)</label>
-              <input id="tl-num" type="number" step="0.1" min="0" max="200" value="26.9" aria-label="Su değeri">
-              <input id="tl-slider" type="range" min="5" max="60" step="0.1" value="26.9">
-              <span class="mini" id="tl-tag"></span>
-            </div>
-            <p class="note" id="impact-tl"></p>
             <p class="note">
               Kurtarılacak su = sisteme giren su × (kayıp % − 25) / 100. Enerji = su × kWh/m³.
-              CO₂ = enerji × 0,474 tCO2/MWh (ETKB 2022, dağıtım hattından bağlı tüketim noktası). Değer = su × su değeri.
+              CO₂ = enerji × 0,474 tCO2/MWh (ETKB 2022, dağıtım hattından bağlı tüketim noktası).
               0,46 kWh/m³: İncheon (Kore) örneği, yalnız içme suyu (Min et al. 2024, doi:10.3390/w16172473).
-              26,9 TL/m³: KASKİ 2024 örneği, <b>DY (doğrulanamadı)</b>.
             </p>
           </details>
         </div>
@@ -738,6 +744,7 @@
         </p>
       </details>
     </div>
+    <p class="more-views">Ayrıca: <button class="view-btn link" data-view="faults">İstanbul arızaları</button> · <button class="view-btn link" data-view="own">Kendi veriniz</button></p>
   </section>
 </main>
 
@@ -753,7 +760,7 @@
 <script>
 "use strict";
 /* =====================================================================
-   HydraMetric — tek sayfa, çevrimdışı arayüz (vanilla JS, inline SVG)
+   HidroMetrik — tek sayfa, çevrimdışı arayüz (vanilla JS, inline SVG)
    ===================================================================== */
 const SVG_NS = "http://www.w3.org/2000/svg";
 const state = {
@@ -1314,11 +1321,10 @@ function renderStep(i) {
   const widest = Math.max(...seen.map((x) => x.distance_to_leak_m), 1);
   const bars = seen.map((x) => `<div class="${x === st ? "on" : ""}"><span>${x.random_band ? "Rastgele" : ((x.moved_to || []).length ? "Taşındıktan sonra" : "Bizim yerleşim")}</span>
     <i style="width:${(100 * x.distance_to_leak_m / widest).toFixed(1)}%"></i><b>${fmtNum(x.distance_to_leak_m)} m</b></div>`).join("");
-  const facts = [["Ölçer", (st.sensors || []).length || "yok"]];
+  const facts = [];
   if (none) facts.push(["Günde akan su", `${fmtNum(demo.leak && demo.leak.rate_m3h * 24)} m³`]);
   if (!none) facts.push(["Fark edilmesi", st.detected ? `${fmtNum(st.detect_delay_h)} saatte` : "fark edilmedi"]);
   if (!none) facts.push([st.locate_delay_h != null ? "Yer bulunana kadar akan su" : "Alarma kadar akan su", `${fmtNum(st.lost_m3)} m³`]);
-  if (st.search_pipe_length_m != null) facts.push(["Bölgedeki boru", `${fmtNum(st.search_pipe_length_m)} m`]);
   $("step-kpis").innerHTML = `<p class="hero ${hero.cls || ""}">${esc(hero.v)}<small>${esc(hero.u)}</small></p><p class="hero-sub">${esc(hero.sub)}</p>
     <div class="compare">${bars}</div>
     <dl class="facts">${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
@@ -1334,6 +1340,7 @@ function renderStep(i) {
       .sort((a, b) => b[1] - a[1]).slice(0, 3);
     if (drops.length) add("En çok basınç düşen", drops.map(([n, v]) => `${n} (${fmtNum(v, 2)} m)`).join(", "));
   }
+  add("Ölçer", (st.sensors || []).length || "yok");
   if ((st.sensors || []).length) add("Ölçerlerin yeri", st.sensors.join(", "));
   if ((st.moved_from || []).length) add("Taşınanlar", `${st.moved_from.join(", ")} → ${st.moved_to.join(", ")}`);
   if (loc && Array.isArray(loc.pipe_ids)) add("En olası 3 boru", loc.pipe_ids.join(", "));
@@ -1464,7 +1471,7 @@ function renderAverage() {
   if (!rows.length) { card.style.display = "none"; return; }
   card.style.display = "block";
   const pick = (mode) => rows.find((r) => r.mode === mode && (r.mobile_bias_m == null || Math.abs(r.mobile_bias_m - MAIN_BIAS) < 1e-9));
-  const shown = ["random", "fixed5_mobile3", "fixed8", "follow_up_mobile3"].map(pick).filter(Boolean);
+  const shown = ["random", "fixed8", "follow_up_mobile3"].map(pick).filter(Boolean);
   $("avg-bars").innerHTML = shown.map((r) => `
     <div class="bar${r.mode === "follow_up_mobile3" ? " main" : ""}">
       <span class="b-name">${esc(MODE_LABELS[r.mode])}</span>
@@ -1501,7 +1508,7 @@ function renderBenchmark() {
   const wrap = $("bench-wrap");
   if (!b || !Array.isArray(b.rows)) { wrap.innerHTML = '<div class="placeholder">Benchmark verisi yok.</div>'; return; }
   const isOurs = (r) => String(r.team || "").startsWith("HidroMetrik"), isIf = (r) => /\(IF\)/.test(r.team || "");
-  const name = (r) => isOurs(r) ? (isIf(r) ? "HydraMetric, Isolation Forest denemesi" : "HydraMetric") : r.team;
+  const name = (r) => isOurs(r) ? (isIf(r) ? "HidroMetrik, Isolation Forest denemesi" : "HidroMetrik") : r.team;
   const subsets = { official_23: "Yarışmanın 23'ü", new_19: "2019'da başlayan 19" };
   const num = (v) => `<td class="num">${v}</td>`;
   const caught = (r) => r.tpr == null ? "—" : `${fmtNum(Math.round(r.tpr * r.events))} / ${fmtNum(r.events)}`;
@@ -1553,14 +1560,15 @@ function initLive() {
     gP.appendChild(ln); LIVE.pipeEls[p.id] = ln;
     const hit = svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "lhit" });
     hit.dataset.pid = p.id;
-    const t = svgEl("title"); t.textContent = `${p.id}: tıkla, burada sızıntı başlasın`; hit.appendChild(t);
+    const t = svgEl("title"); t.textContent = `${p.id}: tıkla, bilgisini gör`; hit.appendChild(t);
     gHit.appendChild(hit);
   });
   const gSrc = svgEl("g");
   state.graph.nodes.filter((n) => n.kind === "reservoir" || n.kind === "tank").forEach((n) =>
     gSrc.appendChild(svgEl("rect", { x: n.x - 11, y: n.y - 11, width: 22, height: 22, rx: 3, class: "src" })));
   LIVE.gMark = svgEl("g"); LIVE.gSens = svgEl("g"); LIVE.gReach = svgEl("g", { class: "lreach", "aria-hidden": "true" });
-  svg.append(liveCity(), LIVE.gReach, gP, gSrc, LIVE.gMark, gHit, LIVE.gSens);
+  LIVE.gPick = svgEl("g");
+  svg.append(liveCity(), LIVE.gReach, gP, gSrc, LIVE.gMark, LIVE.gPick, gHit, LIVE.gSens);
   $("live-reach").addEventListener("click", () => {
     const on = $("live-map").classList.toggle("reach");
     $("live-reach").setAttribute("aria-pressed", on);
@@ -1573,7 +1581,9 @@ function initLive() {
     $("live-view").textContent = on ? "Sade görünüm" : "Şehir görünümü";
     $("live-view").setAttribute("aria-pressed", on);
   });
-  gHit.addEventListener("click", (e) => { const pid = e.target.dataset && e.target.dataset.pid; if (pid) liveStart(pid); });
+  gHit.addEventListener("click", (e) => { const pid = e.target.dataset && e.target.dataset.pid; if (pid) livePick({ kind: "pipe", id: pid }); });
+  LIVE.gSens.addEventListener("click", (e) => { const m = e.target.closest(".lsens"); if (m) livePick({ kind: "meter", id: m.dataset.id }); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") livePick(null); });
   document.querySelectorAll("#screen-live .seg button").forEach((b) => b.addEventListener("click", () => {
     LIVE.layout = b.dataset.layout;
     document.querySelectorAll("#screen-live .seg button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
@@ -1600,6 +1610,99 @@ function liveCity() {
   return g;
 }
 function liveStop() { clearTimeout(LIVE.timer); LIVE.timer = 0; }
+/* ---------- boru ve olcer bilgi karti (Harita ekranindan tasindi) ---------- */
+const liveWhyBox = (rows) => `<details class="why"><summary>Bunlar ne demek?</summary>${rows.map(([t, , w]) => `<p><b>${esc(t)}:</b> ${esc(w)}</p>`).join("")}</details>`;
+const liveRows = (rows) => `<dl>${rows.map(([t, v]) => `<div><dt>${esc(t)}</dt><dd>${v}</dd></div>`).join("")}</dl>${liveWhyBox(rows)}`;
+function liveDropCm(nodeIds) {
+  const r = LIVE.run; if (!r || LIVE.repaired || !r.pressure_drop_m) return null;
+  const v = nodeIds.map((n) => r.pressure_drop_m[n]).filter((x) => typeof x === "number");
+  return v.length ? 100 * v.reduce((a, b) => a + Math.max(0, b), 0) / v.length : null;
+}
+/* Olcer alani: her boru, oradaki sizintiyi en guclu goren olcere ait (src/osp/live.py _reach) */
+function liveSeenBy(pid) {
+  const R = LIVE.reachNow, ids = (LIVE.run && LIVE.run.reach && LIVE.run.reach.pipe_ids) || [];
+  const i = ids.indexOf(pid); if (!R || i < 0) return null;
+  return { k: R.meter[i], level: R.level[i], meter: (LIVE.cur || [])[R.meter[i]] };
+}
+const LEVEL_WORD = ["hiçbir ölçer görmüyor", "zayıf görüyor", "net görüyor"];
+function livePipeCard(pid) {
+  const r = LIVE.run, p = state.graph.pipes.find((x) => x.id === pid) || {};
+  const a = state.nodePos[p.from] || {}, b = state.nodePos[p.to] || {};
+  const [dia, c] = (state.pipeInfo && state.pipeInfo.pipes[pid]) || [];
+  const loc = LIVE.loc && LIVE.loc.location, cands = (loc && loc.pipe_ids) || [], k = cands.indexOf(pid);
+  let status = r ? (loc ? "Sistemin gösterdiği bölgenin dışında." : "Henüz alarm yok.") : "Bu boruyu seçtin. Aşağıdan burada sızıntı başlatabilirsin.";
+  if (loc && (loc.zone_pipe_ids || []).includes(pid)) status = "<b>Ekibin dinleyeceği bölgede:</b> en olası borudan boru boyunca 300 m içinde.";
+  if (k >= 0) status = `<b>Sistemin ${k + 1}. olası borusu.</b>`;
+  if (r && pid === r.pipe_id) status = LIVE.repaired ? `<b>Sızan boru, ${fmtNum(LIVE.repaired)}. günde onarıldı.</b>` : "<b>Sızan boru.</b> Sızıntı burada başlatıldı (simülasyon).";
+  const ix = r ? r.reach.pipe_ids.indexOf(pid) : -1, toLeak = ix >= 0 ? r.pipe_dist_m[ix] : undefined;
+  const dc = liveDropCm([p.from, p.to]), seen = liveSeenBy(pid);
+  const cWord = c == null ? "" : (c >= 130 ? "Bu boru düzgün sayılır (yeni plastik boru gibi)." : (c >= 100 ? "Orta düzeyde." : "Pürüzlü sayılır (eski, paslı boru gibi)."));
+  const rows = [
+    ["Uzunluk", `${fmtNum(p.length_m, 1)} m`, "Sızıntı borunun herhangi bir yerinde olabilir; boru uzadıkça ekibin dinleyerek tarayacağı yol da uzar."],
+    ["Çap", dia != null ? `${fmtNum(dia)} mm` : "—", "Borunun iç genişliği. Geniş borular çok su taşıyan ana hatlardır; haritada kalın çizilir."],
+    ["İç yüzey katsayısı", c != null ? `${fmtNum(c)}<small>Hazen-Williams C</small>` : "—",
+      `Borunun içi ne kadar pürüzsüz? Yüksek değer: su kolay akar, yol boyunca daha az basınç kaybolur. ${cWord}`],
+    ["Uçların yüksekliği", `${fmtNum(a.elev, 1)} → ${fmtNum(b.elev, 1)} m`,
+      "Deniz seviyesinden yükseklik. Alçak yerde basınç yüksektir (10 m aşağısı yaklaşık 1 bar fazla); basınç yüksekse aynı delikten daha çok su kaçar."],
+  ];
+  if (r) rows.push(
+    ["Sızan boruya uzaklık", toLeak === undefined ? "—" : (toLeak == null ? "vana/pompa ötesi" : `${fmtNum(toLeak)} m<small>boru boyunca</small>`),
+      "Boru hattını izleyerek ölçülür. Yarışma kuralı: gösterilen yer sızıntıya 300 m'den yakınsa sızıntı bulunmuş sayılır."],
+    ["Sızıntının buradaki basınç düşüşü", dc == null ? (LIVE.repaired ? "onarıldı" : "—") : `${fmtNum(dc, 1)} cm`,
+      "Sızıntı yüzünden burada basıncın ne kadar azaldığı. Sistem bunu borularda görmez; yalnız ölçerlerin olduğu noktalarda görür."],
+    ["Burada sızıntı olsa", seen ? `<span class="mdot" style="background:${REACH_COLORS[seen.k % REACH_COLORS.length]}"></span>${esc(seen.meter || "")} ${LEVEL_WORD[seen.level]}` : "—",
+      "Bu boruda aynı büyüklükte bir sızıntı açılsa, onu en güçlü gören ölçer ve ne kadar net gördüğü. Net: düşüş ölçerin doğal günlük oynamasının 3 katından büyük. Zayıf: 1 ile 3 katı arası."]);
+  const again = r && pid === r.pipe_id && !LIVE.repaired && LIVE.day < liveEnd();
+  return `<button class="x" type="button" aria-label="Kapat">×</button><h3>Boru ${esc(pid)}</h3><p class="status">${status}</p>${liveRows(rows)}
+    <button class="btn" type="button" data-start="${esc(pid)}">${again ? "Bu boruda yeniden başlat" : "Bu boruda sızıntı başlat"}</button>
+    <p class="note">L-Town örnek şebekesi. Çap ve katsayı ayarlanmamış (nominal) modelden; gerçek bir borunun ölçümü değildir.</p>`;
+}
+function liveMeterCard(nid) {
+  const r = LIVE.run, n = state.nodePos[nid] || {}, k = (LIVE.cur || []).indexOf(nid), R = LIVE.reachNow;
+  const ids = (r && r.reach && r.reach.pipe_ids) || [], len = {};
+  state.graph.pipes.forEach((p) => { len[p.id] = Number(p.length_m) || 0; });
+  let net = 0, weak = 0, nNet = 0;
+  if (R && k >= 0) ids.forEach((pid, i) => { if (R.meter[i] !== k) return; if (R.level[i] === 2) { net += len[pid]; nNet += 1; } else if (R.level[i] === 1) weak += len[pid]; });
+  const dc = liveDropCm([nid]), official = (state.graph.sensors || []).includes(nid);
+  const moved = k >= 5 && r && !LIVE.repaired && !(r.sensors || []).includes(nid);
+  const rows = [
+    ["Yer (düğüm)", esc(nid), "Boruların birleştiği nokta; sahada ölçer hidrant ya da vana odasına takılabilir."],
+    ["Yükseklik", `${fmtNum(n.elev, 1)} m`, "Deniz seviyesinden yükseklik. Alçak noktada basınç daha yüksektir."],
+    ["Sızıntının buradaki basınç düşüşü", dc == null ? (LIVE.repaired ? "onarıldı" : "—") : `${fmtNum(dc, 1)} cm`,
+      "Ölçerin gördüğü tek şey bu: bulunduğu noktadaki basınç. Büyükse sızıntıyı kolay fark eder; çok küçükse gün içindeki doğal oynamada kaybolur."],
+    ["Net gördüğü hat", R && k >= 0 ? `${fmtNum(net / 1000, 1)} km<small>${fmtNum(nNet)} boru</small>` : "—",
+      "Bu borularda sızıntı olsa, en güçlü gören bu ölçer olur ve düşüş doğal oynamanın 3 katından büyüktür. Alan mesafeyle değil, suyun boru ağında nasıl aktığıyla belirlenir: ana hat üstündeki bir sızıntı uzaktaki ölçeri yakındakinden çok düşürebilir."],
+    ["Zayıf gördüğü hat", R && k >= 0 ? `${fmtNum(weak / 1000, 1)} km` : "—", "Bu borularda en güçlü gören bu ölçer, ama düşüş doğal oynamanın yalnız 1–3 katı."],
+    ["Yarışmanın 33 ölçer noktasından", official ? "Evet" : "Hayır",
+      official ? "Yarışma verisinde bu noktada bir ölçer vardı." : (r && r.layout === "random8" ? "Bu yer rastgele seçildi; yarışmada burada ölçer yoktu." : "Bu yeri yerleşim yöntemimiz seçti; yarışmada burada ölçer yoktu.")],
+  ];
+  return `<button class="x" type="button" aria-label="Kapat">×</button><h3><span class="mdot" style="background:${REACH_COLORS[Math.max(0, k) % REACH_COLORS.length]}"></span>Ölçer ${esc(nid)}</h3>
+    <p class="status">${moved ? "<b>Alarmdan sonra buraya taşındı.</b> Burada yalnız 1 hafta ölçtüğü için doğal oynaması 4 hafta ölçen sabit ölçerlerden büyük; bu yüzden çoğu boruyu en güçlü gören o olmaz. Görevi, şüpheli borular arasındaki farkı ayırmak." : (k >= 5 ? "<b>Taşınabilir ölçer</b>, şu an asıl yerinde." : "<b>Sabit ölçer.</b>")}</p>${liveRows(rows)}
+    <p class="note">Ölçer iki nokta arasını değil, yalnız bulunduğu noktadaki basıncı ölçer. Sistem 8 ölçerdeki düşüş desenini her borudaki olası sızıntının deseniyle karşılaştırıp en çok benzeyen boruyu gösterir. Alanları haritada görmek için "Ölçer alanları" düğmesine bas.</p>`;
+}
+function livePick(pick) {
+  const card = $("live-card"), L = LIVE.gPick;
+  if (pick && pick.kind === "meter" && !(LIVE.cur || []).includes(pick.id)) pick = null;
+  LIVE.pick = pick;
+  if (L) L.replaceChildren();
+  $("live-map").classList.toggle("picking", !!pick);
+  if (!pick || !state.graph) { card.hidden = true; card.innerHTML = ""; return; }
+  card.innerHTML = pick.kind === "pipe" ? livePipeCard(pick.id) : liveMeterCard(pick.id);
+  card.hidden = false;
+  // kart secilen boruyu/olceri ortmesin: secim haritanin solundaysa kart saga gecer
+  const at = pick.kind === "pipe" ? (() => { const p = state.graph.pipes.find((x) => x.id === pick.id); return p && state.nodePos[p.from]; })() : state.nodePos[pick.id];
+  card.classList.toggle("right", !!at && at.x < 1300);
+  card.querySelector(".x").onclick = () => livePick(null);
+  const go = card.querySelector("[data-start]");
+  if (go) go.onclick = () => liveStart(go.dataset.start);
+  if (pick.kind === "pipe") {
+    const p = state.graph.pipes.find((x) => x.id === pick.id), a = p && state.nodePos[p.from], b = p && state.nodePos[p.to];
+    if (a && b) L.append(svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "lpick" }));
+  } else {
+    const n = state.nodePos[pick.id];
+    if (n) L.append(svgEl("circle", { cx: n.x, cy: n.y, r: 48, class: "lpick-ring" }));
+  }
+}
 async function liveStart(pipeId) {
   liveStop();
   const req = LIVE.req = (LIVE.req || 0) + 1;
@@ -1617,8 +1720,9 @@ async function liveStart(pipeId) {
     return;
   }
   if (req !== LIVE.req) return;
+  $("live-map").classList.add("running");
   LIVE.run = run; LIVE.day = 0; LIVE.paused = false; LIVE.loc = null; LIVE.found = null; LIVE.repaired = null; LIVE.cur = run.sensors;
-  $("live-hint").textContent = `${run.pipe_id} borusunda saatte ${fmtNum(run.rate_m3h)} m³ sızıntı başladı. Başka bir boruya tıklayarak yeniden başlatabilirsin.`;
+  $("live-hint").textContent = `${run.pipe_id} borusunda saatte ${fmtNum(run.rate_m3h)} m³ sızıntı başladı. Boruya ya da ölçere tıklayıp bilgisini görebilirsin.`;
   $("live-pause").disabled = false; $("live-skip").disabled = false; $("live-pause").textContent = "Duraklat";
   // basinc dususu boyamasi
   const drop = run.pressure_drop_m || {}, max = Math.max(1e-9, ...Object.values(drop));
@@ -1669,6 +1773,7 @@ function liveSensors(ids, movedTo, movedFrom, back = false) {
 }
 const REACH_COLORS = ["#2F80ED", "#27AE60", "#00B8D9", "#F2C94C", "#EB5FA8", "#A0522D", "#B5E61D", "#34495E"];
 function liveReach(reach) {
+  LIVE.reachNow = reach;
   const g = LIVE.gReach; g.replaceChildren();
   if (!reach || !reach.meter) return;
   const ids = (LIVE.run && LIVE.run.reach && LIVE.run.reach.pipe_ids) || [];
@@ -1787,6 +1892,7 @@ function liveRepair(d) {
 }
 function liveResult() {
   const r = LIVE.run, L = LIVE.loc;
+  livePick(LIVE.pick || null);
   if (!r) return;
   if (!L) {
     $("live-result").innerHTML = `<div class="live-box"><h3>Gerçekleşen</h3><p class="live-alarm">${LIVE.day < r.days ? "Henüz alarm yok…" : "4 haftada alarm çıkmadı."}</p>
@@ -2061,15 +2167,11 @@ function currentImpactRow() {
 function renderImpact() {
   const row = currentImpactRow();
   const kwh = Number($("kwh-slider").value);
-  const tl = Number($("tl-slider").value);
   $("kwh-num").value = kwh.toFixed(2);
-  $("tl-num").value = tl.toFixed(1);
   $("kwh-tag").textContent = "Varsayım. 0,46: İncheon (Kore) örneği";
-  $("tl-tag").textContent = "Varsayım. 26,9: KASKİ 2024 örneği, doğrulanamadı";
   if (!row) {
     $("impact-target").textContent = "Bir ilçe satırı seçin.";
     $("impact-kpis").innerHTML = "";
-    $("impact-tl").textContent = "";
     return;
   }
   const gap = row.gap_to_25pct;
@@ -2078,14 +2180,12 @@ function renderImpact() {
   const volume = over ? sysIn * gap / 100 : 0;
   const energy = volume * kwh;
   const co2 = energy / 1000 * 0.474; // tCO2e (0.474 tCO2/MWh, ETKB 2022 — dağıtım hattından bağlı tüketim noktası)
-  const value = volume * tl;
   $("impact-target").textContent = row.district;
   $("impact-kpis").innerHTML = over
     ? `<p class="big-num">${fmtNum(volume)}<small>m³</small></p>
        <p class="big-sub">Kayıp ${pctNum(row.loss_pct, 1)} yerine %25 olsa bir yılda en fazla bu kadar su kurtulur.</p>
        <dl class="facts"><div><dt>Enerji</dt><dd>${fmtNum(energy)} kWh</dd></div><div><dt>Karbon</dt><dd>${fmtNum(co2, 1)} ton CO₂</dd></div></dl>`
     : `<p class="big-sub">${gap == null ? "Veri eksik olduğu için kayıp oranı hesaplanamadı." : `Kayıp ${pctNum(row.loss_pct, 1)}. Hedefin içinde.`}</p>`;
-  $("impact-tl").textContent = over ? `Suyun değeri: ${fmtNum(value)} TL (varsayım, doğrulanmadı).` : "";
 }
 
 function renderReportControls() {
@@ -2184,9 +2284,8 @@ async function uploadCsv() {
 }
 
 /* ---------------- wire events & start ---------------- */
-["kwh-slider", "tl-slider"].forEach((id) => $(id).addEventListener("input", renderImpact));
+["kwh-slider"].forEach((id) => $(id).addEventListener("input", renderImpact));
 $("kwh-num").addEventListener("change", () => { $("kwh-slider").value = $("kwh-num").value; renderImpact(); });
-$("tl-num").addEventListener("change", () => { $("tl-slider").value = $("tl-num").value; renderImpact(); });
 $("report-btn").addEventListener("click", runReport);
 $("csv-btn").addEventListener("click", uploadCsv);
 $("csv-file").addEventListener("change", (e) => {
@@ -2199,7 +2298,7 @@ getJSON("/api/health").then(() => {
   $("status-pill").textContent = "Yerel, çevrimdışı"; $("status-pill").className = "up";
 }).catch(() => { $("status-pill").textContent = "Sunucuya ulaşılamıyor"; $("status-pill").className = "down"; });
 
-initMap();
+initMap().then(initLive);
 initTurkey();
 </script>
 </body>

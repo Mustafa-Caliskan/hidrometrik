@@ -121,3 +121,13 @@ def test_live_simulation_zone_lists_pipes_within_300m_of_top_pipe():
         assert loc["pipe_ids"][0] in zone
         assert all(c["dist"][top, c["pipes"].index(p)] <= 300 for p in zone)
         assert len(zone) == int((c["dist"][top] <= 300).sum())
+
+
+def test_live_simulation_reports_distance_of_every_pipe_to_the_leak():
+    from src.osp.live import _data, simulate
+    a, c = simulate("p12", 6.0, "fixed8", seed=3), _data()
+    d = a["pipe_dist_m"]
+    assert len(d) == len(c["pipes"]) and d[c["pipes"].index("p12")] == 0
+    if a["location"]:
+        top = c["pipes"].index(a["location"]["pipe_ids"][0])
+        assert d[top] == a["distance_to_leak_m"]
