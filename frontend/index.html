@@ -367,6 +367,7 @@
   @keyframes lwarn { to { transform: translateY(-10px); } }
   .live-map.city .legend .ramp { display: none; }
   .live-reach { position: absolute; right: 150px; top: calc(var(--bar-h) + 12px); font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .live-view, .live-reach { z-index: 3; }
   .live-reach[aria-pressed="true"] { background: var(--ink); color: var(--page); border-color: var(--ink); }
   #live-svg .lreach { display: none; }
   .live-map.reach #live-svg .lreach { display: inline; }
