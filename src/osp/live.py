@@ -14,6 +14,7 @@ import numpy as np
 from src.osp.common import OUT, RATES, sim_path, topo_distance
 from src.osp.exp_a import noise_sd
 from src.osp.exp_b import DAYS, FIXED_BIAS, MAIN_BIAS, N_FIXED, NOISE, WEEKS, follow_up
+from src.osp.placement import DETECT_Z
 from src.osp.plan import HORIZON, Plan
 
 LAYOUTS = ("fixed8", "random8")
@@ -40,7 +41,8 @@ def _data():
                "random8": next(s["sensors"] for s in steps if s.get("random_band"))}
     return {"d": d, "sd": sd, "dist": topo_distance(z["pipes"]), "pipes": z["pipes"].tolist(), "nodes": z["nodes"].tolist(),
             "day_cov": np.cov(d["days"][0], rowvar=False), "S_new": d["design"] / np.sqrt(var / (DAYS - 1) + MAIN_BIAS**2),
-            "sensors": sensors, "exp_b": b}
+            "sensors": sensors, "exp_b": b,
+            "den_fixed": np.sqrt(var / (DAYS * WEEKS) + FIXED_BIAS**2), "den_mobile": np.sqrt(var / DAYS + MAIN_BIAS**2)}
 
 
 @lru_cache(len(LAYOUTS))
@@ -59,6 +61,21 @@ def _average(layout: str, rate: float) -> dict:
         f = next(r for r in b["follow_up"] if r["rate_m3h"] == rate and r["mobile_bias_m"] == MAIN_BIAS)
         out.update(isolate_300m_rate_at_alarm=f["isolate_300m_at_alarm"], isolate_300m_rate_after_moves=f["isolate_300m_rate"])
     return out
+
+
+def _reach(idx: list[int], n_fixed: int, rate_i: int) -> dict:
+    """Her boru icin izini en guclu goren olcerin sirasi ve gorme duzeyi.
+
+    level: 2 = tek olcer 3 std ustunde goruyor (net), 1 = 1-3 std (zayif), 0 = gurultu altinda.
+
+    Yerlesimdeki kapsama tanimiyla ayni (placement.DETECT_Z): sabit olcer 4 haftalik, tasinan olcer
+    1 haftalik ortalamayla gurultuye bolunur.
+    """
+    c = _data()
+    den = np.r_[c["den_fixed"][idx[:n_fixed]], c["den_mobile"][idx[n_fixed:]]]
+    z = np.abs(c["d"]["test"][rate_i][:, idx]) / den
+    top = z.max(1)
+    return {"meter": z.argmax(1).tolist(), "level": np.where(top > DETECT_Z, 2, np.where(top > 1, 1, 0)).tolist()}
 
 
 def simulate(pipe_id: str | None = None, rate_m3h: float = 6.0, layout: str = "fixed8", seed: int | None = None) -> dict:
@@ -92,7 +109,8 @@ def simulate(pipe_id: str | None = None, rate_m3h: float = 6.0, layout: str = "f
     out = {"pipe_id": pipes[i], "rate_m3h": rate_m3h, "layout": layout, "seed": seed, "sensors": [nodes[x] for x in idx],
            "days": HORIZON, "signal": [round(max(0.0, float(x)), 3) for x in signal],
            "detected": alarm is not None, "alarm_day": None if alarm is None else alarm + 1,
-           "lost_m3": rate_m3h * 24 * (HORIZON if alarm is None else alarm + 1)}
+           "lost_m3": rate_m3h * 24 * (HORIZON if alarm is None else alarm + 1),
+           "reach": {"pipe_ids": pipes, **_reach(idx, len(idx), RATES.index(rate_m3h))}}
     out.update(place(P[alarm]) if alarm is not None else {"location": None, "distance_to_leak_m": None, "hit_300m": False})
 
     out["follow_up"] = []
@@ -106,6 +124,7 @@ def simulate(pipe_id: str | None = None, rate_m3h: float = 6.0, layout: str = "f
             day = (int(q["week"]) + 1) * DAYS
             out["follow_up"].append({"day": day, "moved_from": [nodes[x] for x in at], "moved_to": [nodes[x] for x in q["mobile"]],
                                      "sensors": [nodes[x] for x in idx[:N_FIXED] + q["mobile"]], "lost_m3": rate_m3h * 24 * day,
+                                     "reach": _reach(idx[:N_FIXED] + list(q["mobile"]), N_FIXED, RATES.index(rate_m3h)),
                                      **place(q["score"])})
             at = q["mobile"]
 

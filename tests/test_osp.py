@@ -96,3 +96,17 @@ def test_live_simulation_matches_experiment_b():
     avg = runs[0]["average_over_all_pipes"]
     assert abs(np.mean([r["detected"] for r in runs]) - avg["detect_rate"]) < 0.08
     assert abs(np.mean([r["expected"]["isolate_300m_rate"] for r in runs]) - avg["isolate_300m_rate_at_alarm"]) < 0.1
+
+
+def test_live_simulation_meter_reach_matches_placement_coverage():
+    from src.osp.live import _data, simulate
+    from src.osp.placement import DETECT_Z
+    a = simulate("p12", 6.0, "fixed8", seed=3)
+    reach, c = a["reach"], _data()
+    assert reach["pipe_ids"] == c["pipes"] and len(reach["meter"]) == len(reach["level"]) == len(c["pipes"])
+    assert set(reach["meter"]) <= set(range(8)) and set(reach["level"]) <= {0, 1, 2}
+    idx = [c["nodes"].index(n) for n in a["sensors"]]
+    z = np.abs(c["d"]["test"][1][:, idx]) / c["den_fixed"][idx]
+    assert reach["level"] == np.where(z.max(1) > DETECT_Z, 2, np.where(z.max(1) > 1, 1, 0)).tolist()
+    for step in a["follow_up"]:
+        assert len(step["reach"]["meter"]) == len(c["pipes"])
