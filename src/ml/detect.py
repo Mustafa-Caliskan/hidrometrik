@@ -722,6 +722,46 @@ def iforest_events(
 # Localization and JSON payloads
 # ---------------------------------------------------------------------------
 
+def residual_space_signatures(
+    model: BaselineModel,
+    signatures: dict[str, Any],
+    pressure_names: Sequence[str] | None = None,
+) -> dict[str, Any]:
+    """Map metre pressure-drop signatures into the standardised Ridge-residual space (#208).
+
+    The baseline residual of the pressure sensors is ``r = (I - B) p + const`` with
+    ``B[j, f] = coef[j, f] / sd[j, f]`` for the other pressure sensors ``f`` used as
+    Ridge features of target ``j`` (pump state / tank level held fixed). The
+    directional evidence is ``d_p = -(r - center) / scale``, so a pressure drop
+    ``dp`` (metres, positive = drop) maps to the evidence-space signature::
+
+        A = I - B;   ev_sig = (dp @ A.T) / scale[:33]
+
+    Cosine matching in :func:`locate_events` then compares evidence with evidence
+    instead of evidence (z-units) with raw metres.
+    """
+    sensors = [str(s) for s in signatures["sensors"]]
+    names = [str(p) for p in (pressure_names if pressure_names is not None else sensors)]
+    if names != sensors:
+        raise ValueError("pressure channel order does not match signature sensors")
+    n = len(sensors)
+    if [str(c) for c in model.channels[:n]] != names:
+        raise ValueError("pressure prefix of model channels does not match signature sensors")
+    A = np.eye(n, dtype=np.float64)
+    for j, targ in enumerate(model.targets[:n]):
+        for fname, coef, sd in zip(targ["features"], targ["coef"], targ["sd"]):
+            if fname in names:
+                A[j, names.index(fname)] -= float(coef) / float(sd)
+    dp = np.asarray(signatures["dp_m"], dtype=np.float64)
+    ev_sig = (dp @ A.T) / np.asarray(model.scale[:n], dtype=np.float64)[None, :]
+    return {
+        "pipes": list(signatures["pipes"]),
+        "sensors": sensors,
+        "dp_m": ev_sig,
+        "design_rate_m3h": float(signatures.get("design_rate_m3h", 0.0)),
+    }
+
+
 def locate_events(
     events: Sequence[dict[str, Any]],
     d: np.ndarray,
@@ -730,7 +770,11 @@ def locate_events(
     *,
     top_k: int = 3,
 ) -> list[dict[str, Any]]:
-    """Top-3 pipe candidates per alarm event from the observed pressure-drop pattern."""
+    """Top-3 pipe candidates per alarm event from the observed pressure-drop pattern.
+
+    ``signatures['dp_m']`` must already be in the standardised evidence space
+    (see :func:`residual_space_signatures`).
+    """
     sensors = signatures["sensors"]
     if list(pressure_names) != list(sensors):
         raise ValueError("pressure channel order does not match sensitivity signature sensors")
@@ -924,7 +968,9 @@ def calibrate_k2(
     events_2018 = events_from_evidence(d_all, m_final.channels, m_final.k, m_final.h)
     for k_, ev in enumerate(events_2018, start=1):
         ev["alarm_id"] = f"A-{k_:03d}"
-    signatures = load_signatures(out_path / "ltown_sensitivity.npz")
+    signatures = residual_space_signatures(
+        m_final, load_signatures(out_path / "ltown_sensitivity.npz"), scada.pressure_names
+    )
     locs_2018 = locate_events(events_2018, d_all, scada.pressure_names, signatures)
     events_2018_clean = [ev for ev in events_2018 if m_clean[ev["start"]]]
     events_2018_post = [ev for ev in events_2018 if m_post[ev["start"]]]
@@ -1009,7 +1055,7 @@ def calibrate_k2(
         source="BattLeDIM 2018 SCADA + nominal L-TOWN.inp signatures",
         assumptions=[
             "2018 kalibrasyon koşusu (bilgi amaçlı); FP=0 kuralı 1-7 Ocak temiz pencerede",
-            "Konum: 33 basınç ölçerinin artık deseni ile nominal tasarım sızıntı imzaları kosinüs benzerliği",
+            "Konum: 33 basınç ölçer artık deseni ile artık uzayına çevrilmiş tasarım imzaları (A=I−B, #208) kosinüs benzerliği",
         ],
     )
     # sensors_2018.csv.gz (K2/LoRaWAN input)
@@ -1098,7 +1144,9 @@ def eval_2019(
     events = events_from_evidence(d, model.channels, model.k, model.h)
     for i, ev in enumerate(events, start=1):
         ev["alarm_id"] = f"A-{i:03d}"
-    signatures = load_signatures(out_path / "ltown_sensitivity.npz")
+    signatures = residual_space_signatures(
+        model, load_signatures(out_path / "ltown_sensitivity.npz"), scada.pressure_names
+    )
     locations = locate_events(events, d, scada.pressure_names, signatures)
 
     # --- IsolationForest baseline on the same residuals (threshold from 2018 clean window)
@@ -1135,7 +1183,7 @@ def eval_2019(
     assumptions = [
         f"frozen_commit={frozen_commit} (configs/frozen_thresholds.json)",
         "Eşikler yalnız 2018'de seçildi ve 2019 koşusundan önce commit edildi",
-        "Konum: 33 basınç ölçer artık deseni ile tasarım sızıntı imzaları kosinüs benzerliği (300 m topolojik pencere)",
+        "Konum: 33 basınç ölçer artık deseni ile artık uzayına çevrilmiş tasarım imzaları (A=I−B, #208) kosinüs benzerliği (300 m topolojik pencere)",
         "IsolationForest kıyas modeli aynı artıklar üzerinde 1-7 Ocak 2018 eşiğiyle çalışır",
     ]
     _write_stage_outputs(
@@ -1154,6 +1202,120 @@ def eval_2019(
                     "tpr": eval_if["tpr"], "score_eur": eval_if["score_eur"],
                     "delay_h_median": eval_if["delay_h_median"]},
         "rows": payload["rows"],
+    }
+
+
+# ---------------------------------------------------------------------------
+# Second 2019 run after the localisation-space fix (#208) — preserves run 1
+# ---------------------------------------------------------------------------
+
+POST_LOC_FIX_KEY = "post_loc_fix_run2"
+
+
+def rerun_loc_fix_2019(
+    raw: str | Path | None = None,
+    out: str | Path | None = None,
+    cfg_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """Rerun 2019 with residual-space signatures (A = I - B) and KEEP run 1 intact.
+
+    Thresholds are NOT changed (``configs/frozen_thresholds.json`` stays as frozen);
+    only the signature space used by :func:`locate_events` changed. The first-run
+    rows in ``battledim_2019.json`` are left untouched; the new result is stored
+    under ``post_loc_fix_run2`` as a separate "2. koşu" record.
+    """
+    raw_path = lt.raw_dir(raw)
+    out_path = lt.data_dir(out)
+    cfg_file = config_path(cfg_path)
+    frozen_commit = frozen_commit_hash(cfg_file)
+    cfg = load_frozen_config(cfg_file)
+
+    model = BaselineModel.from_dict(cfg["primary"])
+    model.k = float(cfg["params"]["k"])
+
+    scada = load_scada(2019, raw_path, stage="eval_2019")
+    R = compute_residuals(model, scada.pressures, scada.flows, scada.levels)
+    d = evidence_from_residuals(model, R)
+    events = events_from_evidence(d, model.channels, model.k, model.h)
+    for i, ev in enumerate(events, start=1):
+        ev["alarm_id"] = f"A-{i:03d}"
+
+    signatures = residual_space_signatures(
+        model, load_signatures(out_path / "ltown_sensitivity.npz"), scada.pressure_names
+    )
+    locations = locate_events(events, d, scada.pressure_names, signatures)
+
+    scada18 = load_scada(2018, raw_path, stage="train")
+    m_clean = clean_window_mask(scada18.pressures.index)
+    R18 = compute_residuals(model, scada18.pressures, scada18.flows, scada18.levels)
+    events_if = iforest_events(R18[m_clean], R, model, model.channels)
+    locations_if = locate_events(events_if, d, scada.pressure_names, signatures)
+
+    leaks = scoring.load_leaks_2019(raw_path / "2019_Leakages.csv", stage="eval_2019")
+    pipe_ids, topo_dist = scoring.load_default_topo()
+
+    def _detections(evs: Sequence[dict[str, Any]], locs: Sequence[dict[str, Any]]) -> list[scoring.Detection]:
+        return [scoring.Detection(loc["pipe_ids"][0], int(ev["start"])) for ev, loc in zip(evs, locs)]
+
+    eval_cusum = scoring.evaluate(_detections(events, locations), leaks, pipe_ids, topo_dist, team="HidroMetrik K2")
+    eval_if = scoring.evaluate(_detections(events_if, locations_if), leaks, pipe_ids, topo_dist,
+                               team="HidroMetrik K2 (IF)")
+
+    suffix = " — 2. koşu (konum uzayı düzeltmesi #208; eşikler değiştirilmedi)"
+    rows: list[dict[str, Any]] = []
+    for ev_res, team in ((eval_cusum, "HidroMetrik K2"), (eval_if, "HidroMetrik K2 (IF)")):
+        for res in (ev_res, scoring.summarize_subset(ev_res, leaks, scoring.SUBSET_NEW)):
+            row = scoring.benchmark_row(res, team=team)
+            row["source"] = str(row.get("source", "")) + suffix
+            rows.append(row)
+
+    bench_path = out_path / "battledim_2019.json"
+    payload = json.loads(bench_path.read_text(encoding="utf-8")) if bench_path.exists() else {"rows": []}
+    payload[POST_LOC_FIX_KEY] = {
+        "meta": {
+            "schema": "benchmark_run/v1",
+            "generated_at": lt.generated_at(),
+            "git_commit": lt.git_commit(),
+            "data_kind": "benchmark",
+            "source": "BattLeDIM 2019 SCADA — 2. koşu: locate_events imzaları Ridge artık uzayına (A=I−B) çevrildi",
+            "stage": "eval_2019",
+            "assumptions": [
+                f"frozen_commit={frozen_commit} (configs/frozen_thresholds.json — eşikler 1. koşu ile aynı, değiştirilmedi)",
+                "Tek değişiklik: konum imzaları ev_sig=(dp@A.T)/scale, A=I−B (#208); alarm zamanları/sayısı 1. koşu ile aynıdır",
+                "1. koşu satırları (battledim_2019.json rows) silinmedi; bu kayıt ayrı 2. koşudur",
+            ],
+            "frozen_commit": frozen_commit,
+        },
+        "rows": rows,
+        "note": (
+            "Hata düzeltmesi sonrası 2. koşu (#208): locate_events artık ölçekli Ridge artığı ile aynı uzaydaki "
+            "imzaları (A=I−B) kosinüsle kıyaslar. Eşikler 0457745'te dondurulmuş haliyle değiştirilmedi."
+        ),
+    }
+    scoring.write_benchmark_json(bench_path, payload)
+
+    _write_stage_outputs(
+        out_path, stage="eval_2019", year=2019, events=events, locations=locations,
+        frozen_commit=frozen_commit,
+        source="BattLeDIM 2019 SCADA (2. koşu: konum uzayı düzeltmesi #208) + nominal L-TOWN.inp imzaları",
+        assumptions=[
+            f"frozen_commit={frozen_commit}",
+            "Konum: residual-space imzalar (A=I−B, #208) + kosinüs benzerliği (300 m topolojik pencere)",
+            "Alarm zamanları ve sayısı 1. koşu ile aynıdır (eşikler değiştirilmedi)",
+        ],
+        events_if=events_if, locations_if=locations_if,
+    )
+
+    return {
+        "frozen_commit": frozen_commit,
+        "benchmark_path": str(bench_path),
+        "cusum": {"alarms": len(events), "tp": eval_cusum["tp"], "fp": eval_cusum["fp"], "fn": eval_cusum["fn"],
+                  "tpr": eval_cusum["tpr"], "score_eur": eval_cusum["score_eur"],
+                  "delay_h_median": eval_cusum["delay_h_median"]},
+        "iforest": {"alarms": len(events_if), "tp": eval_if["tp"], "fp": eval_if["fp"], "fn": eval_if["fn"],
+                    "tpr": eval_if["tpr"], "score_eur": eval_if["score_eur"],
+                    "delay_h_median": eval_if["delay_h_median"]},
+        "rows": rows,
     }
 
 
@@ -1259,7 +1421,9 @@ def _lorawan_reference(
     # columns must match the frozen pressure-only channel order
     pressures = pressures.reindex(columns=model.channels)
     events, d = _run_pressure_detector_on_frame(model, release_steps, release_window, pressures)
-    sig = load_signatures(lt.data_dir(out) / "ltown_sensitivity.npz")
+    sig = residual_space_signatures(
+        model, load_signatures(lt.data_dir(out) / "ltown_sensitivity.npz"), model.channels
+    )
     locs = locate_events(events, d, model.channels, sig)
     repairs = load_fixed_repairs_2018(raw)
     ref = {
@@ -1337,7 +1501,9 @@ def lorawan_eval(
         pressures_5min.index = pd.date_range(ref["start_ts"], periods=len(pressures_5min), freq="5min")
 
     events, d = _run_pressure_detector_on_frame(model, release_steps, release_window, pressures_5min)
-    sig = load_signatures(lt.data_dir(out) / "ltown_sensitivity.npz")
+    sig = residual_space_signatures(
+        model, load_signatures(lt.data_dir(out) / "ltown_sensitivity.npz"), model.channels
+    )
     locs = locate_events(events, d, model.channels, sig)
 
     T = len(pressures_5min)
@@ -1404,7 +1570,7 @@ def lorawan_eval(
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="HidroMetrik K2 detection pipeline")
-    ap.add_argument("action", choices=["calibrate", "eval-2019", "sensors"], help="stage to run")
+    ap.add_argument("action", choices=["calibrate", "eval-2019", "sensors", "rerun-loc-fix"], help="stage to run")
     ap.add_argument("--raw-dir", default=None)
     ap.add_argument("--out-dir", default=None)
     ap.add_argument("--config", default=None)
@@ -1416,6 +1582,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.action == "sensors":
         info = write_sensors_2018_csv(args.raw_dir, args.out_dir)
         print(json.dumps(info, ensure_ascii=False, indent=1))
+        return 0
+    if args.action == "rerun-loc-fix":
+        info = rerun_loc_fix_2019(args.raw_dir, args.out_dir, args.config)
+        print(json.dumps({k: v for k, v in info.items() if k != "rows"}, ensure_ascii=False, indent=1))
+        for r in info["rows"]:
+            print(" ", json.dumps(r, ensure_ascii=False))
         return 0
     info = eval_2019(args.raw_dir, args.out_dir, args.config)
     print(json.dumps({k: v for k, v in info.items() if k != "rows"}, ensure_ascii=False, indent=1))

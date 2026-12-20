@@ -90,7 +90,29 @@ def test_check_numbers_flags_invented_number(inp):
 def test_ollama_good_text_is_used(inp):
     good = "Kınık 2023: kayıp oranı %55,7, hedefin 30,7 puan üstünde; yaklaşık 0,7 milyon m³ kayıp."
     out = report.generate(inp, use_ollama=True, llm=lambda _: good)
-    assert out["generator"] == "ollama" and out["text"] == good and out["numbers_checked"]
+    assert out["generator"] == "ollama" and out["numbers_checked"]
+    assert out["text"].startswith(good)
+    # #209: Veri kalitesi + Not always come deterministically from render_template
+    assert "3. Veri kalitesi" in out["text"] and "\nNot\n" in out["text"]
+    assert "Ek-4 ilk kriteri (büyükşehir/il idaresi ≤%25)" in out["text"]
+
+
+def test_ollama_prompt_omits_ek4_sentence(inp):
+    prompt = report._ollama_prompt(inp)
+    assert "Ek-4" not in prompt
+    assert "YAZMA" in prompt
+
+
+def test_ollama_written_veri_kalitesi_and_not_are_replaced_by_deterministic(inp):
+    raw = ("Kınık 2023: kayıp oranı %55,7, hedefin 30,7 puan üstünde; yaklaşık 0,7 milyon m³ kayıp.\n\n"
+           "3. Veri kalitesi\nUydurma veri kalitesi metni.\n\n"
+           "Not\nEk-4 kriteri uydurma cümle.")
+    out = report.generate(inp, use_ollama=True, llm=lambda _: raw)
+    assert out["generator"] == "ollama" and out["numbers_checked"]
+    assert "Uydurma veri kalitesi" not in out["text"]
+    assert "uydurma cümle" not in out["text"]
+    assert out["text"].count("3. Veri kalitesi") == 1
+    assert "Ek-4 ilk kriteri (büyükşehir/il idaresi ≤%25)" in out["text"]
 
 
 def test_ollama_hallucination_falls_back_to_template(inp):

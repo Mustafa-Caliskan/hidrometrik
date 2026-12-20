@@ -236,3 +236,55 @@ def test_lorawan_eval_on_truncated_delivered_table():
     assert 0.0 <= res["tpr"] <= 1.0
     assert isinstance(res["fp"], int) and res["fp"] >= 0
     assert res["delay_h_median"] is None or isinstance(res["delay_h_median"], float)
+
+
+# ---------------------------------------------------------------------------
+# #208: residual-space localisation signatures + preserved run1 / run2 record
+# ---------------------------------------------------------------------------
+
+def test_residual_space_signatures_formula():
+    """ev_sig = (dp @ A.T) / scale[:33], A = I - B, B[j,f] = coef/sd (#208)."""
+    cfg_file = D.config_path()
+    sig_path = REPO_ROOT / "data" / "processed" / "ltown_sensitivity.npz"
+    if not cfg_file.exists() or not sig_path.exists():
+        pytest.skip("frozen config or ltown_sensitivity.npz not present")
+    from src.ml.sensitivity import load_signatures
+
+    model = D.BaselineModel.from_dict(D.load_frozen_config(cfg_file)["primary"])
+    raw_sig = load_signatures(sig_path)
+    ev = D.residual_space_signatures(model, raw_sig)
+    pnames = [str(c) for c in model.channels[:33]]
+    A = np.eye(33)
+    for j, targ in enumerate(model.targets[:33]):
+        for fname, coef, sd in zip(targ["features"], targ["coef"], targ["sd"]):
+            if fname in pnames:
+                A[j, pnames.index(fname)] -= float(coef) / float(sd)
+    expected = (raw_sig["dp_m"] @ A.T) / model.scale[:33][None, :]
+    assert ev["dp_m"].shape == (len(raw_sig["pipes"]), 33)
+    assert np.allclose(ev["dp_m"], expected)
+    assert not np.allclose(ev["dp_m"], raw_sig["dp_m"])  # space actually changed
+    assert ev["pipes"] == raw_sig["pipes"] and ev["sensors"] == raw_sig["sensors"]
+    with pytest.raises(ValueError):
+        D.residual_space_signatures(model, raw_sig, list(reversed(pnames)))
+
+
+def test_battledim_2019_keeps_run1_and_has_post_loc_fix_run2():
+    path = REPO_ROOT / "data" / "processed" / "battledim_2019.json"
+    if not path.exists():
+        pytest.skip("battledim_2019.json not present")
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if "post_loc_fix_run2" not in payload:
+        pytest.skip("post_loc_fix_run2 not generated yet")
+    # run 1 rows preserved untouched (#208)
+    run1 = [r for r in payload["rows"] if r["team"] == "HidroMetrik K2" and r["subset"] == "official_23"]
+    assert len(run1) == 1
+    assert run1[0]["score_eur"] == pytest.approx(217937.77, abs=0.02)
+    assert run1[0]["events"] == 23 and run1[0]["tpr"] == pytest.approx(0.5217, abs=1e-4)
+    run2 = payload["post_loc_fix_run2"]
+    assert run2["meta"]["frozen_commit"] == "0457745"
+    assert run2["meta"]["stage"] == "eval_2019"
+    keys = {(r["team"], r["subset"]) for r in run2["rows"]}
+    assert ("HidroMetrik K2", "official_23") in keys and ("HidroMetrik K2", "new_19") in keys
+    assert ("HidroMetrik K2 (IF)", "official_23") in keys
+    for r in run2["rows"]:
+        assert set(r) >= {"team", "subset", "events", "tpr", "fp", "score_eur"}

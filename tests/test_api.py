@@ -319,6 +319,89 @@ def test_upload_csv_empty_is_422(tmp_data):
     assert r.status_code == 422
 
 
+def test_upload_csv_totals_exclude_missing_loss_from_denominator():
+    # #209: B's 1000 m3 must NOT enter the denominator when its loss is null → 300/1000 = 30 %, not 15 %
+    csv_text = (
+        "YIL;ILCE;SU_KAYIPLARI;SISTEME_GIREN_SU_MIKTARI\n"
+        "2023;A;300;1000\n"
+        "2023;B;;1000\n"
+    )
+    r = client.post("/api/turkey/upload-csv", files={"file": ("totals.csv", csv_text.encode("utf-8"), "text/csv")})
+    assert r.status_code == 200
+    t = r.json()["totals"][0]
+    assert t["year"] == 2023
+    assert t["system_input_m3"] == 1000.0
+    assert t["loss_m3"] == 300.0
+    assert t["loss_pct"] == 30.0
+    assert t["rows"] == 2
+
+
+def test_upload_csv_four_iwa_identities_and_izsu_columns(tmp_data):
+    # #209: official İZSU column names recognised; all four IWA identities checked (same as izsu.py)
+    header = (
+        "YIL;ILCE;SISTEME_GIREN_SU_MIKTARI;IZINLI_TUKETIM;FATURALANAN_IZINLI_SU_TUKETIMI;"
+        "FATURALANMAYAN_IZINLI_TUKETIM;GELIR_GETIREN_SU_MIKTARI;GELIR_GETIRMEYEN_SU_MIKTARI;"
+        "SU_KAYIPLARI;FIZIKI_KAYIPLAR;IDARI_KAYIPLAR\n"
+    )
+    good = "2023;IYI;1000;800;700;100;600;400;200;150;50\n"
+    b1 = "2023;KOTU1;1000;700;600;100;600;400;200;150;50\n"  # input != authorized + loss (1000 vs 900)
+    b2 = "2023;KOTU2;1000;800;650;100;600;400;200;150;50\n"  # authorized != billed + unbilled (800 vs 750)
+    b3 = "2023;KOTU3;1000;800;700;100;500;400;200;150;50\n"  # input != revenue + non_revenue (1000 vs 900)
+    b4 = "2023;KOTU4;1000;800;700;100;600;400;200;190;50\n"  # loss != physical + apparent (200 vs 240)
+    r = client.post(
+        "/api/turkey/upload-csv",
+        files={"file": ("izsu4.csv", (header + good + b1 + b2 + b3 + b4).encode("utf-8"), "text/csv")},
+    )
+    assert r.status_code == 200
+    d = r.json()
+    rows = {x["district"]: x for x in d["districts"]}
+    # GELIR_GETIREN_SU_MIKTARI → revenue_m3; İZSU authorised columns carried too
+    assert rows["IYI"]["revenue_m3"] == 600.0
+    assert rows["IYI"]["non_revenue_m3"] == 400.0
+    assert rows["IYI"]["authorized_m3"] == 800.0
+    assert rows["IYI"]["billed_authorized_m3"] == 700.0
+    assert rows["IYI"]["unbilled_authorized_m3"] == 100.0
+    assert rows["IYI"]["balance_issues"] == []
+    assert rows["KOTU1"]["balance_issues"] == [{"identity": "input=authorized+loss", "gap_m3": 100.0}]
+    assert rows["KOTU2"]["balance_issues"] == [{"identity": "authorized=billed+unbilled", "gap_m3": 50.0}]
+    assert rows["KOTU3"]["balance_issues"] == [{"identity": "input=revenue+non_revenue", "gap_m3": 100.0}]
+    assert rows["KOTU4"]["balance_issues"] == [{"identity": "loss=physical+apparent", "gap_m3": -40.0}]
+    assert d["summary"]["rows_with_balance_issues"] == 4
+
+
+def test_upload_csv_izsu_parity_with_reference_json(tmp_data):
+    """Same İZSU data uploaded gives the same quality summary as turkey_izsu.json (32 / 7, #209)."""
+    try:
+        from src.turkey import izsu as izsu_mod
+    except Exception:
+        pytest.skip("src.turkey.izsu not importable")
+    import os
+    if not os.environ.get("HIDROMETRIK_RAW_DIR"):
+        pytest.skip("HIDROMETRIK_RAW_DIR not set")
+    try:
+        raw_path = izsu_mod.default_path()
+    except RuntimeError:
+        pytest.skip("HIDROMETRIK_RAW_DIR not set")
+    if not raw_path.exists():
+        pytest.skip("raw İZSU xlsx not present in HIDROMETRIK_RAW_DIR/izsu")
+    ref_file = REAL_DATA / "turkey_izsu.json"
+    if not ref_file.exists():
+        pytest.skip("turkey_izsu.json not present")
+    import io as _io
+    import pandas as pd
+
+    src = pd.read_excel(raw_path)
+    buf = _io.StringIO()
+    src.to_csv(buf, sep=";", index=False, decimal=",")
+    r = client.post("/api/turkey/upload-csv", files={"file": ("izsu.csv", buf.getvalue().encode("utf-8"), "text/csv")})
+    assert r.status_code == 200
+    out = r.json()
+    ref = json.loads(ref_file.read_text(encoding="utf-8"))
+    assert out["summary"]["rows_with_balance_issues"] == ref["summary"]["rows_with_balance_issues"] == 32
+    assert out["summary"]["duplicate_districts"] == ref["summary"]["duplicate_districts"]
+    assert [t["loss_pct"] for t in out["totals"]] == [t["loss_pct"] for t in ref["totals"]]
+
+
 def test_to_float_turkish_thousand_dots_and_decimals():
     from src.api.app import _to_float
 
