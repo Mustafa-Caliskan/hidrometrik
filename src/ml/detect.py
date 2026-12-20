@@ -741,9 +741,13 @@ def locate_events(
         a = max(s - LOCALIZE_WINDOW[0], 0)
         b = min(s + LOCALIZE_WINDOW[1], T)
         window = d[a:b, : len(pressure_names)]
-        with np.errstate(all="ignore"):
-            obs = np.nanmean(window, axis=0) if window.size else np.zeros(len(pressure_names))
-        obs = np.where(np.isfinite(obs), obs, 0.0)
+        if window.size:
+            finite = np.isfinite(window)
+            counts = finite.sum(axis=0)
+            sums = np.where(finite, window, 0.0).sum(axis=0)
+            obs = np.where(counts > 0, sums / np.maximum(counts, 1), 0.0)
+        else:
+            obs = np.zeros(len(pressure_names))
         loc = localize_pipe(obs, signatures, top_k=top_k)
         locs.append(
             {
