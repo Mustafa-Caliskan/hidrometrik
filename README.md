@@ -1,10 +1,10 @@
-# HydraMetric — Akıllı ve Düşük Maliyetli Kentsel Su Kayıp Yönetim Sistemi
+# HidroMetrik — Akıllı ve Düşük Maliyetli Kentsel Su Kayıp Yönetim Sistemi
 
-> **KodRota Ulusal Hackathon (19–20 Aralık 2026, Burdur MAKÜ) — Takım YokKota** (Mustafa Çalışkan, Nazire, Zeynep)
+> **KodRota Ulusal Hackathon (19–20 Aralık 2026, Burdur MAKÜ) — Takım YokKota** (Mustafa Çalışkan, Nazire Zeynep Ayten, Zeynep Büşra Çınar)
 > **BM SKA 11:** Sürdürülebilir Şehirler ve Topluluklar (`11.b` + `11.6`, ölçülebilir destek: `6.4 / 6.4.1`)
 > **Kod Teslimi:** 20 Aralık 2026, 12:00 | **Jüri Sunumu:** 20 Aralık 2026, 17:00
 
-## Tek Cümlede HydraMetric
+## Tek Cümlede HidroMetrik
 Burdur gibi SCADA projesi bekleyen veya bütçesi kısıtlı belediyeler için; **1. günden mevcut arıza/kayıp kayıtlarıyla öncelik çıkaran**, eldeki az sayıdaki **gezici/sabit basınç ölçeri en verimli noktalara yerleştiren**, sensör verisinden **gizli boru kaçağını asfalt patlamadan yakalayıp ekibi 300 m'lik arama bölgesine yönlendiren** kurum içi (on-prem Docker) yerli karar destek yazılımı.
 
 ## 3 Katmanlı Mimari
@@ -32,7 +32,7 @@ Burdur gibi SCADA projesi bekleyen veya bütçesi kısıtlı belediyeler için; 
 - `src/osp/` — WNTR/EPANET tasarım imza simülasyonu, açgözlü greedy yerleşim & Çoklu Gezici Ölçer Planı
 - `src/turkey/` — İZSU IWA su dengesi + İSKİ 1.000 bina başına arıza yoğunluğu + CSV yükleme
 - `src/api/` — FastAPI sunucusu (önceden hesaplanmış `.json`/`.npz` verileri `<10 ms` hızla servis eder)
-- `frontend/` — 3 sayfa (Sızıntı, Sonuçlar, Türkiye 2028) + 4 adımlı hareketli L-Town demosu + Türkiye 2028 uyum paneli
+- `frontend/` — 4 sayfa (Operatör paneli, Su kaybı, Doğruluk, Yönetim) — canlı sızıntı simülasyonu, operatör/yönetim onay akışı, `.inp` yükleme, İzmir ilçe haritası ve 2028 raporu
 - `tests/` — Birim ve veri sızıntısı koruma testleri
 
 ## Çalıştırma (API + tek sayfa arayüz + Docker)
