@@ -58,3 +58,16 @@ def test_outputs_follow_contract(name):
     for run in data.get("runs", []):
         assert 0 <= run["isolate_300m_rate"] <= run["detect_rate"] <= 1
         assert (run["random_band"] is not None) == (run["mode"] == "random")
+
+
+def test_moved_meter_loses_its_first_day():
+    from src.osp.exp_b import DAYS, active_days
+    assert [list(x) for x in active_days([[0, 1], [0, 2], [0, 2]])] == [[DAYS, DAYS], [DAYS, DAYS - 1], [DAYS, DAYS]]
+
+
+def test_follow_up_picks_node_that_separates_suspects():
+    from src.osp.exp_b import pick_separating
+    S = np.array([[4, 4, 0], [4, 0, 4], [4, 4, 4.0]])
+    far = ~np.eye(3, dtype=bool)
+    C = np.ones((3, 3)) * 16.0
+    assert 0 not in pick_separating(S, far, C, 2)

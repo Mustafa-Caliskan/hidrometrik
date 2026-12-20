@@ -1,8 +1,8 @@
 {
  "meta": {
   "schema": "placement/v1",
-  "generated_at": "2026-12-20T03:34:45",
-  "git_commit": "8da8c48",
+  "generated_at": "2026-12-20T04:13:58",
+  "git_commit": "47649bc",
   "data_kind": "simulation",
   "source": "nominal L-TOWN.inp (Zenodo 4017659) + WNTR/EPANET",
   "stage": "osp",
@@ -15,6 +15,8 @@
    "4 haftalık tarama, geziciler haftada bir yer değiştirir; gezici kurulum hatası 0.05 m std (varsayım)",
    "sızıntı taramanın ilk gününde başlar ve sürer",
    "alarm eşiği: 4 haftada %5 yanlış alarm (nominal model)",
+   "taşınan ölçer taşıma günü veri vermez (1 gün, varsayım)",
+   "follow_up: alarma kadar 8 sabit, sonra 3 ölçer her hafta şüpheli bölgeye taşınır; stay = aynı ölçerler yerinde kalır",
    "taşıma yolu ve araç süresi hesaba katılmadı"
   ]
  },
@@ -173,17 +175,17 @@
     "n550",
     "n50"
    ],
-   "detect_rate": 0.825,
-   "isolate_300m_rate": 0.211,
-   "detect_rate_week1": 0.397,
-   "mean_detect_week": 1.87,
+   "detect_rate": 0.819,
+   "isolate_300m_rate": 0.21,
+   "detect_rate_week1": 0.399,
+   "mean_detect_week": 1.86,
    "random_band": null,
    "noise_m": 0.05,
    "window": "daily",
    "rate_m3h": 3.0,
    "mobile_bias_m": 0.02,
    "fixed_bias_m": 0.02,
-   "false_alarm_rate_4w": 0.0681
+   "false_alarm_rate_4w": 0.0682
   },
   {
    "k": 8,
@@ -199,8 +201,8 @@
     "n50"
    ],
    "detect_rate": 0.986,
-   "isolate_300m_rate": 0.42,
-   "detect_rate_week1": 0.88,
+   "isolate_300m_rate": 0.417,
+   "detect_rate_week1": 0.882,
    "mean_detect_week": 1.13,
    "random_band": null,
    "noise_m": 0.05,
@@ -208,7 +210,7 @@
    "rate_m3h": 6.0,
    "mobile_bias_m": 0.02,
    "fixed_bias_m": 0.02,
-   "false_alarm_rate_4w": 0.0681
+   "false_alarm_rate_4w": 0.0682
   },
   {
    "k": 8,
@@ -224,7 +226,7 @@
     "n50"
    ],
    "detect_rate": 0.994,
-   "isolate_300m_rate": 0.566,
+   "isolate_300m_rate": 0.565,
    "detect_rate_week1": 0.987,
    "mean_detect_week": 1.01,
    "random_band": null,
@@ -233,7 +235,7 @@
    "rate_m3h": 12.0,
    "mobile_bias_m": 0.02,
    "fixed_bias_m": 0.02,
-   "false_alarm_rate_4w": 0.0681
+   "false_alarm_rate_4w": 0.0682
   },
   {
    "k": 8,
@@ -248,9 +250,9 @@
     "n737",
     "n135"
    ],
-   "detect_rate": 0.664,
-   "isolate_300m_rate": 0.144,
-   "detect_rate_week1": 0.339,
+   "detect_rate": 0.66,
+   "isolate_300m_rate": 0.143,
+   "detect_rate_week1": 0.337,
    "mean_detect_week": 1.84,
    "random_band": null,
    "noise_m": 0.05,
@@ -258,7 +260,7 @@
    "rate_m3h": 3.0,
    "mobile_bias_m": 0.05,
    "fixed_bias_m": 0.02,
-   "false_alarm_rate_4w": 0.0661
+   "false_alarm_rate_4w": 0.0651
   },
   {
    "k": 8,
@@ -273,9 +275,9 @@
     "n737",
     "n135"
    ],
-   "detect_rate": 0.967,
+   "detect_rate": 0.966,
    "isolate_300m_rate": 0.31,
-   "detect_rate_week1": 0.821,
+   "detect_rate_week1": 0.82,
    "mean_detect_week": 1.21,
    "random_band": null,
    "noise_m": 0.05,
@@ -283,7 +285,7 @@
    "rate_m3h": 6.0,
    "mobile_bias_m": 0.05,
    "fixed_bias_m": 0.02,
-   "false_alarm_rate_4w": 0.0661
+   "false_alarm_rate_4w": 0.0651
   },
   {
    "k": 8,
@@ -308,7 +310,7 @@
    "rate_m3h": 12.0,
    "mobile_bias_m": 0.05,
    "fixed_bias_m": 0.02,
-   "false_alarm_rate_4w": 0.0661
+   "false_alarm_rate_4w": 0.0651
   },
   {
    "k": 8,
@@ -323,9 +325,9 @@
     "n404",
     "n737"
    ],
-   "detect_rate": 0.605,
-   "isolate_300m_rate": 0.125,
-   "detect_rate_week1": 0.343,
+   "detect_rate": 0.604,
+   "isolate_300m_rate": 0.123,
+   "detect_rate_week1": 0.342,
    "mean_detect_week": 1.73,
    "random_band": null,
    "noise_m": 0.05,
@@ -333,7 +335,7 @@
    "rate_m3h": 3.0,
    "mobile_bias_m": 0.1,
    "fixed_bias_m": 0.02,
-   "false_alarm_rate_4w": 0.0625
+   "false_alarm_rate_4w": 0.0629
   },
   {
    "k": 8,
@@ -348,9 +350,9 @@
     "n404",
     "n737"
    ],
-   "detect_rate": 0.949,
-   "isolate_300m_rate": 0.275,
-   "detect_rate_week1": 0.81,
+   "detect_rate": 0.948,
+   "isolate_300m_rate": 0.274,
+   "detect_rate_week1": 0.809,
    "mean_detect_week": 1.22,
    "random_band": null,
    "noise_m": 0.05,
@@ -358,7 +360,7 @@
    "rate_m3h": 6.0,
    "mobile_bias_m": 0.1,
    "fixed_bias_m": 0.02,
-   "false_alarm_rate_4w": 0.0625
+   "false_alarm_rate_4w": 0.0629
   },
   {
    "k": 8,
@@ -374,7 +376,7 @@
     "n737"
    ],
    "detect_rate": 0.99,
-   "isolate_300m_rate": 0.373,
+   "isolate_300m_rate": 0.372,
    "detect_rate_week1": 0.983,
    "mean_detect_week": 1.01,
    "random_band": null,
@@ -383,7 +385,7 @@
    "rate_m3h": 12.0,
    "mobile_bias_m": 0.1,
    "fixed_bias_m": 0.02,
-   "false_alarm_rate_4w": 0.0625
+   "false_alarm_rate_4w": 0.0629
   },
   {
    "k": 8,
@@ -447,6 +449,89 @@
    "mobile_bias_m": null,
    "fixed_bias_m": 0.02,
    "false_alarm_rate_4w": 0.0654
+  }
+ ],
+ "follow_up": [
+  {
+   "mode": "follow_up_mobile3",
+   "rate_m3h": 3.0,
+   "mobile_bias_m": 0.02,
+   "detect_rate": 0.722,
+   "isolate_300m_stay": 0.161,
+   "isolate_300m_rate": 0.214,
+   "moves_per_alarm": 7.1
+  },
+  {
+   "mode": "follow_up_mobile3",
+   "rate_m3h": 6.0,
+   "mobile_bias_m": 0.02,
+   "detect_rate": 0.972,
+   "isolate_300m_stay": 0.317,
+   "isolate_300m_rate": 0.55,
+   "moves_per_alarm": 8.5
+  },
+  {
+   "mode": "follow_up_mobile3",
+   "rate_m3h": 12.0,
+   "mobile_bias_m": 0.02,
+   "detect_rate": 0.992,
+   "isolate_300m_stay": 0.43,
+   "isolate_300m_rate": 0.788,
+   "moves_per_alarm": 7.3
+  },
+  {
+   "mode": "follow_up_mobile3",
+   "rate_m3h": 3.0,
+   "mobile_bias_m": 0.05,
+   "detect_rate": 0.724,
+   "isolate_300m_stay": 0.157,
+   "isolate_300m_rate": 0.161,
+   "moves_per_alarm": 7.2
+  },
+  {
+   "mode": "follow_up_mobile3",
+   "rate_m3h": 6.0,
+   "mobile_bias_m": 0.05,
+   "detect_rate": 0.971,
+   "isolate_300m_stay": 0.332,
+   "isolate_300m_rate": 0.407,
+   "moves_per_alarm": 8.6
+  },
+  {
+   "mode": "follow_up_mobile3",
+   "rate_m3h": 12.0,
+   "mobile_bias_m": 0.05,
+   "detect_rate": 0.992,
+   "isolate_300m_stay": 0.434,
+   "isolate_300m_rate": 0.635,
+   "moves_per_alarm": 8.2
+  },
+  {
+   "mode": "follow_up_mobile3",
+   "rate_m3h": 3.0,
+   "mobile_bias_m": 0.1,
+   "detect_rate": 0.726,
+   "isolate_300m_stay": 0.158,
+   "isolate_300m_rate": 0.144,
+   "moves_per_alarm": 7.2
+  },
+  {
+   "mode": "follow_up_mobile3",
+   "rate_m3h": 6.0,
+   "mobile_bias_m": 0.1,
+   "detect_rate": 0.975,
+   "isolate_300m_stay": 0.329,
+   "isolate_300m_rate": 0.343,
+   "moves_per_alarm": 8.6
+  },
+  {
+   "mode": "follow_up_mobile3",
+   "rate_m3h": 12.0,
+   "mobile_bias_m": 0.1,
+   "detect_rate": 0.991,
+   "isolate_300m_stay": 0.425,
+   "isolate_300m_rate": 0.527,
+   "moves_per_alarm": 8.4
   }
  ],
  "roving": [
