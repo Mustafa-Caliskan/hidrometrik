@@ -2193,6 +2193,13 @@ function liveAdvance() {
     if (f.hit_300m && LIVE.found == null) LIVE.found = d;
     $("live-title").textContent = `${d}. gün: 3 ölçer şüpheli bölgeye taşındı.`;
     opsStep(`3 ölçer yerine kondu, yeni ölçümler geldi${f.hit_300m ? ": yer 300 m içinde" : ""}`, d);
+    /* Saha olcumu: tasima ekibi her gezici olcerde basinc dususunu okuyup girer (degerler simulasyondan) */
+    { const ids = (r.reach && r.reach.pipe_ids) || [], li = ids.indexOf(r.pipe_id), drop = r.pressure_drop_m || {};
+      const best = f.reach && li >= 0 && f.reach.level[li] > 0 ? f.sensors[f.reach.meter[li]] : null;
+      const bestCm = best ? 100 * Math.max(0, drop[best] || 0) : Math.max(0, ...f.moved_to.map((n) => 100 * (drop[n] || 0)));
+      f.moved_to.forEach((nid, i) => { if (nid === f.moved_from[i]) return;
+        const cm = 100 * Math.max(0, drop[nid] || 0);
+        opsStep(`Saha ölçümü · Taşıma ekibi ${1 + (i % 2)} · ${nid} noktası · basınç düşüşü ${fmtNum(cm, 1)} cm · ${nid === best ? "sızıntıya işaret ediyor: en güçlü sinyal" : cm >= 0.5 * bestCm ? "güçlü sinyal: sızıntı yakında" : "zayıf sinyal"} (simülasyon değeri)`, d); }); }
   });
   liveTrack();
   if (LIVE.found === d) $("live-title").textContent += OPS.auto ? " Yer doğru: ekip yola çıkıyor." : " Yer 300 m içinde: iş emri bekleniyor.";
