@@ -1,0 +1,17 @@
+name: hidrometrik
+
+services:
+  hidrometrik:
+    build: .
+    image: hidrometrik:local
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_DIR: /app/data/processed
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+    volumes:
+      # frozen artefacts are read-only inside the container (demo can swap data/processed on the host)
+      - ./data/processed:/app/data/processed:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
