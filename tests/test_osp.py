@@ -110,3 +110,14 @@ def test_live_simulation_meter_reach_matches_placement_coverage():
     assert reach["level"] == np.where(z.max(1) > DETECT_Z, 2, np.where(z.max(1) > 1, 1, 0)).tolist()
     for step in a["follow_up"]:
         assert len(step["reach"]["meter"]) == len(c["pipes"])
+
+
+def test_live_simulation_zone_lists_pipes_within_300m_of_top_pipe():
+    from src.osp.live import _data, simulate
+    a, c = simulate("p12", 6.0, "fixed8", seed=3), _data()
+    for loc in [a["location"]] + [f["location"] for f in a["follow_up"]]:
+        top = c["pipes"].index(loc["pipe_ids"][0])
+        zone = loc["zone_pipe_ids"]
+        assert loc["pipe_ids"][0] in zone
+        assert all(c["dist"][top, c["pipes"].index(p)] <= 300 for p in zone)
+        assert len(zone) == int((c["dist"][top] <= 300).sum())

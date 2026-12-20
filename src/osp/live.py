@@ -96,7 +96,8 @@ def simulate(pipe_id: str | None = None, rate_m3h: float = 6.0, layout: str = "f
     def place(score):
         top = np.argsort(-score)[:3]
         m = float(dist[i, top[0]])
-        return {"location": {"pipe_ids": [pipes[x] for x in top], "radius_m": 300},
+        zone = [pipes[x] for x in np.flatnonzero(dist[top[0]] <= 300)]  # ekibin dinleyecegi borular
+        return {"location": {"pipe_ids": [pipes[x] for x in top], "radius_m": 300, "zone_pipe_ids": zone},
                 "distance_to_leak_m": round(m) if np.isfinite(m) else None, "hit_300m": m <= 300}
 
     def draw(n):
