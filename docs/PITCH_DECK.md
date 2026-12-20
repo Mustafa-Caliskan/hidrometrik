@@ -70,7 +70,7 @@ Bir satır: "Üç kişi, üç katman, tek kural: doğrulanmamış hiçbir sayı 
    - İstanbul'da 1.000 bina başına arıza tahmini: "geçen yılın aynısı" **R² 0,459 → modelimiz 0,601** (947 mahalle).
    - Bakanlığa giden yıllık raporun taslağı tek tıkla; içindeki her sayı veriyle karşılaştırılır.
    - Belediye kendi CSV'sini yükler; dosya diske yazılmaz.
-2. **Sızıntı erken uyarı (SCADA verisi, kalibre model şart değil):** BattLeDIM 2019'da **23 sızıntının %52,2'si**, 18 yanlış alarm, resmî skorla **217.938 €** tasarruf.
+2. **Sızıntı erken uyarı (SCADA verisi, kalibre model şart değil):** BattLeDIM 2019'da **23 sızıntının %52,2'si** (12/23), resmî skorda 18 yanlış alarm, **217.938 € resmî net skor**. Toplam **854 alarmın 824'ü** aynı sızıntı için tekrarlanan alarm: resmî skor bunları saymıyor, ama sahada ekip yükü demek.
 3. **Ölçer yerleşimi ve gezici ölçer planı:** 8 ölçerle sızıntıyı 300 m içinde bulma oranı rastgele yerleşimde **%12**, bizim yerleşimde **%19** (simülasyon).
 
 **Arayüz:** İki ekran (L-Town haritası, Türkiye 2028 uyumu); Docker ile kurum içinde, çevrimdışı; SCADA'ya salt-okur, vanaya komut gönderilmez.
@@ -78,7 +78,7 @@ Bir satır: "Üç kişi, üç katman, tek kural: doğrulanmamış hiçbir sayı 
 **Kaynak:**
 - Demo örneği (p12) anlatım için kuralla seçildi, boruların ~%6'sı böyle (`representative: false`). Konuşmada "bu örnekte" de, ortalamayı ayrıca söyle.
 - İzmir ve İSKİ sayıları: **D (hesap)**, `src/turkey/`, SOURCES_CHECK §4.
-- K2 2019: **D (hesap)**, `battledim_2019.json`, SOURCES_CHECK §8.2.
+- K2 2019: **D (hesap)**, `battledim_2019.json` ve `alarms_eval_2019.json` (854 alarm), SOURCES_CHECK §8.2; bağımsız denetimde birebir yeniden üretildi (#195). "Tasarruf" deme: 217.938 € yarışmanın resmî **net skoru**, belediyenin cebine giren para değil. "Yalnız 18 alarm" deme: 18 resmî yanlış alarm + 824 tekrar = 854 alarm.
 - Yerleşim: **D (hesap)**, `osp_exp_a.json`; simülasyon, gürültü 0,05 m + günlük kayma 0,02 m varsayım. Rastgele 100 koşunun üst bandı %15; bizimki bandın üstünde.
 
 ---
@@ -172,7 +172,7 @@ Konuşma ~260 kelime (dakikada ~130 kelimeyle ~2 dk); kalan ~1 dk ekrandaki tık
 | "Kazananlardan düşük skor almışsınız." | Evet. Onlar ölçümlere göre ayarlanmış (kalibre) hidrolik model kullandı; küçük belediyede o model yok. Biz alarmı ölçümlerden, yeri ayarlanmamış boru planı modelinden bularak %52,2'ye geldik; eşikleri yalnız 2018 verisiyle seçip 2019 koşusundan önce kilitledik. | SOURCES_CHECK §5, §8.2 |
 | "Hiç hidrolik model kullanmıyor musunuz?" | Alarm için kullanmıyoruz; yer bulmak için şebekenin boru planından kurulan, ölçümlere göre ayarlanmamış bir model kullanıyoruz. Belediyenin elinde boru planı olması yeterli; kalibrasyon şart değil. | `src/ml/detect.py`, `src/ml/sensitivity.py` |
 | "2019 verisine hiç bakmadınız mı?" | Baktık: geliştirme sırasında bir ön denetimde. Eşikler bu veriye göre seçilmedi; yalnız 2018'deki 10 onarımla seçildi ve 2019 koşusundan önce commit edildi (`0457745`). Arayüzde de bu yazıyor. | Ekran 1 kıyas tablosu notu; SOURCES_CHECK §8.2 |
-| "18 yanlış alarm çok değil mi?" | Bir yıllık veride 18. Yerleşim ve 300 m daraltma, ekibin her alarmda tüm şebekeyi değil kısa bir hattı gezmesini sağlıyor. | `battledim_2019.json` |
+| "18 yanlış alarm çok değil mi?" | Resmî skorda 18. Ama şeffaf olalım: bir yılda toplam 854 alarm çıktı; 12'si yeni sızıntı, 18'i yanlış, 824'ü zaten yakalanmış sızıntılar için tekrar. Resmî skor tekrarları cezalandırmıyor, sahada ise ekip yükü. Aynı sızıntıya ait alarmları birleştirmek Yıl 2 işi. | `battledim_2019.json`, `alarms_eval_2019.json` |
 | "Gerçek bir belediyede denendi mi?" | Hayır. Türkiye modülü gerçek açık veriyle çalışıyor; tespit ve yerleşim yarışma şebekesinde ve simülasyonda. İlk hedef saha pilotu. | — |
 | "LoRaWAN'la çalışır mı?" | Kayıpsız iletimde 30 dakikalık raporlama yeterli. Ölçerler farklı anlarda veri kaybederse yanlış alarm artıyor; kayba dayanıklı sürüm Yıl 2'de. | SOURCES_CHECK §8.3 |
 | "Ceza riski var mı?" | Yönetmelikte TL ceza yok; denetim ve 2560 sayılı Kanun'a atıf var. Biz cezayla değil, belgeli raporla satıyoruz. | SOURCES_CHECK §2 |
