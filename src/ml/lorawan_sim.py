@@ -275,6 +275,17 @@ def build(n_sensors: int = 33, days: int = 7, detector: Detector | None = None,
             ],
         },
         "rows": run(sensors, detector=detector),
+        "notes": [] if detector is None else [
+            "fp, 2018'deki onarılmamış arka plan sızıntıları yüzünden üst sınırdır; "
+            "senaryolar göreli karşılaştırılmalı",
+            "delay_h_median yalnız dedektör gecikmesidir; taşıma gecikmesi data_age_min_median'da",
+            "Kayıpsız 5/15/30 dk satırları tespit ve yanlış alarmda neredeyse aynı: "
+            "30 dk raporlama yeterli",
+            "Kayıplı satırlarda tpr artışı gerçek kazanç değil: yanlış alarm 4-7 kat artıyor. "
+            "Dedektör ölçerler arası cm düzeyinde eşzamanlılığa dayanıyor; ölçerler farklı "
+            "anlarda veri kaybedince (son değerle, doğrusal ya da saatlik doldurmada da) "
+            "alarm yağmuru oluşuyor. Eşzamanlı kayıp zararsız.",
+        ],
         "radio_budget": budget_table(),
     }
 
