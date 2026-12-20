@@ -1211,8 +1211,8 @@ $("tl-num").addEventListener("change", () => { $("tl-slider").value = $("tl-num"
 $("report-btn").addEventListener("click", runReport);
 $("csv-btn").addEventListener("click", uploadCsv);
 
-getJSON("/api/health").then((h) => {
-  $("status-pill").textContent = `Yerel, çevrimdışı${h.ollama ? ", yapay zekâ hazır" : ""}`;
+getJSON("/api/health").then(() => {
+  $("status-pill").textContent = "Yerel, çevrimdışı";
 }).catch(() => { $("status-pill").textContent = "Sunucuya ulaşılamıyor"; });
 
 initMap();
