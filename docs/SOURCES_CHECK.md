@@ -131,7 +131,7 @@ Kod: `src/turkey/` (PR #4). Ham veri: İzmir Açık Veri ve İBB Açık Veri, `H
 
 | İfade | Durum | Kaynak | Not |
 |---|---|---|---|
-| K2 2019 tek koşu: 23 olayda TPR %52,2, 18 yanlış alarm, 217.938 €, gecikme ortancası 505,4 sa | D (hesap) | `data/processed/battledim_2019.json` | Eşikler `0457745`'te (04:30:06) donduruldu, 2019 koşusu `17ee9a2`'de (04:31:58); `frozen_thresholds.json` o günden beri değişmedi. |
+| K2 2019 tek koşu: 23 olayda TPR %52,2, 18 yanlış alarm, 217.938 € (resmî net skor, "tasarruf" değil), gecikme ortancası 505,4 sa; toplam 854 alarm = 12 doğru + 18 yanlış + 824 tekrar | D (hesap) | `data/processed/battledim_2019.json`, `alarms_eval_2019.json` (854 alarm sayıldı); bağımsız denetimde yeniden üretildi (#195) | Tekrarlar resmî skorda 0 puan, yanlış alarm sayılmaz. Eşikler `0457745`'te (04:30:06) donduruldu, 2019 koşusu `17ee9a2`'de (04:31:58); `frozen_thresholds.json` o günden beri değişmedi. |
 | Tongji %56,5 / 264.873 €, Under Pressure %65,2 / 260.562 € | D | §5 | "Kalibre hidrolik model kullandılar" dipnotu JSON'da ve README'de var. |
 | Isolation Forest kıyası %4,3 (1/23) | D (hesap) | Aynı dosya | Yakalanan tek olay 2019 öncesinden devreden sızıntı; yeni 19'da %0. |
 | Deney A, 8 ölçer, 1 gün: rastgele %38 tespit / %12 300 m; bizim yerleşim %51 / %19 | D (hesap) | PR #9, `osp_exp_a.json` | Bizim %19, rastgele 100 koşunun p90'ının (%15) üstünde. Ön deneyden gelen eski yerleşim (`external_hyb8`) %14: rastgele bandın içinde, slayta girmez. Simülasyon; gürültü 0,05 m + günlük kayma 0,02 m varsayım. |
