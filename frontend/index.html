@@ -166,31 +166,6 @@
   #ltown-svg .pick-line { stroke: var(--ink); stroke-width: calc(11px / var(--zk, 1)); stroke-linecap: round; pointer-events: none; }
   #ltown-svg .pick-end { fill: var(--ink); r: calc(9px / var(--zk, 1)); pointer-events: none; }
   #ltown-svg .demo-sensor { cursor: pointer; }
-  /* LoRa telsiz katmani */
-  .map-zoom .lora-toggle { height: 36px; font-size: 13px; font-weight: 600; padding: 0 var(--s3); border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
-  .map-zoom .lora-toggle[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--btn-ink); }
-  #ltown-svg .lora-link { fill: none; stroke: var(--accent); stroke-opacity: .4; stroke-width: calc(3px / var(--zk, 1)); stroke-dasharray: calc(14px / var(--zk, 1)) calc(10px / var(--zk, 1)); }
-  #ltown-svg .lora-pkt { fill: var(--accent); stroke: var(--page); stroke-width: calc(3px / var(--zk, 1)); r: calc(15px / var(--zk, 1)); }
-  #ltown-svg .lora-pkt.big { r: calc(21px / var(--zk, 1)); }
-  #ltown-svg .lora-pkt.lost { fill: var(--leak); }
-  #ltown-svg .lora-ring { fill: none; stroke: var(--accent); stroke-width: calc(4px / var(--zk, 1)); }
-  #ltown-svg .lora-gw .base { fill: var(--ink); stroke: var(--page); stroke-width: calc(6px / var(--zk, 1)); r: calc(30px / var(--zk, 1)); }
-  #ltown-svg .lora-gw .mast { stroke: var(--page); stroke-width: calc(5px / var(--zk, 1)); stroke-linecap: round; }
-  #ltown-svg .lora-gw text { fill: var(--ink); font-size: calc(44px / var(--zk, 1)); font-weight: 600; paint-order: stroke; stroke: var(--page); stroke-width: calc(10px / var(--zk, 1)); }
-  .lora-box { margin-top: var(--s5); padding-top: var(--s5); border-top: 1px solid var(--line); }
-  .lora-box h3 { margin: 0 0 var(--s1); font-size: 16px; color: var(--ink); }
-  .lora-ctrls { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-top: var(--s3); }
-  .lora-ctrls label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-2); }
-  .lora-ctrls label.off { opacity: .45; }
-  .lora-ctrls select { font: inherit; font-size: 13px; padding: 5px 6px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); }
-  .lora-kpis { margin-top: var(--s4); display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
-  .lora-kpis .kpi { padding: var(--s3) 0; border-bottom: 1px solid var(--line); min-width: 0; }
-  .lora-kpis .kpi:nth-child(odd) { padding-right: var(--s3); }
-  .lora-kpis .kpi:nth-child(even) { padding-left: var(--s3); border-left: 1px solid var(--line); }
-  .lora-kpis .k-label, .lora-kpis .k-sub { font-size: 12px; color: var(--ink-2); }
-  .lora-kpis .k-val { font-size: 19px; font-weight: 600; }
-  .lora-kpis .good { color: var(--ok); }
-  .lora-kpis .bad { color: var(--leak); }
   .map-zoom { position: absolute; top: calc(var(--bar-h) + 12px); right: 28px; display: flex; flex-direction: column; align-items: flex-end; gap: var(--s2); }
   .map-zoom .zbtns { display: flex; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; background: var(--surface); }
   .map-zoom button { min-width: 40px; height: 36px; border: 0; background: var(--surface); color: var(--ink); font-size: 18px; cursor: pointer; }
@@ -347,6 +322,39 @@
   #screen-live.active { display: grid; position: fixed; inset: 0; grid-template-columns: minmax(0, 1fr) var(--side-w); grid-template-rows: minmax(0, 1fr) 112px; }
   .live-map { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
   #live-svg { position: absolute; left: 0; top: calc(var(--bar-h) + 52px); width: 100%; height: calc(100% - var(--bar-h) - 60px); }
+  /* canli harita: sehir gorunumu (gercek boru yerleri ayni; evler ve agaclar suslemedir) */
+  .live-map.city { --glow: #2F8DF0; --meter: #FFC531; }
+  #live-svg .cityg { display: none; }
+  .live-map.city #live-svg .cityg { display: inline; }
+  .live-map.city .legend { --accent: #8E5BE8; }
+  [data-theme="dark"] .live-map.city #live-svg .cityg image { filter: brightness(.78) saturate(.9); }
+  .live-map.city #live-svg .lp { stroke: transparent; }
+  .live-map.city #live-svg .lp.cand { stroke: var(--candidate); stroke-width: 16px; filter: drop-shadow(0 0 7px var(--candidate)); }
+  .live-map.city #live-svg .src { display: none; }
+  .live-map.city #live-svg .lsens circle { fill: var(--meter); stroke: #1B2A3A; stroke-width: 8px; r: 30px; }
+  .live-map.city #live-svg .lsens { filter: drop-shadow(0 0 10px rgba(0,0,0,.55)); }
+  .live-map.city #live-svg .lsens.moved circle { fill: #8E5BE8; }
+  .live-map.city #live-svg .lleak { filter: drop-shadow(0 0 10px var(--leak)); }
+  .live-map.city #live-svg .lzone { fill: color-mix(in srgb, var(--candidate) 20%, transparent); stroke: #FFF4E0; stroke-width: 11px; stroke-dasharray: 30 16; filter: drop-shadow(0 0 2px rgba(0,0,0,.9)) drop-shadow(0 0 10px var(--candidate)); }
+  .live-map.city #live-svg .llabel { fill: #fff; stroke: var(--leak); stroke-width: 14px; }
+  #live-svg .lwarn { display: none; }
+  .live-map.city #live-svg .lwarn { display: inline; animation: lwarn 1.2s ease-in-out infinite alternate; }
+  @keyframes lwarn { to { transform: translateY(-10px); } }
+  .live-map.city .legend .ramp { display: none; }
+  .live-reach { position: absolute; right: 150px; top: calc(var(--bar-h) + 12px); font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .live-view, .live-reach { z-index: 3; }
+  .live-reach[aria-pressed="true"] { background: var(--ink); color: var(--page); border-color: var(--ink); }
+  #live-svg .lreach { display: none; }
+  .live-map.reach #live-svg .lreach { display: inline; }
+  #live-svg .lreach line { stroke: var(--mc); stroke-linecap: round; fill: none; }
+  #live-svg .lreach line.l2 { stroke-width: 15px; opacity: .92; }
+  #live-svg .lreach line.l1 { stroke-width: 9px; opacity: .45; stroke-dasharray: 14 10; }
+  #live-svg .lreach line.l0 { stroke: #8A949E; stroke-width: 5px; opacity: .6; }
+  .live-map.reach #live-svg .lsens circle { fill: var(--mc, var(--meter)); stroke: #fff; stroke-width: 9px; r: 32px; }
+  .live-map.reach #live-svg .lsens.moved circle { fill: var(--mc); stroke-dasharray: 10 6; }
+  .legend .reach-key { display: none; }
+  .live-map.reach .legend .reach-key { display: block; grid-column: 1 / -1; font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+  .live-view { position: absolute; right: 28px; top: calc(var(--bar-h) + 12px); font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
   #live-svg .lp { stroke: color-mix(in srgb, var(--pipe-hi) var(--drop, 0%), var(--pipe)); stroke-width: calc(6px * var(--dw, 1)); stroke-linecap: round; fill: none; }
   #live-svg .lp.cand { stroke: var(--candidate); stroke-width: max(14px, calc(6px * var(--dw, 1) + 4px)); }
   #live-svg .lhit { stroke: transparent; stroke-width: 26px; cursor: pointer; }
@@ -358,6 +366,13 @@
   #live-svg .lsens { transition: transform 1.2s cubic-bezier(.65, 0, .2, 1); }
   #live-svg .lsens circle { fill: var(--meter); stroke: var(--page); stroke-width: 7px; r: 24px; }
   #live-svg .lsens.moved circle { fill: var(--accent); }
+  #live-svg .lleak.fixed { stroke: var(--ok); }
+  .live-map.city #live-svg .lleak.fixed { filter: drop-shadow(0 0 10px var(--ok)); }
+  .live-map.city #live-svg .llabel.fixed { stroke: var(--ok); }
+  #live-svg .lfixed { display: none; }
+  .live-map.city #live-svg .lfixed { display: inline; }
+  #live-svg .lsens.back circle { stroke: var(--ok); }
+  #live-chart .rep { stroke: var(--ok); stroke-width: 2; }
   #live-svg .lghost { fill: none; stroke: var(--accent); stroke-width: 4px; stroke-dasharray: 8 8; }
   #live-svg .lzone { fill: color-mix(in srgb, var(--candidate) 10%, transparent); stroke: var(--candidate); stroke-width: 4px; stroke-dasharray: 16 12; }
   #live-svg .llabel { font: 600 34px "Segoe UI", -apple-system, sans-serif; fill: var(--ink); paint-order: stroke; stroke: var(--page); stroke-width: 12px; stroke-linejoin: round; }
@@ -481,7 +496,6 @@
       </div>
       <div class="map-zoom">
         <div class="zbtns"><button type="button" id="zoom-in" aria-label="Yakınlaştır">+</button><button type="button" id="zoom-out" aria-label="Uzaklaştır">−</button><button type="button" class="fit" id="zoom-fit">Sığdır</button></div>
-        <button type="button" class="lora-toggle" id="lora-toggle" aria-pressed="false" hidden>LoRa telsizini göster</button>
         <span class="hint">Kaydırarak yakınlaş, sürükle; boruya ya da ölçere tıkla</span>
       </div>
       <div class="pipe-card" id="pipe-card" hidden></div>
@@ -499,26 +513,14 @@
         <p class="note" id="dia-legend" hidden>Aranacak borular: en olası borudan boru boyunca 300 m içindekiler. <span id="dia-legend-text"></span>.</p>
       </details>
       <p class="note" id="step-note"></p>
-      <section class="lora-box" id="lora-box" hidden aria-label="LoRa telsiz">
-        <h3>LoRa telsiz: ölçerden merkeze veri</h3>
-        <p class="mini">Her ölçer okumasını küçük bir telsiz paketiyle depo üstündeki ağ geçidine yollar; ölçere kablo çekmek ya da SIM kart takmak gerekmez. Ayarları değiştir, sonucu gör.</p>
-        <div class="lora-ctrls">
-          <label>Gönderim aralığı<select id="lora-int"><option value="5">5 dakikada bir</option><option value="15">15 dakikada bir</option><option value="30" selected>30 dakikada bir</option></select></label>
-          <label>Gönderim şekli<select id="lora-pack"><option value="single">Her okuma ayrı paket</option><option value="batched">Saatte bir toplu paket</option></select></label>
-          <label>Paket kaybı<select id="lora-loss"><option value="0">Yok</option><option value="0.05">%5</option><option value="0.1">%10</option><option value="0.2">%20</option></select></label>
-          <label id="lora-lm-wrap">Kayıp türü<select id="lora-lm"><option value="random">Tek tük</option><option value="burst">Art arda (ort. 4 paket)</option></select></label>
-          <label>Menzil ayarı<select id="lora-sf"><option value="7">SF7 · yakın, kısa yayın</option><option value="9">SF9</option><option value="10">SF10</option><option value="12">SF12 · uzak, uzun yayın</option></select></label>
-        </div>
-        <div class="kpi-grid lora-kpis" id="lora-kpis"></div>
-        <p class="note" id="lora-note"></p>
-        <p class="note" id="lora-src"></p>
-      </section>
     </aside>
   </section>
 
   <!-- ================= EKRAN 4: CANLI SIMULASYON ================= -->
   <section id="screen-live" class="screen" aria-label="Canlı simülasyon">
-    <div class="live-map">
+    <div class="live-map city" id="live-map">
+      <button type="button" class="live-view" id="live-view" aria-pressed="true">Sade görünüm</button>
+      <button type="button" class="live-reach" id="live-reach" aria-pressed="false">Ölçer alanları</button>
       <svg id="live-svg" viewBox="-200 -90 3120 1840" role="img" aria-label="Canlı simülasyon haritası: boruya tıklayınca orada sızıntı başlar"></svg>
       <div class="live-hint" id="live-hint">Bir boruya tıkla, orada sızıntı başlasın. Ya da sağdan rastgele bir boru seç.</div>
       <div class="legend">
@@ -529,6 +531,7 @@
         <span><svg><circle cx="9" cy="7" r="6" style="fill:none;stroke:var(--candidate);stroke-width:2;stroke-dasharray:3 2"/></svg>Aranacak 300 m</span>
         <span><svg><circle cx="9" cy="7" r="5.5" style="fill:var(--accent)"/></svg>Taşınan ölçer</span>
         <span><svg><rect x="4" y="2" width="10" height="10" style="fill:var(--ink-2)"/></svg>Su kaynağı, depo</span>
+        <span class="reach-key"><b>Ölçer alanları:</b> her boru, orada çıkan sızıntıyı en güçlü gören ölçerin renginde. Kalın: o ölçer tek başına net görüyor (doğal oynamanın 3 katından büyük). Kesikli: zayıf görüyor. Gri: hiçbir ölçer görmüyor. <b>Model tahmini, ölçüm değil.</b></span>
       </div>
     </div>
     <div class="live-bar">
@@ -810,7 +813,7 @@ document.querySelectorAll(".tab").forEach((btn) => {
     window.scrollTo(0, 0);
     if (btn.dataset.screen !== "map") stopAuto();
     if (btn.dataset.screen === "turkey") initTurkey();
-    if (btn.dataset.screen === "live") { initLive(); if (LIVE.run && LIVE.day < LIVE.run.days) liveTick(); }
+    if (btn.dataset.screen === "live") { initLive(); if (LIVE.run && LIVE.day < liveEnd()) liveTick(); }
     else liveStop();
   });
 });
@@ -1235,153 +1238,6 @@ function drawStepSensors(st) {
     keep.add(g);
   });
   onScreen.forEach((g) => { if (!keep.has(g)) g.remove(); });
-  if (LORA.on) loraLinks();
-}
-
-/* ---------- LoRa telsiz katmani (sayilar lorawan.json'dan; paket hareketi temsili) ---------- */
-const LORA = { on: false, raf: 0, layer: null, pkts: [], rings: [], next: {}, bad: {}, last: 0 };
-const LORA_GW = "T1";   // varsayim: ag gecidi depo ustunde
-function loraCfg() {
-  return { interval: +$("lora-int").value, pack: $("lora-pack").value, loss: +$("lora-loss").value, lm: $("lora-lm").value, sf: +$("lora-sf").value };
-}
-function loraGw() { return state.nodePos && state.nodePos[LORA_GW]; }
-function loraMeters() {
-  const layer = state.demoSensorLayer;
-  if (!layer) return [];
-  return [...layer.querySelectorAll(".demo-sensor")].map((g) => ({ id: g.dataset.stepSensor, p: state.nodePos[g.dataset.stepSensor] })).filter((m) => m.p);
-}
-function loraLinks() {
-  const gw = loraGw(), L = LORA.layer;
-  if (!gw || !L) return;
-  L.querySelectorAll(".lora-link").forEach((e) => e.remove());
-  const meters = loraMeters();
-  const first = L.firstChild;
-  meters.forEach((m) => L.insertBefore(svgEl("line", { x1: m.p.x, y1: m.p.y, x2: gw.x, y2: gw.y, class: "lora-link" }), first));
-  const far = meters.reduce((mx, m) => Math.max(mx, Math.hypot(m.p.x - gw.x, m.p.y - gw.y)), 0);
-  LORA.farKm = far / 1000;
-  LORA.nMeters = meters.length;
-  loraRender();
-}
-function loraDraw() {
-  const svg = $("ltown-svg"), gw = loraGw();
-  if (!svg || !gw) return;
-  LORA.layer = svgEl("g", { id: "lora-layer" });
-  const g = svgEl("g", { class: "lora-gw", transform: `translate(${gw.x} ${gw.y})` });
-  const t = svgEl("title"); t.textContent = "LoRa ağ geçidi (varsayım: depo üstünde)";
-  const label = svgEl("text", { x: 46, y: 14 }); label.textContent = "Ağ geçidi";
-  g.append(t, svgEl("circle", { class: "base" }), svgEl("line", { class: "mast", x1: 0, y1: 12, x2: 0, y2: -12 }),
-    svgEl("line", { class: "mast", x1: -8, y1: -4, x2: 8, y2: -4 }), label);
-  LORA.layer.appendChild(g);
-  LORA.gwEl = g;
-  svg.insertBefore(LORA.layer, state.demoSensorLayer);
-  loraLinks();
-}
-function loraSetOn(on) {
-  LORA.on = on;
-  const btn = $("lora-toggle");
-  btn.setAttribute("aria-pressed", on ? "true" : "false");
-  btn.textContent = on ? "LoRa telsizini gizle" : "LoRa telsizini göster";
-  $("lora-box").hidden = !on;
-  cancelAnimationFrame(LORA.raf);
-  if (LORA.layer) { LORA.layer.remove(); LORA.layer = null; }
-  LORA.pkts = []; LORA.rings = []; LORA.next = {}; LORA.bad = {};
-  if (!on) return;
-  loraDraw();
-  $("lora-box").scrollIntoView({ block: "nearest", behavior: "smooth" });
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { LORA.last = 0; LORA.raf = requestAnimationFrame(loraFrame); }
-}
-function loraLost(id, c) {
-  if (!c.loss) return false;
-  if (c.lm === "random") return Math.random() < c.loss;
-  // art arda kayip: ortalama 4 paketlik kotu donemler, uzun vadede kayip orani c.loss
-  const toGood = 1 / 4, toBad = c.loss * toGood / (1 - c.loss);
-  LORA.bad[id] = LORA.bad[id] ? Math.random() >= toGood : Math.random() < toBad;
-  return LORA.bad[id];
-}
-function loraFrame(ms) {
-  if (!LORA.on || !LORA.layer) return;
-  const t = ms / 1000, gw = loraGw(), c = loraCfg();
-  const period = c.pack === "batched" ? 4.5 : ({ 5: 1.2, 15: 2.2, 30: 3.2 }[c.interval] || 3);
-  const active = $("screen-map").classList.contains("active");
-  loraMeters().forEach((m) => {
-    let nx = LORA.next[m.id];
-    if (nx == null || t - nx > period) nx = t + Math.random() * period;
-    if (active && t >= nx) {
-      const lost = loraLost(m.id, c);
-      const el = svgEl("circle", { class: "lora-pkt" + (c.pack === "batched" ? " big" : ""), cx: m.p.x, cy: m.p.y });
-      LORA.layer.appendChild(el);
-      LORA.pkts.push({ el, a: m.p, t0: t, dur: 0.9, lost, stop: lost ? 0.3 + 0.4 * Math.random() : 1 });
-      nx += period * (0.85 + 0.3 * Math.random());
-    }
-    LORA.next[m.id] = nx;
-  });
-  LORA.pkts = LORA.pkts.filter((k) => {
-    const f = (t - k.t0) / k.dur, q = Math.min(f, k.stop);
-    k.el.setAttribute("cx", k.a.x + (gw.x - k.a.x) * q);
-    k.el.setAttribute("cy", k.a.y + (gw.y - k.a.y) * q);
-    if (!k.lost && f >= 1) {
-      k.el.remove();
-      const ring = svgEl("circle", { class: "lora-ring", cx: gw.x, cy: gw.y, r: 30 });
-      LORA.layer.insertBefore(ring, LORA.gwEl);
-      LORA.rings.push({ el: ring, t0: t });
-      return false;
-    }
-    if (k.lost && f > k.stop) {
-      k.el.classList.add("lost");
-      const o = 1 - (f - k.stop) * k.dur / 0.6;
-      if (o <= 0) { k.el.remove(); return false; }
-      k.el.style.opacity = o;
-    }
-    return true;
-  });
-  LORA.rings = LORA.rings.filter((r) => {
-    const k = (t - r.t0) / 0.7;
-    if (k >= 1) { r.el.remove(); return false; }
-    r.el.setAttribute("r", 30 + 90 * k);
-    r.el.style.opacity = 1 - k;
-    return true;
-  });
-  LORA.raf = requestAnimationFrame(loraFrame);
-}
-function loraRender() {
-  const L = state.lora, box = $("lora-kpis");
-  if (!L || !box) return;
-  const c = loraCfg();
-  $("lora-lm-wrap").classList.toggle("off", !c.loss);
-  $("lora-lm").disabled = !c.loss;
-  const same = (r) => r.interval_min === c.interval && r.packing === c.pack;
-  const row = (L.rows || []).find((r) => same(r) && (c.loss ? r.loss_model === c.lm && Math.abs(r.loss_rate - c.loss) < 1e-9 : r.loss_model === "none"));
-  const base = (L.rows || []).find((r) => same(r) && r.loss_model === "none");
-  const bud = (L.radio_budget || []).find((r) => same(r) && r.sf === c.sf);
-  const num1 = (v) => fmtNum(v, Number(v) % 1 ? 1 : 0);
-  const kpi = (label, val, sub, cls = "") => `<div class="kpi"><div class="k-label">${esc(label)}</div><div class="k-val ${cls}">${val}</div><div class="k-sub">${sub}</div></div>`;
-  const out = [];
-  if (bud) {
-    out.push(kpi("Ölçer başına paket", `${fmtNum(bud.packets_per_day)} / gün`, bud.readings_per_packet > 1 ? `her pakette ${bud.readings_per_packet} okuma` : "her pakette 1 okuma"));
-    out.push(kpi("Havada kalma süresi", `${num1(bud.airtime_s_per_day)} sn / gün`, `paket başına ${fmtNum(bud.airtime_ms)} ms`));
-    out.push(kpi("Yasal %1 yayın sınırı", bud.duty_cycle_ok ? "Uygun" : "Aşıyor", `kullanım %${fmtNum(bud.duty_cycle_pct, 3)}`, bud.duty_cycle_ok ? "good" : "bad"));
-    out.push(kpi("Ücretsiz TTN ağı (30 sn/gün)", bud.ttn_fair_use_ok ? "Uygun" : "Aşıyor", "kendi ağ geçidimizde yalnız %1 sınırı geçerli", bud.ttn_fair_use_ok ? "good" : "bad"));
-  }
-  if (row) {
-    out.push(kpi("Merkeze ulaşan veri", frac(row.delivered_share, 0), `verinin yaşı ortanca ${num1(row.data_age_min_median)} dk`));
-    const ratio = base && base.fp ? row.fp / base.fp : null;
-    out.push(kpi("Yanlış alarm", c.loss ? (ratio == null ? "—" : `${fmtNum(ratio, 1)} kat`) : "Ölçü noktası",
-      c.loss ? "kayıpsız duruma göre" : "kayıplı durumlar buna göre ölçülür", c.loss && ratio > 1.5 ? "bad" : ""));
-  }
-  box.innerHTML = out.join("");
-  $("lora-note").textContent = (LORA.on && !LORA.nMeters ? "Bu adımda ölçer yok; paketleri görmek için alttan 2. ya da sonraki adımı seç. " : "") + (c.loss
-    ? "Ölçerler farklı anlarda paket kaybedince dedektör ölçerleri birbiriyle karşılaştıramıyor ve yanlış alarm yağıyor. Bütün ölçerler aynı anda kaybederse zararsız. Kaçırılan veriyi doldurmak (son değer, ara değer) da işe yaramadı."
-    : "Kayıp yokken 5, 15 ve 30 dakika neredeyse aynı alarm sonucunu veriyor: 30 dakikada bir göndermek yeterli, pili de korur.");
-  $("lora-src").textContent = "Sayılar telsiz simülasyonumuzdan: yarışmanın 2018 verisi, 33 basınç ölçeri ve alarm dedektörümüz. Yanlış alarm sayıları üst sınırdır; senaryolar birbirine göre okunmalı. Kayıp oranları varsayımdır. Haritadaki paket hareketi temsilîdir; ağ geçidinin depo üstünde olduğu varsayıldı" +
-    (LORA.farKm ? `, en uzak ölçer ona kuş uçuşu ${fmtNum(LORA.farKm, 1)} km.` : ".");
-}
-async function initLora() {
-  try { state.lora = await getJSON("/api/lorawan"); } catch (_) { state.lora = null; }
-  if (!state.lora || !Array.isArray(state.lora.rows) || !loraGw()) return;
-  $("lora-toggle").hidden = false;
-  $("lora-toggle").addEventListener("click", () => loraSetOn(!LORA.on));
-  ["lora-int", "lora-pack", "lora-loss", "lora-lm", "lora-sf"].forEach((id) => $(id).addEventListener("change", () => { LORA.bad = {}; loraRender(); }));
-  loraRender();
 }
 
 function stepHeadline(st) {
@@ -1703,8 +1559,20 @@ function initLive() {
   const gSrc = svgEl("g");
   state.graph.nodes.filter((n) => n.kind === "reservoir" || n.kind === "tank").forEach((n) =>
     gSrc.appendChild(svgEl("rect", { x: n.x - 11, y: n.y - 11, width: 22, height: 22, rx: 3, class: "src" })));
-  LIVE.gMark = svgEl("g"); LIVE.gSens = svgEl("g");
-  svg.append(gP, gSrc, LIVE.gMark, gHit, LIVE.gSens);
+  LIVE.gMark = svgEl("g"); LIVE.gSens = svgEl("g"); LIVE.gReach = svgEl("g", { class: "lreach", "aria-hidden": "true" });
+  svg.append(liveCity(), LIVE.gReach, gP, gSrc, LIVE.gMark, gHit, LIVE.gSens);
+  $("live-reach").addEventListener("click", () => {
+    const on = $("live-map").classList.toggle("reach");
+    $("live-reach").setAttribute("aria-pressed", on);
+  });
+  const fitView = (on) => svg.setAttribute("viewBox", on ? "-41 -56 2986 1712" : "-200 -90 3120 1840");
+  fitView($("live-map").classList.contains("city"));
+  $("live-view").addEventListener("click", () => {
+    const on = $("live-map").classList.toggle("city");
+    fitView(on);
+    $("live-view").textContent = on ? "Sade görünüm" : "Şehir görünümü";
+    $("live-view").setAttribute("aria-pressed", on);
+  });
   gHit.addEventListener("click", (e) => { const pid = e.target.dataset && e.target.dataset.pid; if (pid) liveStart(pid); });
   document.querySelectorAll("#screen-live .seg button").forEach((b) => b.addEventListener("click", () => {
     LIVE.layout = b.dataset.layout;
@@ -1718,9 +1586,18 @@ function initLive() {
     $("live-pause").textContent = LIVE.paused ? "Devam" : "Duraklat";
     if (!LIVE.paused) liveTick();
   });
-  $("live-skip").addEventListener("click", () => { while (LIVE.run && LIVE.day < LIVE.run.days) liveAdvance(); liveFinish(); });
+  $("live-skip").addEventListener("click", () => { while (LIVE.run && LIVE.day < liveEnd()) liveAdvance(); liveFinish(); });
   LIVE.ready = true;
   liveChart();
+}
+/* Sehir gorunumu: borular yolun altinda; evler boruya yakin, agaclar uzak bos alanlara (suslemedir, veri degildir) */
+function liveCity() {
+  // Illustrated town drawn over the real L-Town layout; the matrix maps its pixels onto
+  // network metres (affine fit to the blue pipe lines: median error 1 px, 99% under 6 px).
+  const g = svgEl("g", { class: "cityg", "aria-hidden": "true" });
+  g.appendChild(svgEl("image", { href: "assets/live-town.jpg", width: 2000, height: 1125, preserveAspectRatio: "none",
+    transform: "matrix(1.486681 0.000168 0.010699 1.521312 -40.970 -55.555)" }));
+  return g;
 }
 function liveStop() { clearTimeout(LIVE.timer); LIVE.timer = 0; }
 async function liveStart(pipeId) {
@@ -1740,7 +1617,7 @@ async function liveStart(pipeId) {
     return;
   }
   if (req !== LIVE.req) return;
-  LIVE.run = run; LIVE.day = 0; LIVE.paused = false; LIVE.loc = null; LIVE.found = null;
+  LIVE.run = run; LIVE.day = 0; LIVE.paused = false; LIVE.loc = null; LIVE.found = null; LIVE.repaired = null; LIVE.cur = run.sensors;
   $("live-hint").textContent = `${run.pipe_id} borusunda saatte ${fmtNum(run.rate_m3h)} m³ sızıntı başladı. Başka bir boruya tıklayarak yeniden başlatabilirsin.`;
   $("live-pause").disabled = false; $("live-skip").disabled = false; $("live-pause").textContent = "Duraklat";
   // basinc dususu boyamasi
@@ -1757,8 +1634,12 @@ async function liveStart(pipeId) {
   const lp = state.graph.pipes.find((p) => p.id === run.pipe_id), a = state.nodePos[lp.from], b = state.nodePos[lp.to];
   const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
   const lab = svgEl("text", { x: cx > 2200 ? cx - 40 : cx + 40, y: cy - 30, class: "llabel", "text-anchor": cx > 2200 ? "end" : "start" }); lab.textContent = `Sızan boru ${run.pipe_id}`;
-  LIVE.gMark.append(svgEl("circle", { cx, cy, r: 24, class: "lwave" }), svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "lleak" }), lab);
+  const warn = svgEl("g", { class: "lwarn" }), wy = cy - 70;
+  warn.append(svgEl("path", { d: `M${cx} ${wy - 46} L${cx + 40} ${wy + 22} L${cx - 40} ${wy + 22} Z`, fill: "#E8432F", stroke: "#fff", "stroke-width": 6, "stroke-linejoin": "round" }));
+  const ex = svgEl("text", { x: cx, y: wy + 14, "text-anchor": "middle", fill: "#fff", "font-size": 48, "font-weight": 700 }); ex.textContent = "!"; warn.append(ex);
+  LIVE.gMark.append(svgEl("circle", { cx, cy, r: 24, class: "lwave" }), svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "lleak" }), warn, lab);
   liveSensors(run.sensors, [], []);
+  liveReach(run.reach);
   $("live-title").textContent = run.layout === "fixed8" ? "Sızıntı başladı. 8 ölçer bizim yerleşimde bekliyor." : "Sızıntı başladı. 8 ölçer rastgele yerlerde bekliyor.";
   livePred(); liveAvg();
   $("live-why").hidden = true;
@@ -1766,10 +1647,10 @@ async function liveStart(pipeId) {
   liveChart(); liveDay();
   liveTick();
 }
-function liveSensors(ids, movedTo, movedFrom) {
+function liveSensors(ids, movedTo, movedFrom, back = false) {
   const g = LIVE.gSens, old = new Map([...g.querySelectorAll(".lsens")].map((e) => [e.dataset.id, e]));
   g.querySelectorAll(".lghost").forEach((e) => e.remove());
-  movedFrom.forEach((f) => { const n = state.nodePos[f]; if (n) g.prepend(svgEl("circle", { cx: n.x, cy: n.y, r: 20, class: "lghost" })); });
+  if (!back) movedFrom.forEach((f) => { const n = state.nodePos[f]; if (n) g.prepend(svgEl("circle", { cx: n.x, cy: n.y, r: 20, class: "lghost" })); });
   const keep = new Set();
   ids.forEach((id) => {
     const n = state.nodePos[id]; if (!n) return;
@@ -1777,13 +1658,26 @@ function liveSensors(ids, movedTo, movedFrom) {
     let el = old.get(id) || (k >= 0 && old.get(movedFrom[k])) || null;
     if (!el) { el = svgEl("g"); el.append(svgEl("title"), svgEl("circle", { r: 24 })); g.appendChild(el); }
     el.dataset.id = id;
-    el.setAttribute("class", "lsens" + (k >= 0 ? " moved" : ""));
+    el.setAttribute("class", "lsens" + (k >= 0 ? (back ? " back" : " moved") : ""));
     el.style.transform = `translate(${n.x}px, ${n.y}px)`;
+    el.style.setProperty("--mc", REACH_COLORS[ids.indexOf(id) % REACH_COLORS.length]);
     const drop = LIVE.run && LIVE.run.pressure_drop_m ? LIVE.run.pressure_drop_m[id] : null;
-    el.querySelector("title").textContent = `ölçer ${id}` + (drop != null ? ` · sızıntının buradaki etkisi ${fmtNum(Math.max(0, drop) * 100, 1)} cm` : "") + (k >= 0 ? " · taşındı" : "");
+    el.querySelector("title").textContent = `ölçer ${id}` + (drop != null ? ` · sızıntının buradaki etkisi ${fmtNum(Math.max(0, drop) * 100, 1)} cm` : "") + (k >= 0 ? (back ? " · ilk yerine döndü" : " · taşındı") : "");
     keep.add(el);
   });
   old.forEach((e) => { if (!keep.has(e)) e.remove(); });
+}
+const REACH_COLORS = ["#2F80ED", "#27AE60", "#00B8D9", "#F2C94C", "#EB5FA8", "#A0522D", "#B5E61D", "#34495E"];
+function liveReach(reach) {
+  const g = LIVE.gReach; g.replaceChildren();
+  if (!reach || !reach.meter) return;
+  const ids = (LIVE.run && LIVE.run.reach && LIVE.run.reach.pipe_ids) || [];
+  ids.forEach((pid, k) => {
+    const lp = LIVE.pipeEls[pid]; if (!lp) return;
+    const ln = svgEl("line", { x1: lp.getAttribute("x1"), y1: lp.getAttribute("y1"), x2: lp.getAttribute("x2"), y2: lp.getAttribute("y2"), class: "l" + reach.level[k] });
+    ln.style.setProperty("--mc", REACH_COLORS[reach.meter[k] % REACH_COLORS.length]);
+    g.appendChild(ln);
+  });
 }
 function liveLocate(loc) {
   state.graph.pipes.forEach((p) => { const el = LIVE.pipeEls[p.id]; if (el) el.classList.remove("cand"); });
@@ -1813,25 +1707,39 @@ function liveAvg() {
     ? `<p class="mini">Bizim yerleşim, 4 hafta. Fark edilen ${frac(a.detect_rate, 0)}. Yeri 300 m içinde gösterme: alarm anında ${frac(a.isolate_300m_rate_at_alarm, 0)}, 8 ölçer yerinde kalırsa ${frac(a.isolate_300m_rate, 0)}, 3 ölçer taşınınca ${frac(a.isolate_300m_rate_after_moves, 0)}. Yani seçtiğin boruda yer çoğu zaman 300 m dışında çıkar; asıl kazanç ölçer taşımada.</p>`
     : `<p class="mini">4 hafta, 50 rastgele düzenin ortalaması: fark edilen ${frac(a.detect_rate, 0)}, yeri 300 m içinde gösterme ${frac(a.isolate_300m_rate, 0)}. Bizim yerleşimle karşılaştırmak için yukarıdan seçimi değiştir.</p>`;
 }
+/* Ekip dogru bolgeyi dinleyip onarana kadar gecen gun. VARSAYIM: 1 gun akustik dinleme + 1 gun kazi ve onarim. */
+const REPAIR_DAYS = 2;
+function liveEnd() { const r = LIVE.run; return !r ? 0 : LIVE.found != null ? LIVE.found + REPAIR_DAYS : r.days; }
+function liveZoneLen(loc) {
+  const ids = new Set((loc && loc.zone_pipe_ids) || []);
+  return state.graph.pipes.reduce((s, p) => s + (ids.has(p.id) ? Number(p.length_m) || 0 : 0), 0);
+}
 function liveDay() {
   const r = LIVE.run, d = LIVE.day;
   const lost = r ? r.rate_m3h * 24 * d : null;
-  $("live-day").innerHTML = `Gün<b>${r ? `${d} / ${r.days}` : "—"}</b>kaçan su ${lost == null ? "—" : `${fmtNum(lost)} m³`}`;
+  $("live-day").innerHTML = `Gün<b>${r ? `${d} / ${Math.max(r.days, liveEnd())}` : "—"}</b>${LIVE.repaired ? "onarıldı, toplam kaçan su" : "kaçan su"} ${lost == null ? "—" : `${fmtNum(lost)} m³`}`;
 }
 function liveChart() {
   const svg = $("live-chart"), r = LIVE.run, W = 560, H = 84, top = 14, bot = 14;
-  const n = r ? r.days : 28, sig = r ? r.signal.slice(0, LIVE.day) : [];
+  const n = r ? Math.max(r.days, liveEnd()) : 28, sig = r ? r.signal.slice(0, LIVE.day) : [];
   const ymax = Math.max(2, ...(r ? r.signal : [0])) * 1.05;
   const y = (v) => H - bot - (H - top - bot) * Math.min(v, ymax) / ymax, bw = W / n;
   const bars = sig.map((v, i) => `<rect class="bar${v > 1 ? " over" : ""}" x="${(i * bw + 1).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${(H - bot - y(v)).toFixed(1)}"/>`).join("");
   svg.innerHTML = `${bars}<line class="thr" x1="0" x2="${W}" y1="${y(1)}" y2="${y(1)}"/><text x="4" y="${y(1) - 4}">alarm eşiği</text>
     <text x="4" y="${H - 2}">1. gün</text><text x="${W - 4}" y="${H - 2}" text-anchor="end">${n}. gün</text>
-    <text x="${W - 4}" y="11" text-anchor="end">günlük sinyal: ölçerlerdeki düşüş deseni, doğal oynamanın kaç katı</text>`;
+    <text x="${W - 4}" y="11" text-anchor="end">günlük sinyal: ölçerlerdeki düşüş deseni, doğal oynamanın kaç katı</text>${LIVE.repaired
+      ? `<line class="rep" x1="${(LIVE.repaired * bw - 1).toFixed(1)}" x2="${(LIVE.repaired * bw - 1).toFixed(1)}" y1="${top}" y2="${H - bot}"/><text x="${(LIVE.repaired * bw + (LIVE.repaired * bw > W - 70 ? -6 : 5)).toFixed(1)}" y="${H - bot - 16}" text-anchor="${LIVE.repaired * bw > W - 70 ? "end" : "start"}">onarım</text>` : ""}`;
 }
 function liveAdvance() {
-  const r = LIVE.run; if (!r || LIVE.day >= r.days) return;
+  const r = LIVE.run; if (!r || LIVE.day >= liveEnd()) return;
   LIVE.day += 1;
   const d = LIVE.day;
+  if (LIVE.found != null && d === LIVE.found + REPAIR_DAYS) { liveRepair(d); return; }
+  if (LIVE.found != null) {
+    $("live-title").textContent = `${d}. gün: ekip gösterilen bölgede ${fmtNum(liveZoneLen(LIVE.loc && LIVE.loc.location) / 1000, 1)} km boruyu dinliyor.`;
+    liveDay(); liveChart(); liveResult();
+    return;
+  }
   if (r.detected && d === r.alarm_day) {
     LIVE.loc = { location: r.location, distance_to_leak_m: r.distance_to_leak_m, hit_300m: r.hit_300m, day: d, moved: false };
     liveLocate(r.location);
@@ -1840,11 +1748,41 @@ function liveAdvance() {
   }
   (r.follow_up || []).filter((f) => f.day === d).forEach((f) => {
     liveSensors(f.sensors, f.moved_to, f.moved_from);
+    LIVE.cur = f.sensors;
+    liveReach(f.reach);
     LIVE.loc = { location: f.location, distance_to_leak_m: f.distance_to_leak_m, hit_300m: f.hit_300m, day: d, moved: true };
     liveLocate(f.location);
     if (f.hit_300m && LIVE.found == null) LIVE.found = d;
     $("live-title").textContent = `${d}. gün: 3 ölçer şüpheli bölgeye taşındı.`;
   });
+  if (LIVE.found === d) $("live-title").textContent += " Yer doğru: ekip yola çıkıyor.";
+  liveDay(); liveChart(); liveResult();
+}
+/* Ekip sizintiyi onardi: basinc normale doner, alarm sonrasi tasinan 3 olcer ilk (optimize) yerlerine doner */
+function liveRepair(d) {
+  const r = LIVE.run;
+  LIVE.repaired = d;
+  state.graph.pipes.forEach((p) => { const el = LIVE.pipeEls[p.id]; if (el) el.style.setProperty("--drop", "0%"); });
+  liveLocate(null);
+  LIVE.gMark.querySelectorAll(".lwave, .lwarn").forEach((e) => e.remove());
+  const leak = LIVE.gMark.querySelector(".lleak"), lab = LIVE.gMark.querySelector(".llabel");
+  if (leak) {
+    leak.classList.add("fixed");
+    const cx = (+leak.getAttribute("x1") + +leak.getAttribute("x2")) / 2, cy = (+leak.getAttribute("y1") + +leak.getAttribute("y2")) / 2, wy = cy - 70;
+    const ok = svgEl("g", { class: "lfixed" });
+    ok.append(svgEl("circle", { cx, cy: wy, r: 38, fill: "#27AE60", stroke: "#fff", "stroke-width": 6 }),
+      svgEl("path", { d: `M${cx - 17} ${wy + 1} L${cx - 5} ${wy + 14} L${cx + 19} ${wy - 13}`, fill: "none", stroke: "#fff", "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+    LIVE.gMark.append(ok);
+  }
+  if (lab) { lab.classList.add("fixed"); lab.textContent = `Onarıldı: ${r.pipe_id}`; }
+  const home = r.sensors, from = LIVE.cur.slice(5), to = home.slice(5);
+  const moved = from.some((id, k) => id !== to[k]);
+  if (moved) liveSensors(home, to, from, true);
+  LIVE.cur = home;
+  liveReach(r.reach);
+  $("live-title").textContent = moved
+    ? `${d}. gün: sızıntı onarıldı. Taşınan 3 ölçer ilk yerlerine döndü, yeni sızıntılar için nöbette.`
+    : `${d}. gün: sızıntı onarıldı. 8 ölçer yerinde, nöbete devam.`;
   liveDay(); liveChart(); liveResult();
 }
 function liveResult() {
@@ -1856,6 +1794,23 @@ function liveResult() {
     return;
   }
   const dist = L.distance_to_leak_m;
+  if (LIVE.repaired) {
+    const moved = (r.follow_up || []).some((f) => f.day <= LIVE.found);
+    $("live-result").innerHTML = `<div class="live-box"><h3>Gerçekleşen</h3>
+    <p class="live-alarm good">Sızıntı onarıldı</p>
+    <dl>
+      <div><dt>Alarm</dt><dd>${fmtNum(r.alarm_day)}. gün</dd></div>
+      <div><dt>Doğru bölgeyi gösterdiği gün</dt><dd>${fmtNum(LIVE.found)}. gün${moved ? ", taşıma sonrası" : ", alarm anında"}</dd></div>
+      <div><dt>Ekibin dinlediği hat</dt><dd>${fmtNum(liveZoneLen(L.location) / 1000, 1)} km (43 km yerine)</dd></div>
+      <div><dt>Onarım</dt><dd>${fmtNum(LIVE.repaired)}. gün</dd></div>
+      <div><dt>Toplam kaçan su</dt><dd>${fmtNum(r.rate_m3h * 24 * LIVE.repaired)} m³</dd></div>
+      <div><dt>Ölçerler</dt><dd>${moved ? "taşınan 3 ölçer ilk yerinde" : "hiç taşınmadı"}</dd></div>
+    </dl>
+    <p class="mini">Varsayım: ekip 1 günde bölgeyi akustik cihazla dinler, 1 günde kazıp onarır. Gerçek süre ekibe ve zemine bağlı. Simülasyon doğru yeri bildiği için ekip ilk doğru gösterimde yola çıkar. Sahada ekip önce yanlış bölgeyi de dinleyebilir.</p></div>`;
+    $("live-why-text").innerHTML = liveWhy();
+    $("live-why").hidden = false;
+    return;
+  }
   $("live-result").innerHTML = `<div class="live-box"><h3>Gerçekleşen</h3>
     <p class="live-alarm ${L.hit_300m ? "good" : "bad"}">${L.hit_300m ? "Gösterilen yer doğru bölgede" : "Gösterilen yer 300 m dışında"}</p>
     <dl>
@@ -1895,6 +1850,7 @@ function liveFinish() {
   $("live-pause").disabled = true; $("live-skip").disabled = true;
   const r = LIVE.run; if (!r) return;
   liveResult();
+  if (LIVE.repaired) return;
   if (!r.detected) $("live-title").textContent = "4 hafta geçti, sızıntı fark edilmedi.";
   else if (LIVE.loc && LIVE.loc.hit_300m) $("live-title").textContent = "4 hafta sonunda ekip doğru bölgede.";
   else if (LIVE.found != null) $("live-title").textContent = `Sistem ${LIVE.found}. günde doğru bölgeyi gösterdi, sonra uzaklaştı.`;
@@ -1903,7 +1859,7 @@ function liveFinish() {
 function liveTick() {
   liveStop();
   if (!LIVE.run || LIVE.paused || !$("screen-live").classList.contains("active")) return;
-  if (LIVE.day >= LIVE.run.days) { liveFinish(); return; }
+  if (LIVE.day >= liveEnd()) { liveFinish(); return; }
   liveAdvance();
   LIVE.timer = setTimeout(liveTick, LIVE_MS);
 }
@@ -1926,7 +1882,6 @@ async function initMap() {
     renderCusum();
     renderFailure();
     renderAverage();
-    initLora();
   } catch (err) {
     state.demo = null;
     $("step-buttons").innerHTML = "";
