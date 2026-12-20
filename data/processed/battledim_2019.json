@@ -1,0 +1,92 @@
+{
+ "meta": {
+  "schema": "benchmark/v1",
+  "generated_at": "2026-12-20T04:30:53",
+  "git_commit": "1fbdbe4",
+  "data_kind": "benchmark",
+  "source": "BattLeDIM 2019 SCADA + official scoring_function.m port",
+  "stage": "eval_2019",
+  "assumptions": [
+   "xmax=300 m boru-merkezi topolojik mesafe (ltown_topo_dist.npz)",
+   "costWater=0.8 EUR/m3, costCrew=500.0 EUR",
+   "Tongji ve Under Pressure satirlari Vrachimis 2022 Tablo 4'ten; kalibre hidrolik model kullandilar",
+   "new_19 satiri ayni kosunun yeni-19 alt kumesi ozeti; devreden 4 sizintiya eslesen alarmlar FP sayilmaz"
+  ],
+  "frozen_commit": "0457745"
+ },
+ "rows": [
+  {
+   "team": "Tongji",
+   "subset": "official_23",
+   "events": 23,
+   "tpr": 0.5652,
+   "fp": 3,
+   "delay_h_median": null,
+   "hit_300m": null,
+   "score_eur": 264873,
+   "uses_calibrated_model": true,
+   "source": "Vrachimis 2022, Tablo 4; battledim.ucy.ac.cy sonuç tablosu"
+  },
+  {
+   "team": "Under Pressure",
+   "subset": "official_23",
+   "events": 23,
+   "tpr": 0.6522,
+   "fp": 4,
+   "delay_h_median": null,
+   "hit_300m": null,
+   "score_eur": 260562,
+   "uses_calibrated_model": true,
+   "source": "Vrachimis 2022, Tablo 4; battledim.ucy.ac.cy sonuç tablosu"
+  },
+  {
+   "team": "HidroMetrik K2",
+   "subset": "official_23",
+   "events": 23,
+   "tpr": 0.5217,
+   "fp": 18,
+   "delay_h_median": 505.375,
+   "hit_300m": 0.5217,
+   "score_eur": 217937.77,
+   "uses_calibrated_model": false,
+   "source": "HidroMetrik kendi 2019 tek koşu (resmi scoring_function.m portu)"
+  },
+  {
+   "team": "HidroMetrik K2",
+   "subset": "new_19",
+   "events": 19,
+   "tpr": 0.5263,
+   "fp": 18,
+   "delay_h_median": 505.375,
+   "hit_300m": 0.5263,
+   "score_eur": 143031.48,
+   "uses_calibrated_model": false,
+   "source": "HidroMetrik kendi 2019 tek koşu (resmi scoring_function.m portu)"
+  },
+  {
+   "team": "HidroMetrik K2 (IF)",
+   "subset": "official_23",
+   "events": 23,
+   "tpr": 0.0435,
+   "fp": 0,
+   "delay_h_median": null,
+   "hit_300m": 0.0435,
+   "score_eur": 46730.76,
+   "uses_calibrated_model": false,
+   "source": "HidroMetrik kendi 2019 tek koşu (resmi scoring_function.m portu)"
+  },
+  {
+   "team": "HidroMetrik K2 (IF)",
+   "subset": "new_19",
+   "events": 19,
+   "tpr": 0.0,
+   "fp": 0,
+   "delay_h_median": null,
+   "hit_300m": 0.0,
+   "score_eur": 0.0,
+   "uses_calibrated_model": false,
+   "source": "HidroMetrik kendi 2019 tek koşu (resmi scoring_function.m portu)"
+  }
+ ],
+ "footnote": "Kazananlar kalibre hidrolik model kullandı; K2 yalnız veriyle çalışır. hit_300m = 300 m topolojik pencere içinde yakalanan olay oranı (resmi skorda TP şartı olduğu için TPR'a eşittir). Gecikme ortancası yalnız 2019'da başlayan olaylar içindir; 4 devreden sızıntıda başlangıç 1 Ocak 2019 kabul edilir."
+}

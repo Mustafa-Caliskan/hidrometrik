@@ -1,0 +1,1737 @@
+{
+ "meta": {
+  "schema": "alarm/v1",
+  "generated_at": "2026-12-20T04:30:53",
+  "git_commit": "1fbdbe4",
+  "data_kind": "benchmark",
+  "source": "BattLeDIM 2019 SCADA (single frozen run) + nominal L-TOWN.inp signatures (IsolationForest baseline)",
+  "stage": "eval_2019",
+  "assumptions": [
+   "frozen_commit=0457745 (configs/frozen_thresholds.json)",
+   "Eşikler yalnız 2018'de seçildi ve 2019 koşusundan önce commit edildi",
+   "Konum: 33 basınç ölçer artık deseni ile tasarım sızıntı imzaları kosinüs benzerliği (300 m topolojik pencere)",
+   "IsolationForest kıyas modeli aynı artıklar üzerinde 1-7 Ocak 2018 eşiğiyle çalışır"
+  ],
+  "frozen_commit": "0457745",
+  "method": "iforest"
+ },
+ "threshold_rule": "FP = 0 yalnız 1-7 Ocak 2018 temiz penceresinde; tamir sonrası pencereler bilgi amaçlı (#130-#131)",
+ "alarms": [
+  {
+   "alarm_id": "A-001",
+   "start": "2019-01-01T00:35:00",
+   "end": "2019-01-01T01:05:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "p227",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-002",
+   "start": "2019-01-01T07:30:00",
+   "end": "2019-01-02T00:30:00",
+   "score": 0.1,
+   "channels": [
+    "n1",
+    "n613",
+    "n519"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-003",
+   "start": "2019-01-02T08:05:00",
+   "end": "2019-01-03T02:10:00",
+   "score": 0.13,
+   "channels": [
+    "n613",
+    "n644",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-004",
+   "start": "2019-01-03T08:00:00",
+   "end": "2019-01-03T10:20:00",
+   "score": 0.08,
+   "channels": [
+    "n1",
+    "n613",
+    "n752"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-005",
+   "start": "2019-01-03T11:40:00",
+   "end": "2019-01-03T23:55:00",
+   "score": 0.1,
+   "channels": [
+    "n613",
+    "n188",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-006",
+   "start": "2019-01-04T01:15:00",
+   "end": "2019-01-04T01:15:00",
+   "score": 0.03,
+   "channels": [
+    "n613",
+    "p227",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-007",
+   "start": "2019-01-04T08:05:00",
+   "end": "2019-01-05T02:45:00",
+   "score": 0.1,
+   "channels": [
+    "n613",
+    "n332",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-008",
+   "start": "2019-01-05T08:45:00",
+   "end": "2019-01-05T10:50:00",
+   "score": 0.06,
+   "channels": [
+    "n613",
+    "n1",
+    "n769"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-009",
+   "start": "2019-01-05T12:10:00",
+   "end": "2019-01-06T01:50:00",
+   "score": 0.09,
+   "channels": [
+    "n613",
+    "n1",
+    "n296"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-010",
+   "start": "2019-01-06T03:00:00",
+   "end": "2019-01-06T03:20:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "p227",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-011",
+   "start": "2019-01-06T09:45:00",
+   "end": "2019-01-06T12:40:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "n516"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-012",
+   "start": "2019-01-06T13:45:00",
+   "end": "2019-01-06T13:45:00",
+   "score": 0.05,
+   "channels": [
+    "n613",
+    "n1",
+    "n752"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-013",
+   "start": "2019-01-06T15:20:00",
+   "end": "2019-01-06T16:15:00",
+   "score": 0.04,
+   "channels": [
+    "n1",
+    "n613",
+    "n410"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-014",
+   "start": "2019-01-06T17:55:00",
+   "end": "2019-01-06T23:25:00",
+   "score": 0.08,
+   "channels": [
+    "n613",
+    "n1",
+    "n296"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-015",
+   "start": "2019-01-07T06:30:00",
+   "end": "2019-01-07T06:30:00",
+   "score": 0.04,
+   "channels": [
+    "n1",
+    "n613",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-016",
+   "start": "2019-01-07T08:00:00",
+   "end": "2019-01-07T13:45:00",
+   "score": 0.08,
+   "channels": [
+    "n1",
+    "n613",
+    "n4"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-017",
+   "start": "2019-01-07T16:10:00",
+   "end": "2019-01-08T00:35:00",
+   "score": 0.1,
+   "channels": [
+    "n613",
+    "n644",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-018",
+   "start": "2019-01-08T06:25:00",
+   "end": "2019-01-08T06:25:00",
+   "score": 0.05,
+   "channels": [
+    "n613",
+    "n1",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-019",
+   "start": "2019-01-08T08:05:00",
+   "end": "2019-01-08T13:15:00",
+   "score": 0.08,
+   "channels": [
+    "n613",
+    "n332",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-020",
+   "start": "2019-01-08T14:25:00",
+   "end": "2019-01-09T00:55:00",
+   "score": 0.1,
+   "channels": [
+    "n613",
+    "n458",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-021",
+   "start": "2019-01-09T07:30:00",
+   "end": "2019-01-10T01:15:00",
+   "score": 0.1,
+   "channels": [
+    "n613",
+    "n636",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-022",
+   "start": "2019-01-10T07:35:00",
+   "end": "2019-01-10T08:10:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "n296"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-023",
+   "start": "2019-01-10T09:45:00",
+   "end": "2019-01-10T11:45:00",
+   "score": 0.06,
+   "channels": [
+    "n613",
+    "n1",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-024",
+   "start": "2019-01-10T13:35:00",
+   "end": "2019-01-10T13:35:00",
+   "score": 0.05,
+   "channels": [
+    "n613",
+    "n1",
+    "n188"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-025",
+   "start": "2019-01-10T14:50:00",
+   "end": "2019-01-11T01:00:00",
+   "score": 0.09,
+   "channels": [
+    "n613",
+    "n1",
+    "n114"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-026",
+   "start": "2019-01-11T07:05:00",
+   "end": "2019-01-11T07:05:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "p227",
+    "n4"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-027",
+   "start": "2019-01-11T08:25:00",
+   "end": "2019-01-11T12:05:00",
+   "score": 0.07,
+   "channels": [
+    "n613",
+    "n1",
+    "n519"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-028",
+   "start": "2019-01-11T13:45:00",
+   "end": "2019-01-12T01:20:00",
+   "score": 0.12,
+   "channels": [
+    "n613",
+    "n1",
+    "n114"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-029",
+   "start": "2019-01-12T07:55:00",
+   "end": "2019-01-12T12:40:00",
+   "score": 0.06,
+   "channels": [
+    "n1",
+    "n613",
+    "n31"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-030",
+   "start": "2019-01-12T14:05:00",
+   "end": "2019-01-13T02:30:00",
+   "score": 0.1,
+   "channels": [
+    "n613",
+    "n415",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-031",
+   "start": "2019-01-13T08:00:00",
+   "end": "2019-01-13T08:00:00",
+   "score": 0.05,
+   "channels": [
+    "n1",
+    "n613",
+    "n4"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-032",
+   "start": "2019-01-13T09:15:00",
+   "end": "2019-01-13T10:15:00",
+   "score": 0.05,
+   "channels": [
+    "n1",
+    "n613",
+    "n4"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-033",
+   "start": "2019-01-13T11:35:00",
+   "end": "2019-01-13T12:45:00",
+   "score": 0.05,
+   "channels": [
+    "n613",
+    "n1",
+    "n644"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-034",
+   "start": "2019-01-13T14:20:00",
+   "end": "2019-01-14T00:00:00",
+   "score": 0.09,
+   "channels": [
+    "n613",
+    "n1",
+    "n519"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-035",
+   "start": "2019-01-14T01:30:00",
+   "end": "2019-01-14T01:30:00",
+   "score": 0.05,
+   "channels": [
+    "n613",
+    "n1",
+    "n4"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-036",
+   "start": "2019-01-14T07:20:00",
+   "end": "2019-01-14T13:55:00",
+   "score": 0.11,
+   "channels": [
+    "n1",
+    "n613",
+    "n4"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-037",
+   "start": "2019-01-14T15:35:00",
+   "end": "2019-01-15T00:05:00",
+   "score": 0.12,
+   "channels": [
+    "n613",
+    "n1",
+    "n342"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-038",
+   "start": "2019-01-15T08:10:00",
+   "end": "2019-02-07T23:15:00",
+   "score": 0.21,
+   "channels": [
+    "n726",
+    "n506",
+    "n644"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-039",
+   "start": "2019-02-08T07:05:00",
+   "end": "2019-02-08T07:25:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n4",
+    "n31"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-040",
+   "start": "2019-02-08T08:30:00",
+   "end": "2019-02-09T01:40:00",
+   "score": 0.11,
+   "channels": [
+    "n613",
+    "n1",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-041",
+   "start": "2019-02-09T07:55:00",
+   "end": "2019-02-09T09:55:00",
+   "score": 0.06,
+   "channels": [
+    "n1",
+    "n31",
+    "n613"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-042",
+   "start": "2019-02-09T11:40:00",
+   "end": "2019-02-10T01:55:00",
+   "score": 0.12,
+   "channels": [
+    "n613",
+    "n1",
+    "n415"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-043",
+   "start": "2019-02-10T03:25:00",
+   "end": "2019-02-10T03:25:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-044",
+   "start": "2019-02-10T10:35:00",
+   "end": "2019-02-10T11:50:00",
+   "score": 0.05,
+   "channels": [
+    "n1",
+    "n613",
+    "n188"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-045",
+   "start": "2019-02-10T14:55:00",
+   "end": "2019-02-10T14:55:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "n549"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-046",
+   "start": "2019-02-10T16:10:00",
+   "end": "2019-02-10T23:05:00",
+   "score": 0.09,
+   "channels": [
+    "n613",
+    "n1",
+    "n769"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-047",
+   "start": "2019-02-11T00:10:00",
+   "end": "2019-02-11T01:25:00",
+   "score": 0.05,
+   "channels": [
+    "n613",
+    "n1",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-048",
+   "start": "2019-02-11T04:50:00",
+   "end": "2019-02-11T04:55:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "p227",
+    "p235"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-049",
+   "start": "2019-02-11T06:25:00",
+   "end": "2019-02-11T14:40:00",
+   "score": 0.12,
+   "channels": [
+    "n613",
+    "p227",
+    "n429"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-050",
+   "start": "2019-02-11T18:25:00",
+   "end": "2019-02-11T19:55:00",
+   "score": 0.06,
+   "channels": [
+    "n613",
+    "n1",
+    "n4"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-051",
+   "start": "2019-02-12T00:00:00",
+   "end": "2019-02-12T02:05:00",
+   "score": 0.05,
+   "channels": [
+    "n613",
+    "n1",
+    "n31"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-052",
+   "start": "2019-02-12T03:55:00",
+   "end": "2019-02-12T03:55:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-053",
+   "start": "2019-02-12T05:05:00",
+   "end": "2019-02-12T05:05:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n4",
+    "n31"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-054",
+   "start": "2019-02-12T06:20:00",
+   "end": "2019-02-12T22:20:00",
+   "score": 0.11,
+   "channels": [
+    "n613",
+    "n4",
+    "n429"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-055",
+   "start": "2019-02-13T07:50:00",
+   "end": "2019-02-14T01:00:00",
+   "score": 0.16,
+   "channels": [
+    "n1",
+    "n613",
+    "n4"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-056",
+   "start": "2019-02-14T02:35:00",
+   "end": "2019-02-14T02:35:00",
+   "score": 0.03,
+   "channels": [
+    "n613",
+    "p227",
+    "p235"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-057",
+   "start": "2019-02-14T05:00:00",
+   "end": "2019-02-14T05:35:00",
+   "score": 0.04,
+   "channels": [
+    "n1",
+    "n613",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-058",
+   "start": "2019-02-14T07:10:00",
+   "end": "2019-02-14T07:25:00",
+   "score": 0.07,
+   "channels": [
+    "n613",
+    "n1",
+    "n296"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-059",
+   "start": "2019-02-14T08:50:00",
+   "end": "2019-02-14T11:10:00",
+   "score": 0.08,
+   "channels": [
+    "n613",
+    "n1",
+    "n410"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-060",
+   "start": "2019-02-14T12:55:00",
+   "end": "2019-02-15T00:00:00",
+   "score": 0.08,
+   "channels": [
+    "n613",
+    "n1",
+    "n415"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-061",
+   "start": "2019-02-15T05:35:00",
+   "end": "2019-02-15T18:50:00",
+   "score": 0.13,
+   "channels": [
+    "n613",
+    "n1",
+    "p235"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-062",
+   "start": "2019-02-15T20:20:00",
+   "end": "2019-02-15T21:45:00",
+   "score": 0.05,
+   "channels": [
+    "n613",
+    "n415",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-063",
+   "start": "2019-02-16T01:20:00",
+   "end": "2019-02-16T02:30:00",
+   "score": 0.06,
+   "channels": [
+    "n31",
+    "n4",
+    "n613"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-064",
+   "start": "2019-02-16T07:25:00",
+   "end": "2019-02-16T21:50:00",
+   "score": 0.11,
+   "channels": [
+    "n613",
+    "p227",
+    "p235"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-065",
+   "start": "2019-02-17T08:00:00",
+   "end": "2019-02-18T00:30:00",
+   "score": 0.1,
+   "channels": [
+    "n613",
+    "n415",
+    "n296"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-066",
+   "start": "2019-02-18T08:05:00",
+   "end": "2019-02-18T22:55:00",
+   "score": 0.11,
+   "channels": [
+    "n613",
+    "n519",
+    "n415"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-067",
+   "start": "2019-02-19T00:35:00",
+   "end": "2019-02-19T00:50:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "n644"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-068",
+   "start": "2019-02-19T07:25:00",
+   "end": "2019-02-19T08:00:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "n288"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-069",
+   "start": "2019-02-19T09:05:00",
+   "end": "2019-02-20T00:10:00",
+   "score": 0.1,
+   "channels": [
+    "n613",
+    "n1",
+    "n549"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-070",
+   "start": "2019-02-20T05:15:00",
+   "end": "2019-02-20T05:45:00",
+   "score": 0.05,
+   "channels": [
+    "n1",
+    "n613",
+    "n31"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-071",
+   "start": "2019-02-20T06:50:00",
+   "end": "2019-02-21T00:55:00",
+   "score": 0.12,
+   "channels": [
+    "n1",
+    "n613",
+    "n4"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-072",
+   "start": "2019-02-21T07:45:00",
+   "end": "2019-02-21T23:25:00",
+   "score": 0.12,
+   "channels": [
+    "n613",
+    "n415",
+    "n429"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-073",
+   "start": "2019-02-22T00:35:00",
+   "end": "2019-02-22T00:35:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "n288"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-074",
+   "start": "2019-02-22T02:05:00",
+   "end": "2019-02-22T02:35:00",
+   "score": 0.05,
+   "channels": [
+    "n613",
+    "n1",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-075",
+   "start": "2019-02-22T06:25:00",
+   "end": "2019-02-22T19:50:00",
+   "score": 0.13,
+   "channels": [
+    "n1",
+    "n613",
+    "n415"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-076",
+   "start": "2019-02-22T21:50:00",
+   "end": "2019-02-22T21:50:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "n4"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-077",
+   "start": "2019-02-23T00:05:00",
+   "end": "2019-02-23T02:20:00",
+   "score": 0.07,
+   "channels": [
+    "n31",
+    "n613",
+    "n4"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-078",
+   "start": "2019-02-23T05:05:00",
+   "end": "2019-02-23T05:35:00",
+   "score": 0.04,
+   "channels": [
+    "n1",
+    "n613",
+    "n31"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-079",
+   "start": "2019-02-23T07:40:00",
+   "end": "2019-02-23T22:25:00",
+   "score": 0.11,
+   "channels": [
+    "n613",
+    "n342",
+    "n644"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-080",
+   "start": "2019-02-24T09:55:00",
+   "end": "2019-02-24T23:05:00",
+   "score": 0.1,
+   "channels": [
+    "n613",
+    "n1",
+    "n188"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-081",
+   "start": "2019-02-25T00:25:00",
+   "end": "2019-02-25T01:20:00",
+   "score": 0.05,
+   "channels": [
+    "n613",
+    "n1",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-082",
+   "start": "2019-02-25T07:30:00",
+   "end": "2019-02-25T12:35:00",
+   "score": 0.08,
+   "channels": [
+    "n613",
+    "n1",
+    "n549"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-083",
+   "start": "2019-02-25T13:45:00",
+   "end": "2019-02-25T23:50:00",
+   "score": 0.11,
+   "channels": [
+    "n613",
+    "p227",
+    "p235"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-084",
+   "start": "2019-02-26T03:30:00",
+   "end": "2019-02-26T03:30:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "p227",
+    "p235"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-085",
+   "start": "2019-02-26T06:35:00",
+   "end": "2019-02-26T19:00:00",
+   "score": 0.14,
+   "channels": [
+    "n1",
+    "n4",
+    "n613"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-086",
+   "start": "2019-02-26T20:10:00",
+   "end": "2019-02-26T21:10:00",
+   "score": 0.06,
+   "channels": [
+    "n613",
+    "n1",
+    "n644"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-087",
+   "start": "2019-02-26T23:20:00",
+   "end": "2019-02-26T23:20:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-088",
+   "start": "2019-02-27T01:55:00",
+   "end": "2019-02-27T02:40:00",
+   "score": 0.06,
+   "channels": [
+    "n31",
+    "n4",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-089",
+   "start": "2019-02-27T04:55:00",
+   "end": "2019-02-27T05:30:00",
+   "score": 0.04,
+   "channels": [
+    "n1",
+    "n613",
+    "n31"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-090",
+   "start": "2019-02-27T06:35:00",
+   "end": "2019-02-27T23:50:00",
+   "score": 0.13,
+   "channels": [
+    "n613",
+    "p227",
+    "n519"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-091",
+   "start": "2019-02-28T06:00:00",
+   "end": "2019-02-28T23:45:00",
+   "score": 0.14,
+   "channels": [
+    "n613",
+    "n1",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-092",
+   "start": "2019-03-01T01:25:00",
+   "end": "2019-03-01T01:35:00",
+   "score": 0.03,
+   "channels": [
+    "n613",
+    "n1",
+    "n644"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-093",
+   "start": "2019-03-01T06:50:00",
+   "end": "2019-03-01T06:50:00",
+   "score": 0.03,
+   "channels": [
+    "n613",
+    "n1",
+    "n4"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-094",
+   "start": "2019-03-01T08:00:00",
+   "end": "2019-03-02T03:00:00",
+   "score": 0.11,
+   "channels": [
+    "n613",
+    "n1",
+    "n458"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-095",
+   "start": "2019-03-02T07:35:00",
+   "end": "2019-03-03T01:20:00",
+   "score": 0.12,
+   "channels": [
+    "n613",
+    "n1",
+    "n415"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-096",
+   "start": "2019-03-03T02:30:00",
+   "end": "2019-03-03T03:15:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "n342"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-097",
+   "start": "2019-03-03T06:05:00",
+   "end": "2019-03-03T06:15:00",
+   "score": 0.05,
+   "channels": [
+    "n613",
+    "n1",
+    "n415"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-098",
+   "start": "2019-03-03T11:15:00",
+   "end": "2019-03-03T13:20:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "n769"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-099",
+   "start": "2019-03-03T16:25:00",
+   "end": "2019-03-04T00:35:00",
+   "score": 0.11,
+   "channels": [
+    "n613",
+    "n415",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-100",
+   "start": "2019-03-04T03:40:00",
+   "end": "2019-03-04T03:40:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "p227",
+    "p235"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-101",
+   "start": "2019-03-04T06:15:00",
+   "end": "2019-03-04T12:35:00",
+   "score": 0.08,
+   "channels": [
+    "n613",
+    "n415",
+    "n644"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-102",
+   "start": "2019-03-04T14:15:00",
+   "end": "2019-03-05T00:05:00",
+   "score": 0.12,
+   "channels": [
+    "n613",
+    "n415",
+    "n342"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-103",
+   "start": "2019-03-05T04:50:00",
+   "end": "2019-03-05T21:35:00",
+   "score": 0.13,
+   "channels": [
+    "n613",
+    "n1",
+    "n4"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-104",
+   "start": "2019-03-05T23:40:00",
+   "end": "2019-03-06T01:15:00",
+   "score": 0.05,
+   "channels": [
+    "n31",
+    "n613",
+    "n4"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-105",
+   "start": "2019-03-06T02:40:00",
+   "end": "2019-03-06T02:40:00",
+   "score": 0.04,
+   "channels": [
+    "n1",
+    "p227",
+    "n613"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-106",
+   "start": "2019-03-06T06:25:00",
+   "end": "2019-03-07T00:40:00",
+   "score": 0.12,
+   "channels": [
+    "n613",
+    "p235",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-107",
+   "start": "2019-03-07T07:10:00",
+   "end": "2019-03-08T01:25:00",
+   "score": 0.13,
+   "channels": [
+    "n613",
+    "n1",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-108",
+   "start": "2019-03-08T03:40:00",
+   "end": "2019-03-08T03:40:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n31",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-109",
+   "start": "2019-03-08T06:00:00",
+   "end": "2019-03-08T13:45:00",
+   "score": 0.13,
+   "channels": [
+    "n613",
+    "n644",
+    "n114"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-110",
+   "start": "2019-03-08T14:50:00",
+   "end": "2019-03-09T01:55:00",
+   "score": 0.11,
+   "channels": [
+    "n613",
+    "n1",
+    "n644"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-111",
+   "start": "2019-03-09T03:55:00",
+   "end": "2019-03-09T04:15:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-112",
+   "start": "2019-03-09T06:20:00",
+   "end": "2019-03-09T06:20:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-113",
+   "start": "2019-03-09T07:25:00",
+   "end": "2019-03-09T22:40:00",
+   "score": 0.13,
+   "channels": [
+    "n613",
+    "n31",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-114",
+   "start": "2019-03-10T00:50:00",
+   "end": "2019-03-10T02:50:00",
+   "score": 0.07,
+   "channels": [
+    "n31",
+    "n4",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-115",
+   "start": "2019-03-10T07:20:00",
+   "end": "2019-03-11T00:55:00",
+   "score": 0.11,
+   "channels": [
+    "n613",
+    "n519",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-116",
+   "start": "2019-03-11T07:05:00",
+   "end": "2019-03-12T00:25:00",
+   "score": 0.12,
+   "channels": [
+    "n613",
+    "n1",
+    "n415"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-117",
+   "start": "2019-03-12T05:10:00",
+   "end": "2019-03-12T05:35:00",
+   "score": 0.03,
+   "channels": [
+    "n1",
+    "n31",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-118",
+   "start": "2019-03-12T07:20:00",
+   "end": "2019-03-13T02:50:00",
+   "score": 0.11,
+   "channels": [
+    "n613",
+    "n1",
+    "n288"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-119",
+   "start": "2019-03-13T05:45:00",
+   "end": "2019-03-14T01:15:00",
+   "score": 0.12,
+   "channels": [
+    "n613",
+    "n1",
+    "PUMP_1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-120",
+   "start": "2019-03-14T05:10:00",
+   "end": "2019-03-14T21:35:00",
+   "score": 0.14,
+   "channels": [
+    "n613",
+    "n1",
+    "n415"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-121",
+   "start": "2019-03-14T22:45:00",
+   "end": "2019-03-14T23:00:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "n332"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-122",
+   "start": "2019-03-15T00:30:00",
+   "end": "2019-03-15T00:30:00",
+   "score": 0.03,
+   "channels": [
+    "n613",
+    "n1",
+    "n644"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-123",
+   "start": "2019-03-15T02:05:00",
+   "end": "2019-03-15T02:05:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-124",
+   "start": "2019-03-15T05:30:00",
+   "end": "2019-03-16T02:20:00",
+   "score": 0.14,
+   "channels": [
+    "n613",
+    "n415",
+    "n342"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-125",
+   "start": "2019-03-16T08:05:00",
+   "end": "2019-03-17T03:55:00",
+   "score": 0.13,
+   "channels": [
+    "n613",
+    "n1",
+    "n644"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-126",
+   "start": "2019-03-17T07:05:00",
+   "end": "2019-03-17T08:10:00",
+   "score": 0.06,
+   "channels": [
+    "n613",
+    "n415",
+    "n188"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-127",
+   "start": "2019-03-17T09:35:00",
+   "end": "2019-03-17T14:25:00",
+   "score": 0.06,
+   "channels": [
+    "n613",
+    "n1",
+    "n769"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-128",
+   "start": "2019-03-17T16:10:00",
+   "end": "2019-03-17T16:25:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "n114"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-129",
+   "start": "2019-03-17T17:30:00",
+   "end": "2019-03-18T02:35:00",
+   "score": 0.1,
+   "channels": [
+    "n613",
+    "n188",
+    "n1"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-130",
+   "start": "2019-03-18T04:55:00",
+   "end": "2019-03-19T01:30:00",
+   "score": 0.14,
+   "channels": [
+    "n613",
+    "n1",
+    "n679"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-131",
+   "start": "2019-03-19T05:05:00",
+   "end": "2019-03-19T05:15:00",
+   "score": 0.03,
+   "channels": [
+    "n613",
+    "n4",
+    "n31"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-132",
+   "start": "2019-03-19T06:30:00",
+   "end": "2019-03-19T23:30:00",
+   "score": 0.16,
+   "channels": [
+    "n613",
+    "n1",
+    "n415"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-133",
+   "start": "2019-03-20T01:45:00",
+   "end": "2019-03-20T01:45:00",
+   "score": 0.03,
+   "channels": [
+    "n613",
+    "n1",
+    "p227"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-134",
+   "start": "2019-03-20T06:30:00",
+   "end": "2019-03-21T03:00:00",
+   "score": 0.14,
+   "channels": [
+    "n613",
+    "n1",
+    "n4"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-135",
+   "start": "2019-03-21T04:40:00",
+   "end": "2019-03-21T22:45:00",
+   "score": 0.15,
+   "channels": [
+    "n613",
+    "n188",
+    "n752"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-136",
+   "start": "2019-03-22T00:20:00",
+   "end": "2019-03-22T00:20:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "n296"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-137",
+   "start": "2019-03-22T04:10:00",
+   "end": "2019-03-22T04:45:00",
+   "score": 0.04,
+   "channels": [
+    "n613",
+    "n1",
+    "n188"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-138",
+   "start": "2019-03-22T06:25:00",
+   "end": "2019-03-23T01:45:00",
+   "score": 0.15,
+   "channels": [
+    "n613",
+    "p227",
+    "p235"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-139",
+   "start": "2019-03-23T07:45:00",
+   "end": "2019-03-24T05:25:00",
+   "score": 0.12,
+   "channels": [
+    "n613",
+    "n415",
+    "n114"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-140",
+   "start": "2019-03-24T06:50:00",
+   "end": "2019-03-24T06:50:00",
+   "score": 0.03,
+   "channels": [
+    "n613",
+    "n1",
+    "n296"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-141",
+   "start": "2019-03-24T08:10:00",
+   "end": "2019-03-28T03:35:00",
+   "score": 0.17,
+   "channels": [
+    "n613",
+    "n644",
+    "n519"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-142",
+   "start": "2019-03-28T06:25:00",
+   "end": "2019-04-02T01:45:00",
+   "score": 0.16,
+   "channels": [
+    "n613",
+    "n644",
+    "n188"
+   ],
+   "method": "iforest"
+  },
+  {
+   "alarm_id": "A-143",
+   "start": "2019-04-02T04:40:00",
+   "end": "2019-12-31T23:55:00",
+   "score": 0.23,
+   "channels": [
+    "n296",
+    "p227",
+    "n549"
+   ],
+   "method": "iforest"
+  }
+ ]
+}
