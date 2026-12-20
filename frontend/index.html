@@ -348,11 +348,13 @@
   .live-map { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
   #live-svg { position: absolute; left: 0; top: calc(var(--bar-h) + 52px); width: 100%; height: calc(100% - var(--bar-h) - 60px); }
   /* canli harita: sehir gorunumu (gercek boru yerleri ayni; evler ve agaclar suslemedir) */
-  .live-map.city { --grass: #9DC77A; --grass-2: #8BB96A; --road-edge: #7C838C; --road: #CDD1D6; --wall: #F3E7D3; --tree: #3E8A3B; --tree-2: #2C6A2A; --water: #5AAAE6; --glow: #2F8DF0; --meter: var(--glow); background: var(--grass); }
+  .live-map.city { --grass: #9DC77A; --grass-2: #8BB96A; --road-edge: #7C838C; --road: #CDD1D6; --wall: #F3E7D3; --tree: #3E8A3B; --tree-2: #2C6A2A; --water: #5AAAE6; --glow: #2F8DF0; --meter: var(--glow); }
   [data-theme="dark"] .live-map.city { --grass: #26412A; --grass-2: #2E4C31; --road-edge: #3E454E; --road: #59606A; --wall: #C9BDA9; --tree: #1F5A27; --tree-2: #163F1C; --water: #2F6FA3; --glow: #5DB2FF; --meter: var(--glow); }
   #live-svg .cityg { display: none; }
   .live-map.city #live-svg .cityg { display: inline; }
   .live-map.city .legend { --accent: #8E5BE8; }
+  #live-svg .c-ground line { stroke: var(--grass); stroke-width: 290px; stroke-linecap: round; }
+  #live-svg .c-ground circle { fill: var(--grass); }
   #live-svg .c-edge { stroke: var(--road-edge); stroke-width: 36px; stroke-linecap: round; }
   #live-svg .c-road { stroke: var(--road); stroke-width: 27px; stroke-linecap: round; }
   #live-svg .c-roof { stroke: rgba(0,0,0,.25); stroke-width: 2px; shape-rendering: crispEdges; }
@@ -1779,7 +1781,11 @@ function liveCity() {
   };
   let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const edge = svgEl("g"), road = svgEl("g"), deco = svgEl("g");
+  const defs = svgEl("defs"), blur = svgEl("filter", { id: "c-soft", x: "-10%", y: "-10%", width: "120%", height: "120%" });
+  blur.appendChild(svgEl("feGaussianBlur", { stdDeviation: 14 })); defs.appendChild(blur);
+  const ground = svgEl("g", { class: "c-ground", filter: "url(#c-soft)" });
   segs.forEach(([x1, y1, x2, y2]) => {
+    ground.appendChild(svgEl("line", { x1, y1, x2, y2 }));
     edge.appendChild(svgEl("line", { x1, y1, x2, y2, class: "c-edge" }));
     road.appendChild(svgEl("line", { x1, y1, x2, y2, class: "c-road" }));
   });
@@ -1790,15 +1796,16 @@ function liveCity() {
       const w = 32 + Math.round(rnd() * 6), h = 28 + Math.round(rnd() * 6);
       deco.appendChild(svgEl("rect", { x: px - w / 2, y: py - h / 2, width: w, height: h, class: "c-wall" }));
       deco.appendChild(svgEl("rect", { x: px - w / 2, y: py - h / 2, width: w, height: h * 0.6, fill: roofs[Math.floor(rnd() * roofs.length)], class: "c-roof" }));
-    } else if (d >= 110 && r < 0.6) {
+    } else if (d >= 110 && d < 126 && r < 0.6) {
       deco.appendChild(svgEl("circle", { cx: px, cy: py, r: 11 + rnd() * 9, class: "c-tree" }));
     }
   }
   state.graph.nodes.forEach((n) => {
+    if (n.kind === "reservoir" || n.kind === "tank") ground.appendChild(svgEl("circle", { cx: n.x, cy: n.y, r: 150 }));
     if (n.kind === "reservoir") deco.appendChild(svgEl("ellipse", { cx: n.x, cy: n.y, rx: 90, ry: 60, class: "c-water" }));
     if (n.kind === "tank") deco.append(svgEl("circle", { cx: n.x, cy: n.y, r: 30, class: "c-tower" }), svgEl("circle", { cx: n.x, cy: n.y, r: 17, class: "c-water" }));
   });
-  g.append(deco, edge, road);
+  g.append(defs, ground, deco, edge, road);
   return g;
 }
 function liveStop() { clearTimeout(LIVE.timer); LIVE.timer = 0; }
