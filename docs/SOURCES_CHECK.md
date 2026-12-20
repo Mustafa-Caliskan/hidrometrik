@@ -135,6 +135,7 @@ Kod: `src/turkey/` (PR #4). Ham veri: İzmir Açık Veri ve İBB Açık Veri, `H
 | Tongji %56,5 / 264.873 €, Under Pressure %65,2 / 260.562 € | D | §5 | "Kalibre hidrolik model kullandılar" dipnotu JSON'da ve README'de var. |
 | Isolation Forest kıyası %4,3 (1/23) | D (hesap) | Aynı dosya | Yakalanan tek olay 2019 öncesinden devreden sızıntı; yeni 19'da %0. |
 | Deney A, 8 ölçer, 1 gün: rastgele %38 tespit / %12 300 m; bizim yerleşim %51 / %19 | D (hesap) | PR #9, `osp_exp_a.json` | Bizim %19, rastgele 100 koşunun p90'ının (%15) üstünde. Ön deneyden gelen eski yerleşim (`external_hyb8`) %14: rastgele bandın içinde, slayta girmez. Simülasyon; gürültü 0,05 m + günlük kayma 0,02 m varsayım. |
+| İzmir 2023: hedefin üstündeki 11 ilçeyi %25'e indirmek yılda ~10,8 milyon m³ (10.794.394); Kınık 388.367 m³ | D (hesap) | `turkey_izsu.json`, Σ(kayıp − 0,25 × sisteme giren) | İzmir geneli %25'e inmek için 8.245.766 m³ (ilçeler toplamından farklı; hedef altındaki ilçeler dengelemez). Arayüz Kınık için 388.336 gösteriyor (yuvarlanmış oran), fark %0,01. |
 | Deney B, 4 hafta, 300 m isabet: 8 sabit %32, alarmdan sonra 3 ölçer taşıma %40 (5 cm kurulum hatası), %55 (2 cm) | D (hesap) | PR #9, `osp_exp_b.json` | Simülasyon. Kazanç kurulum hatasına çok bağlı; 10 cm'de %33 (sabit 8'den farksız). |
 
 ### 8.3 LoRaWAN gerçek koşusu
