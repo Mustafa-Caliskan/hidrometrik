@@ -70,7 +70,7 @@ Bir satır: "Üç kişi, üç katman, tek kural: doğrulanmamış hiçbir sayı 
    - İstanbul'da 1.000 bina başına arıza tahmini: "geçen yılın aynısı" **R² 0,459 → modelimiz 0,601** (947 mahalle).
    - Bakanlığa giden yıllık raporun taslağı tek tıkla; içindeki her sayı veriyle karşılaştırılır.
    - Belediye kendi CSV'sini yükler; dosya diske yazılmaz.
-2. **Sızıntı erken uyarı (SCADA verisi, hidrolik model şart değil):** BattLeDIM 2019'da **23 sızıntının %52,2'si**, 18 yanlış alarm, resmî skorla **217.938 €** tasarruf.
+2. **Sızıntı erken uyarı (SCADA verisi, kalibre model şart değil):** BattLeDIM 2019'da **23 sızıntının %52,2'si**, 18 yanlış alarm, resmî skorla **217.938 €** tasarruf.
 3. **Ölçer yerleşimi ve gezici ölçer planı:** 8 ölçerle sızıntıyı 300 m içinde bulma oranı rastgele yerleşimde **%12**, bizim yerleşimde **%19** (simülasyon).
 
 **Arayüz:** İki ekran (L-Town haritası, Türkiye 2028 uyumu); Docker ile kurum içinde, çevrimdışı; SCADA'ya salt-okur, vanaya komut gönderilmez.
@@ -85,9 +85,9 @@ Bir satır: "Üç kişi, üç katman, tek kural: doğrulanmamış hiçbir sayı 
 
 ## Slayt 5: Yenilikler
 
-**Başlık:** Kalibre hidrolik model olmadan, dürüst ölçülmüş tespit
+**Başlık:** Kalibre model olmadan, kilitli eşikle ölçülmüş tespit
 
-- **Hidrolik model şartı yok:** 2020 yarışmasının birincileri kalibre hidrolik model kullandı (Tongji %56,5, Under Pressure %65,2). Biz yalnız sensör verisiyle **%52,2**'ye ulaştık. Küçük belediyede kalibre model de yok.
+- **Kalibre model şartı yok:** 2020 yarışmasının birincileri ölçümlere göre ayarlanmış (kalibre) hidrolik model kullandı (Tongji %56,5, Under Pressure %65,2). Biz alarmı yalnız ölçümlerden veriyoruz; yeri bulmak için şebekenin boru planından kurulan **ayarlanmamış** modeli kullanıyoruz ve **%52,2**'ye ulaştık. Küçük belediyede kalibre model yok, boru planı var.
 - **Kilitli eşikle değerlendirme:** Alarm eşikleri yalnız 2018 verisiyle seçildi ve 2019 koşusundan **önce** commit edildi (`0457745`, 2019 koşusu 2 dakika sonra). 2019'un cevap dosyaları kodda yasak; okumaya çalışan kod durur.
 - **Ölçer yerleşimi 300 metreyi hedefliyor:** Yalnız "sızıntıyı duy" değil, "300 m içinde yerini ayırt et" diye seçiliyor.
 - **Alarmdan sonra ölçer taşıma:** 4 haftalık simülasyonda 300 m isabeti 8 sabit ölçerde **%32**; alarm sonrası 3 ölçeri taşıyınca **%40**.
@@ -95,6 +95,7 @@ Bir satır: "Üç kişi, üç katman, tek kural: doğrulanmamış hiçbir sayı 
 
 **Kaynak:**
 - Tongji / Under Pressure: **D**, Vrachimis vd. BattLeDIM ön baskısı (Zenodo 6641304), Tablo 4. Kıyasta "kalibre model kullandılar" dipnotu **zorunlu**; "onları geçtik" deme.
+- "Yalnız sensör verisiyle" ya da "hidrolik model yok" **deme:** yer bulma nominal `L-TOWN.inp`'ten çıkarılan sızıntı imzalarını kullanıyor (`src/ml/sensitivity.py`); %52,2 de 300 m içinde yer bulmayı şart koşuyor.
 - Dondurma: **D (hesap)**, git geçmişi, SOURCES_CHECK §8.2. **"2019'u hiç görmedik" deme:** 2019'a geliştirme sırasında bir ön denetimde bakıldı (arayüzdeki not; DECISIONS §3'te de yasaklı ifade).
 - %32 → %40: **D (hesap)**, `osp_exp_b.json`; kazanç yeni yerin normal basıncının bilinmesine bağlı (5 cm hatada %40, 10 cm'de %33). Soru gelirse bunu söyle.
 - Eski "8 ölçer = %96" sayısını kullanma (gürültüsüz ön deney, §6).
@@ -146,7 +147,7 @@ Konuşma ~260 kelime (dakikada ~130 kelimeyle ~2 dk); kalan ~1 dk ekrandaki tık
 "Türkiye'de belediyeler yılda 7,5 milyar metreküp su çekiyor ve Bakanlığa göre bunun üçte biri, yüzde 32'si, şebekede kayboluyor. Yönetmelik büyükşehir ve il belediyelerinden 2028'e kadar yüzde 25 istiyor. Biz YokKota'yız: Mustafa, Nazire ve Zeynep."
 
 **0:20–0:45 · Sorun Burdur'da (Slayt 2)**
-"Bu haftanın Burdur'u: 450 kilometrelik şebeke için SCADA projesi beklemede. Belediye kaçağı bulmak için kendi küçük basınç ölçerlerini üretmiş. Pahalı sistem yok, hidrolik model yok, birkaç ölçer var. HidroMetrik tam bu belediye için."
+"Bu haftanın Burdur'u: 450 kilometrelik şebeke için SCADA projesi beklemede. Belediye kaçağı bulmak için kendi küçük basınç ölçerlerini üretmiş. Pahalı sistem yok, kalibre edilmiş hidrolik model yok, birkaç ölçer ve boru planı var. HidroMetrik tam bu belediye için."
 
 **0:45–1:25 · Canlı demo, Ekran 2 (Slayt 4)**
 [Türkiye sekmesi]
@@ -154,7 +155,7 @@ Konuşma ~260 kelime (dakikada ~130 kelimeyle ~2 dk); kalan ~1 dk ekrandaki tık
 
 **1:25–2:10 · Canlı demo, Ekran 1 (Slayt 4–5)**
 [L-Town sekmesi, 4 adımı sırayla]
-"Belediyenin 8 ölçeri var. Bu örnekte rastgele yerleşim sızıntıyı duyuyor ama ekibi 497 metre uzağa gönderiyor; bizim yerleşimimiz 314 metreye yaklaşıyor. Alarmdan sonra 3 ölçeri taşıyınca ikinci haftada sızıntı borusunun kendisini buluyoruz. Bütün borularda ortalama: 300 metre isabeti sabit 8 ölçerde yüzde 32, taşıyınca yüzde 40. Tespit modelimiz yarışma verisinde 23 sızıntının yüzde 52'sini buldu. Birinciler yüzde 57 ve 65 aldı, ama kalibre hidrolik modelle. Biz yalnız sensör verisiyle çalıştık; eşikleri yalnız 2018 verisiyle seçip 2019 koşusundan önce kilitledik."
+"Belediyenin 8 ölçeri var. Bu örnekte rastgele yerleşim sızıntıyı duyuyor ama ekibi 497 metre uzağa gönderiyor; bizim yerleşimimiz 314 metreye yaklaşıyor. Alarmdan sonra 3 ölçeri taşıyınca ikinci haftada sızıntı borusunun kendisini buluyoruz. Bütün borularda ortalama: 300 metre isabeti sabit 8 ölçerde yüzde 32, taşıyınca yüzde 40. Tespit modelimiz yarışma verisinde 23 sızıntının yüzde 52'sini buldu. Birinciler yüzde 57 ve 65 aldı, ama ölçümlere göre ayarlanmış modelle. Biz ayarlanmamış, boru planından kurulan modelle çalıştık; eşikleri yalnız 2018 verisiyle seçip 2019 koşusundan önce kilitledik."
 
 **2:10–2:40 · Fiyat ve değer (Slayt 3, 6)**
 "Pilot, doğrudan temin limiti olan 340 bin liranın altında; ihale beklemeden alınabilir. Kurum içinde çalışır, veri belediyeden çıkmaz. İzmir'de hedefin üstündeki 11 ilçeyi yüzde 25'e indirmek yılda 10,8 milyon metreküp su demek."
@@ -168,7 +169,8 @@ Konuşma ~260 kelime (dakikada ~130 kelimeyle ~2 dk); kalan ~1 dk ekrandaki tık
 
 | Soru | Cevap | Dayanak |
 |---|---|---|
-| "Kazananlardan düşük skor almışsınız." | Evet. Onlar kalibre hidrolik model kullandı; küçük belediyede o model yok. Biz yalnız veriyle %52,2'ye geldik; eşikleri yalnız 2018 verisiyle seçip 2019 koşusundan önce kilitledik. | SOURCES_CHECK §5, §8.2 |
+| "Kazananlardan düşük skor almışsınız." | Evet. Onlar ölçümlere göre ayarlanmış (kalibre) hidrolik model kullandı; küçük belediyede o model yok. Biz alarmı ölçümlerden, yeri ayarlanmamış boru planı modelinden bularak %52,2'ye geldik; eşikleri yalnız 2018 verisiyle seçip 2019 koşusundan önce kilitledik. | SOURCES_CHECK §5, §8.2 |
+| "Hiç hidrolik model kullanmıyor musunuz?" | Alarm için kullanmıyoruz; yer bulmak için şebekenin boru planından kurulan, ölçümlere göre ayarlanmamış bir model kullanıyoruz. Belediyenin elinde boru planı olması yeterli; kalibrasyon şart değil. | `src/ml/detect.py`, `src/ml/sensitivity.py` |
 | "2019 verisine hiç bakmadınız mı?" | Baktık: geliştirme sırasında bir ön denetimde. Eşikler bu veriye göre seçilmedi; yalnız 2018'deki 10 onarımla seçildi ve 2019 koşusundan önce commit edildi (`0457745`). Arayüzde de bu yazıyor. | Ekran 1 kıyas tablosu notu; SOURCES_CHECK §8.2 |
 | "18 yanlış alarm çok değil mi?" | Bir yıllık veride 18. Yerleşim ve 300 m daraltma, ekibin her alarmda tüm şebekeyi değil kısa bir hattı gezmesini sağlıyor. | `battledim_2019.json` |
 | "Gerçek bir belediyede denendi mi?" | Hayır. Türkiye modülü gerçek açık veriyle çalışıyor; tespit ve yerleşim yarışma şebekesinde ve simülasyonda. İlk hedef saha pilotu. | — |
