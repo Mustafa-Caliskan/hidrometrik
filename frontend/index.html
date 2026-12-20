@@ -198,7 +198,7 @@
   .map-zoom button.fit { padding: 0 var(--s3); font-size: 13px; font-weight: 600; }
   .map-zoom button:hover { background: var(--hover); }
   .map-zoom .hint { font-size: 12px; color: var(--ink-2); background: color-mix(in srgb, var(--page) 85%, transparent); padding: 2px 6px; border-radius: 4px; }
-  .pipe-card { position: absolute; top: calc(var(--bar-h) + 12px); left: 28px; width: 380px; max-height: calc(100% - var(--bar-h) - 24px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s4); box-shadow: 0 6px 24px rgba(0, 0, 0, .12); font-size: 13px; }
+  .pipe-card { position: absolute; top: calc(var(--bar-h) + 12px); left: 28px; width: 320px; max-height: calc(100% - var(--bar-h) - 24px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s4); box-shadow: 0 6px 24px rgba(0, 0, 0, .12); font-size: 13px; }
   .pipe-card[hidden] { display: none; }
   .pipe-card h3 { margin: 0 0 4px; font-size: 18px; }
   .pipe-card .status { margin: 0 0 var(--s3); color: var(--ink-2); }
@@ -208,8 +208,8 @@
   .pipe-card dt { color: var(--ink-2); }
   .pipe-card dd { margin: 0; text-align: right; font-weight: 600; }
   .pipe-card dd small { display: block; font-weight: 400; color: var(--ink-2); }
-  .pipe-card dl div { flex-wrap: wrap; }
-  .pipe-card .why { flex-basis: 100%; margin: 3px 0 0; font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+  .pipe-card .why { margin-top: var(--s3); font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+  .pipe-card .why p { margin: var(--s2) 0 0; }
   .pipe-card .note { margin: var(--s3) 0 0; font-size: 12px; color: var(--ink-2); }
   .pipe-card .x { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 22px; color: var(--ink-2); cursor: pointer; line-height: 1; }
   .izmir-map { position: relative; margin: var(--s3) 0 var(--s2); }
@@ -346,7 +346,7 @@
   [data-screen="live"] footer { display: none; }
   #screen-live.active { display: grid; position: fixed; inset: 0; grid-template-columns: minmax(0, 1fr) var(--side-w); grid-template-rows: minmax(0, 1fr) 112px; }
   .live-map { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-  #live-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #live-svg { position: absolute; left: 0; top: calc(var(--bar-h) + 52px); width: 100%; height: calc(100% - var(--bar-h) - 60px); }
   #live-svg .lp { stroke: color-mix(in srgb, var(--pipe-hi) var(--drop, 0%), var(--pipe)); stroke-width: calc(6px * var(--dw, 1)); stroke-linecap: round; fill: none; }
   #live-svg .lp.cand { stroke: var(--candidate); stroke-width: max(14px, calc(6px * var(--dw, 1) + 4px)); }
   #live-svg .lhit { stroke: transparent; stroke-width: 26px; cursor: pointer; }
@@ -396,7 +396,7 @@
   @media (max-width: 1080px) {
     [data-screen="live"] .topbar { position: sticky; background: var(--page); }
     #screen-live.active { position: static; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
-    #live-svg { position: relative; display: block; height: auto; aspect-ratio: 3120 / 1840; }
+    #live-svg { position: relative; top: 0; display: block; height: auto; aspect-ratio: 3120 / 1840; }
     .live-map .legend, .live-hint { position: static; width: auto; margin: var(--s2) 28px; }
     .live-bar { grid-template-columns: 1fr; padding: var(--s3) 28px; }
     [data-screen="map"] .topbar { position: sticky; background: var(--page); }
@@ -545,9 +545,10 @@
         <label><div class="lbl">Sızıntı büyüklüğü</div><select id="live-rate"><option value="3">Küçük: 3 m³/sa</option><option value="6" selected>Orta: 6 m³/sa</option><option value="12">Büyük: 12 m³/sa</option></select></label>
         <button class="btn" type="button" id="live-random">Rastgele bir boru patlat</button>
       </div>
-      <div id="live-pred"></div>
       <div id="live-result"></div>
-      <div class="live-box" id="live-avg"></div>
+      <div id="live-pred"></div>
+      <details class="live-box" id="live-why" hidden><summary>Neden böyle oldu?</summary><div class="live-why" id="live-why-text"></div></details>
+      <details class="live-box" id="live-avg" hidden><summary>Bütün borularda ortalama</summary><div id="live-avg-text"></div></details>
       <details class="live-box">
         <summary>Bu simülasyon nasıl çalışıyor?</summary>
         <p class="mini">Basınç izleri L-Town örnek şebekesinin hidrolik modelinden önceden hesaplandı. Sızıntı, sistemin bildiği modelden ±%10 farklı bir "sınav" şebekesinde ve borunun rastgele bir noktasında açılır; her güne gerçekçi su kullanımı oynaması ve ölçer hatası eklenir.</p>
@@ -809,7 +810,7 @@ document.querySelectorAll(".tab").forEach((btn) => {
     window.scrollTo(0, 0);
     if (btn.dataset.screen !== "map") stopAuto();
     if (btn.dataset.screen === "turkey") initTurkey();
-    if (btn.dataset.screen === "live") initLive();
+    if (btn.dataset.screen === "live") { initLive(); if (LIVE.run && LIVE.day < LIVE.run.days) liveTick(); }
     else liveStop();
   });
 });
@@ -1022,6 +1023,7 @@ function dropCm(nodeIds) {
   const v = nodeIds.map((n) => drop[n]).filter((x) => typeof x === "number");
   return v.length ? 100 * v.reduce((a, b) => a + Math.max(0, b), 0) / v.length : null;
 }
+const whyBox = (rows) => `<details class="why"><summary>Bunlar ne demek?</summary>${rows.map(([t, , w]) => `<p><b>${esc(t)}:</b> ${esc(w)}</p>`).join("")}</details>`;
 function pipeCard(pid) {
   const p = state.graph.pipes.find((x) => x.id === pid) || {};
   const a = state.nodePos[p.from] || {}, b = state.nodePos[p.to] || {};
@@ -1054,7 +1056,7 @@ function pipeCard(pid) {
       "Bu örnekteki sızıntı yüzünden burada basıncın ne kadar azaldığı. Düşüş büyükse buraya konan ölçer sızıntıyı kolay fark eder; çok küçük düşüş, gün içindeki su kullanımının yarattığı doğal oynamanın içinde kaybolur."],
   ];
   return `<button class="x" type="button" aria-label="Kapat">×</button><h3>Boru ${esc(pid)}</h3><p class="status">${status}</p>
-    <dl>${rows.map(([t, v, w]) => `<div><dt>${esc(t)}</dt><dd>${v}</dd><p class="why">${esc(w)}</p></div>`).join("")}</dl>
+    <dl>${rows.map(([t, v, w]) => `<div><dt>${esc(t)}</dt><dd>${v}</dd></div>`).join("")}</dl>${whyBox(rows)}
     <p class="note">L-Town örnek şebekesi. Çap ve katsayı ayarlanmamış (nominal) modelden; gerçek bir borunun ölçümü değildir.</p>`;
 }
 function sensorCard(nid) {
@@ -1073,7 +1075,7 @@ function sensorCard(nid) {
   ];
   return `<button class="x" type="button" aria-label="Kapat">×</button><h3>Ölçer</h3>
     <p class="status">${moved ? "<b>Alarmdan sonra buraya taşındı.</b>" : `<b>${esc(st.title || "")}</b> düzeninde.`}</p>
-    <dl>${rows.map(([t, v, w]) => `<div><dt>${esc(t)}</dt><dd>${v}</dd><p class="why">${esc(w)}</p></div>`).join("")}</dl>
+    <dl>${rows.map(([t, v, w]) => `<div><dt>${esc(t)}</dt><dd>${v}</dd></div>`).join("")}</dl>${whyBox(rows)}
     <p class="note">Ölçer bulunduğu noktadaki basıncı ölçer. Sistem bütün ölçerlerdeki düşüş desenini, her borudaki olası sızıntının deseniyle karşılaştırıp en çok benzeyen boruyu gösterir.</p>`;
 }
 function showPick(pick) {
@@ -1714,6 +1716,7 @@ function initLive() {
 function liveStop() { clearTimeout(LIVE.timer); LIVE.timer = 0; }
 async function liveStart(pipeId) {
   liveStop();
+  const req = LIVE.req = (LIVE.req || 0) + 1;
   const body = { rate_m3h: Number($("live-rate").value), layout: LIVE.layout };
   if (pipeId) body.pipe_id = pipeId;
   $("live-hint").textContent = "Hesaplanıyor…";
@@ -1723,9 +1726,11 @@ async function liveStart(pipeId) {
     run = await resp.json();
     if (!resp.ok) throw new Error(run && run.detail ? run.detail : `HTTP ${resp.status}`);
   } catch (err) {
+    if (req !== LIVE.req) return;
     $("live-hint").textContent = "Simülasyon çalışmadı: " + err.message;
     return;
   }
+  if (req !== LIVE.req) return;
   LIVE.run = run; LIVE.day = 0; LIVE.paused = false; LIVE.loc = null; LIVE.found = null;
   $("live-hint").textContent = `${run.pipe_id} borusunda saatte ${fmtNum(run.rate_m3h)} m³ sızıntı başladı. Başka bir boruya tıklayarak yeniden başlatabilirsin.`;
   $("live-pause").disabled = false; $("live-skip").disabled = false; $("live-pause").textContent = "Duraklat";
@@ -1742,12 +1747,13 @@ async function liveStart(pipeId) {
   LIVE.gMark.innerHTML = "";
   const lp = state.graph.pipes.find((p) => p.id === run.pipe_id), a = state.nodePos[lp.from], b = state.nodePos[lp.to];
   const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
-  const lab = svgEl("text", { x: cx + 40, y: cy - 30, class: "llabel" }); lab.textContent = `Sızan boru ${run.pipe_id}`;
+  const lab = svgEl("text", { x: cx > 2200 ? cx - 40 : cx + 40, y: cy - 30, class: "llabel", "text-anchor": cx > 2200 ? "end" : "start" }); lab.textContent = `Sızan boru ${run.pipe_id}`;
   LIVE.gMark.append(svgEl("circle", { cx, cy, r: 24, class: "lwave" }), svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "lleak" }), lab);
   liveSensors(run.sensors, [], []);
   $("live-title").textContent = run.layout === "fixed8" ? "Sızıntı başladı. 8 ölçer bizim yerleşimde bekliyor." : "Sızıntı başladı. 8 ölçer rastgele yerlerde bekliyor.";
   livePred(); liveAvg();
-  $("live-result").innerHTML = "";
+  $("live-why").hidden = true;
+  liveResult();
   liveChart(); liveDay();
   liveTick();
 }
@@ -1784,7 +1790,7 @@ function liveLocate(loc) {
 function livePred() {
   const e = LIVE.run.expected || {};
   $("live-pred").innerHTML = `<div class="live-box"><h3>Model tahmini</h3>
-    <p class="mini">Bu boru, bu yerleşim ve bu sızıntı için ${fmtNum(e.n_runs)} ayrı deneme. Saat başlamadan önce hesaplandı.</p>
+    <p class="mini">Aynı boruda ${fmtNum(e.n_runs)} ayrı denemenin sonucu. Haritada oynayan tek bir deneme.</p>
     <dl>
       <div><dt>Fark edilme olasılığı</dt><dd>${frac(e.detect_rate, 0)}</dd></div>
       <div><dt>Alarm (ortanca)</dt><dd>${e.median_alarm_day == null ? "alarm yok" : `${fmtNum(e.median_alarm_day)}. gün`}</dd></div>
@@ -1793,9 +1799,10 @@ function livePred() {
 }
 function liveAvg() {
   const a = LIVE.run.average_over_all_pipes || {};
-  $("live-avg").innerHTML = LIVE.run.layout === "fixed8"
-    ? `<h3>Bütün borularda ortalama (bizim yerleşim, 4 hafta)</h3><p class="mini">Fark edilen ${frac(a.detect_rate, 0)}. Yeri 300 m içinde gösterme: alarm anında ${frac(a.isolate_300m_rate_at_alarm, 0)}, 8 ölçer yerinde kalırsa ${frac(a.isolate_300m_rate, 0)}, 3 ölçer taşınınca ${frac(a.isolate_300m_rate_after_moves, 0)}. Yani seçtiğin boruda yer çoğu zaman 300 m dışında çıkar; asıl kazanç ölçer taşımada.</p>`
-    : `<h3>Bütün borularda ortalama (rastgele 8 ölçer, 4 hafta)</h3><p class="mini">50 rastgele düzenin ortalaması: fark edilen ${frac(a.detect_rate, 0)}, yeri 300 m içinde gösterme ${frac(a.isolate_300m_rate, 0)}. Bizim yerleşimle karşılaştırmak için yukarıdan seçimi değiştir.</p>`;
+  $("live-avg").hidden = false;
+  $("live-avg-text").innerHTML = LIVE.run.layout === "fixed8"
+    ? `<p class="mini">Bizim yerleşim, 4 hafta. Fark edilen ${frac(a.detect_rate, 0)}. Yeri 300 m içinde gösterme: alarm anında ${frac(a.isolate_300m_rate_at_alarm, 0)}, 8 ölçer yerinde kalırsa ${frac(a.isolate_300m_rate, 0)}, 3 ölçer taşınınca ${frac(a.isolate_300m_rate_after_moves, 0)}. Yani seçtiğin boruda yer çoğu zaman 300 m dışında çıkar; asıl kazanç ölçer taşımada.</p>`
+    : `<p class="mini">4 hafta, 50 rastgele düzenin ortalaması: fark edilen ${frac(a.detect_rate, 0)}, yeri 300 m içinde gösterme ${frac(a.isolate_300m_rate, 0)}. Bizim yerleşimle karşılaştırmak için yukarıdan seçimi değiştir.</p>`;
 }
 function liveDay() {
   const r = LIVE.run, d = LIVE.day;
@@ -1841,14 +1848,16 @@ function liveResult() {
   }
   const dist = L.distance_to_leak_m;
   $("live-result").innerHTML = `<div class="live-box"><h3>Gerçekleşen</h3>
-    <p class="live-alarm ${L.hit_300m ? "good" : "bad"}">${L.hit_300m ? "Ekip doğru bölgede" : "Gösterilen yer 300 m dışında"}</p>
+    <p class="live-alarm ${L.hit_300m ? "good" : "bad"}">${L.hit_300m ? "Gösterilen yer doğru bölgede" : "Gösterilen yer 300 m dışında"}</p>
     <dl>
       <div><dt>Alarm</dt><dd>${fmtNum(r.alarm_day)}. gün</dd></div>
       <div><dt>Alarma kadar kaçan su</dt><dd>${fmtNum(r.lost_m3)} m³</dd></div>
       <div><dt>${L.moved ? `${L.day}. gün, taşıma sonrası` : "Alarm anında"} en olası boru</dt><dd>${esc((L.location.pipe_ids || [])[0] || "—")}</dd></div>
       <div><dt>Sızan boruya uzaklık</dt><dd>${dist == null ? "boru yolu yok (vana/pompa)" : `${fmtNum(dist)} m`}</dd></div>
-      ${LIVE.found != null ? `<div><dt>300 m içine girildiği gün</dt><dd>${fmtNum(LIVE.found)}. gün</dd></div>` : ""}
-    </dl></div>${liveWhy()}`;
+      ${LIVE.found != null ? `<div><dt>Doğru bölgeyi ilk gösterdiği gün</dt><dd>${fmtNum(LIVE.found)}. gün</dd></div>` : ""}
+    </dl></div>`;
+  $("live-why-text").innerHTML = liveWhy();
+  $("live-why").hidden = false;
 }
 /* Alarmin neden o gun ciktigini ve yerin neden tutup tutmadigini yanittaki sayilarla anlatir */
 function liveWhy() {
@@ -1870,7 +1879,7 @@ function liveWhy() {
   if (med && r.alarm_day < med - 2) parts.push(`<b>Şans payı:</b> Model tahmini ortalamada ${fmtNum(med)}. günü bekliyordu. Bu denemede günlük doğal oynama da sızıntıyla aynı yöne düştü, alarm erken geldi. Aynı boruyu yeniden çalıştırırsan daha geç çıkabilir.`);
   if (med && r.alarm_day > med + 2) parts.push(`<b>Şans payı:</b> Model tahmini ortalamada ${fmtNum(med)}. günü bekliyordu. Bu denemede günlük doğal oynama sızıntının izini bir süre örttü, alarm geç geldi.`);
   if (L && !L.hit_300m) parts.push(`<b>Fark etmek ile yerini bulmak ayrı iş.</b> Sistem, ölçerlerdeki deseni her borunun beklenen iziyle karşılaştırıp en çok benzeyeni gösterir. 8 ölçerden bakınca sızan borunun izi, ${L.distance_to_leak_m == null ? "başka bir basınç bölgesindeki" : `${fmtNum(L.distance_to_leak_m)} m ötedeki`} ${esc((L.location.pipe_ids || [])[0] || "")} borusunun iziyle karıştı. Daha çok ya da daha yakın ölçer bu iki boruyu ayırır; alarmdan sonra ölçer taşımanın amacı bu.`);
-  return `<div class="live-box live-why">${parts.map((t) => `<p>${t}</p>`).join("")}</div>`;
+  return parts.map((t) => `<p>${t}</p>`).join("");
 }
 function liveFinish() {
   liveStop();
@@ -1878,12 +1887,13 @@ function liveFinish() {
   const r = LIVE.run; if (!r) return;
   liveResult();
   if (!r.detected) $("live-title").textContent = "4 hafta geçti, sızıntı fark edilmedi.";
-  else if (LIVE.found != null) $("live-title").textContent = `Bulundu: ${LIVE.found}. günde ekip doğru 300 metrede.`;
+  else if (LIVE.loc && LIVE.loc.hit_300m) $("live-title").textContent = "4 hafta sonunda ekip doğru bölgede.";
+  else if (LIVE.found != null) $("live-title").textContent = `Sistem ${LIVE.found}. günde doğru bölgeyi gösterdi, sonra uzaklaştı.`;
   else $("live-title").textContent = "4 hafta sonunda yer hâlâ 300 m dışında.";
 }
 function liveTick() {
   liveStop();
-  if (!LIVE.run || LIVE.paused) return;
+  if (!LIVE.run || LIVE.paused || !$("screen-live").classList.contains("active")) return;
   if (LIVE.day >= LIVE.run.days) { liveFinish(); return; }
   liveAdvance();
   LIVE.timer = setTimeout(liveTick, LIVE_MS);
