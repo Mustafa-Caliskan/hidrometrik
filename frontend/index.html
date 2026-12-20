@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/assets/hydra-uygulama-ikonu.svg">
 <title>HydraMetric</title>
+<script>
+  // Tema, sayfa cizilmeden once secilir; secim tarayicida saklanir, varsayilan acik
+  try { document.documentElement.dataset.theme = localStorage.getItem("theme") === "dark" ? "dark" : "light"; }
+  catch (_) { document.documentElement.dataset.theme = "light"; }
+</script>
 <style>
   /* Marka renkleri ve logo tek yerden degisir: renkler burada, logo frontend/assets altinda */
   :root {
@@ -12,23 +17,26 @@
     --brand-blue: #1580C4;
     --brand-cyan: #17BFC9;
 
-    --ink: #11212E;
-    --ink-2: #51636F;
-    --line: #E1E7EB;
-    --line-strong: #C6D0D7;
-    --surface: #FFFFFF;
-    --page: #F4F7FA;
-    --hover: #F0F4F6;
-    --tint: #E9F3FA;
-
-    --leak: #D0342C;
-    --candidate: #F0A030;
-    --ok: #1B7F5C;
-    --pipe: #A3B4C1;
+    color-scheme: light;
+    --ink: #0B2233; --ink-2: #51646F; --strong: var(--brand-navy); --accent: #1273B3;
+    --line: #D8E0E4; --line-strong: #BAC7CE;
+    --surface: #FFFFFF; --page: #EDF1F2; --hover: #F0F4F6; --tint: #E6F1F8;
+    --leak: #CF3527; --candidate: #D9822B; --ok: #15794F; --warn: #8F5400;
+    --pipe: #B4C2CA; --pipe-hi: #0A4A80; --field: 21, 128, 196; --meter: var(--brand-navy); --bar: #A9BDCB;
+    --btn: var(--brand-navy); --btn-hover: #0D4A78; --btn-ink: #FFFFFF;
 
     --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
-    --r: 8px;
-    --lift: 0 1px 3px rgba(10, 58, 94, .06);
+    --r: 6px; --bar-h: 72px; --side-w: 392px;
+    --display: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #EAF2F5; --ink-2: #9AB0BC; --strong: #EAF2F5; --accent: #4DB0EE;
+    --line: #1E3B4E; --line-strong: #34566C;
+    --surface: #0D2536; --page: #081B29; --hover: #122E42; --tint: #143A54;
+    --leak: #FF6855; --candidate: #F2A44B; --ok: #4ADE9A; --warn: #F0B35C;
+    --pipe: #284558; --pipe-hi: #46E1E8; --field: 23, 191, 201; --meter: #EAF2F5; --bar: #3A5A70;
+    --btn: #4DB0EE; --btn-hover: #74C3F3; --btn-ink: #06202F;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -38,10 +46,10 @@
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, p { margin: 0; }
-  h2 { color: var(--brand-navy); font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+  h2 { color: var(--strong); font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
   h3 { font-size: 15px; line-height: 1.4; font-weight: 600; }
   button, select, input { font: inherit; color: inherit; }
-  :focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   code { font-family: "Cascadia Mono", Consolas, monospace; font-size: .92em; }
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -52,25 +60,25 @@
   .note { max-width: 78ch; margin-top: var(--s3); }
 
   /* ---------- ust cubuk ---------- */
-  .topbar {
-    position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line);
-  }
-  .topbar-in {
-    max-width: 1440px; margin: 0 auto; padding: 0 var(--s6); height: 72px;
-    display: flex; align-items: center; gap: var(--s6);
-  }
-  .brand { display: flex; align-items: center; gap: var(--s4); flex: none; }
-  .brand-logo { height: 48px; width: auto; display: block; }
-  .brand-product { font-size: 15px; font-weight: 600; color: var(--brand-navy); padding-left: var(--s4); border-left: 1px solid var(--line); }
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--page); }
+  .topbar-in { max-width: 1440px; margin: 0 auto; padding: 0 var(--s6); height: var(--bar-h); display: flex; align-items: center; gap: var(--s6); }
+  .brand { display: flex; align-items: center; gap: var(--s3); flex: none; }
+  .brand-logo { height: 40px; width: auto; display: block; }
+  .brand-logo.on-dark, [data-theme="dark"] .brand-logo.on-light { display: none; }
+  [data-theme="dark"] .brand-logo.on-dark { display: block; }
+  .brand-product { font: 600 19px/1 var(--display); letter-spacing: -.01em; color: var(--ink); }
   .tabs { display: flex; align-self: stretch; gap: var(--s5); }
-  .tab {
-    border: 0; background: none; padding: 0; cursor: pointer; font-weight: 500; color: var(--ink-2);
-    border-bottom: 2px solid transparent; border-top: 2px solid transparent; white-space: nowrap;
-  }
+  .tab { border: 0; background: none; padding: 0; cursor: pointer; font-weight: 500; color: var(--ink-2); border-block: 2px solid transparent; white-space: nowrap; }
   .tab:hover { color: var(--ink); }
   .tab:focus:not(:focus-visible) { outline: none; }
   .tab:focus-visible { outline-width: 1px; outline-offset: -8px; border-radius: 4px; }
-  .tab.active { color: var(--brand-navy); border-bottom-color: var(--brand-blue); }
+  .tab.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+  .theme-btn { border: 0; background: none; cursor: pointer; padding: var(--s2) 0; color: var(--ink-2); font-size: 13px; white-space: nowrap; min-width: 72px; text-align: right; }
+  .theme-btn:hover { color: var(--ink); }
+  [data-screen="map"] .topbar { position: fixed; left: 0; right: var(--side-w); background: none; }
+  [data-screen="map"] .topbar-in { padding-inline: 28px; max-width: none; }
+  [data-screen="map"] #status-pill { display: none; }
+  [data-screen="map"] .theme-btn { margin-left: auto; }
   #status-pill { margin-left: auto; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
 
   #status-pill::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); margin-right: var(--s2); }
@@ -84,55 +92,76 @@
   .section { margin-top: var(--s7); }
   .section-head { margin-bottom: var(--s4); }
   .section-head p { color: var(--ink-2); max-width: 78ch; margin-top: var(--s1); }
-  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--lift); padding: var(--s5); min-width: 0; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s5); min-width: 0; }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
   .split.wide-left { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
   .side { position: sticky; top: var(--side-top, 96px); min-width: 0; }
   .tag { font-size: 13px; color: var(--ink-2); }
-  .tag.warn { color: #9A5A00; }
+  .tag.warn { color: var(--warn); }
   .tag.flag { display: block; cursor: help; }
   .tag.ok { color: var(--ok); }
   .sim-label { font-size: 13px; color: var(--ink-2); }
 
   /* ---------- harita ---------- */
-  .stage { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--lift); overflow: hidden; }
-  .steps-bar { display: flex; border-bottom: 1px solid var(--line); }
-  .step-btn {
-    flex: 1 1 0; min-width: 0; border: 0; border-right: 1px solid var(--line); background: none; cursor: pointer;
-    padding: var(--s4) var(--s5); text-align: left; font-weight: 500; color: var(--ink-2);
-    box-shadow: inset 0 0 0 0 var(--brand-blue); transition: background-color .15s ease;
-  }
-  .step-btn .n { margin-right: var(--s2); font-variant-numeric: tabular-nums; color: var(--ink-2); }
-  .step-btn:hover { background: var(--hover); }
-  .step-btn.active { color: var(--brand-navy); background: var(--tint); box-shadow: inset 0 -2px 0 0 var(--brand-blue); }
-  .step-btn.active .n { color: var(--brand-blue); }
-  #play-btn { flex: 0 0 104px; border-right: 0; text-align: center; color: var(--brand-blue); padding-inline: var(--s3); }
-  .stage-body { display: grid; grid-template-columns: minmax(0, 1fr) 372px; }
-  .map-side { padding: var(--s4) var(--s5) var(--s4); min-width: 0; }
-  #ltown-svg { display: block; width: 100%; height: auto; }
-  .story { border-left: 1px solid var(--line); padding: var(--s5); }
-  .story h2 { margin-top: var(--s1); }
-  .story-text { margin-top: var(--s3); color: var(--ink-2); min-height: 4.5em; }
+  #screen-map.active { display: grid; position: fixed; inset: 0; grid-template-columns: minmax(0, 1fr) var(--side-w); grid-template-rows: minmax(0, 1fr) 112px; }
+  [data-screen="map"] main { padding: 0; }
+  [data-screen="map"] footer { display: none; }
+  .map-side { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  #field, #ltown-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .legend { position: absolute; right: 28px; bottom: 20px; width: 372px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px var(--s4); font-size: 13px; color: var(--ink-2); }
+  .legend span { display: flex; align-items: center; gap: var(--s2); }
+  .legend svg { flex: none; width: 18px; height: 14px; overflow: visible; }
+  .legend .ramp { grid-column: 1 / -1; display: block; margin-bottom: var(--s1); }
+  .ramp i { display: block; height: 6px; margin: 5px 0 3px; background: linear-gradient(90deg, var(--pipe), var(--pipe-hi)); }
+  .ramp small { display: flex; justify-content: space-between; font-size: 13px; }
+  .story { grid-column: 2; grid-row: 1 / 3; background: var(--surface); border-left: 1px solid var(--line); padding: var(--s6) var(--s6) var(--s5); display: flex; flex-direction: column; overflow-y: auto; }
+  .when { font-size: 14px; color: var(--ink-2); }
+  .story h2 { font: 600 30px/1.17 var(--display); letter-spacing: -.025em; margin-top: var(--s2); min-height: 106px; color: var(--ink); }
+  .hero { margin-top: var(--s5); font: 600 82px/1 var(--display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  .hero small { font-size: 28px; letter-spacing: -.02em; margin-left: 6px; font-weight: 500; }
+  .hero-sub { color: var(--ink-2); margin-top: var(--s2); }
+  .compare { margin: 28px 0 var(--s5); display: grid; gap: 10px; font-size: 14px; color: var(--ink-2); }
+  .compare div { display: grid; grid-template-columns: 132px minmax(0, 1fr) 54px; align-items: center; }
+  .compare i { display: block; height: 10px; min-width: 2px; background: var(--bar); transform-origin: left; }
+  .compare b { text-align: right; font-weight: inherit; font-variant-numeric: tabular-nums; }
+  .compare .on { color: var(--ink); font-weight: 600; }
+  .compare .on i { background: var(--accent); }
+  .facts { margin: auto 0 0; border-top: 1px solid var(--line); }
+  .facts div { display: flex; justify-content: space-between; gap: var(--s4); padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .facts dt { color: var(--ink-2); }
+  .facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .story .note { margin-top: var(--s1); }
 
-  #ltown-svg .pipe { stroke: var(--pipe); stroke-width: 6; stroke-linecap: round; fill: none; }
-  #ltown-svg .pipe.cand { stroke: var(--candidate); stroke-width: 14; }
-  #ltown-svg .pipe.cand1 { stroke: var(--candidate); stroke-width: 24; }
-  #ltown-svg .leak-halo { stroke: #fff; stroke-width: 22; stroke-linecap: round; }
-  #ltown-svg .leak-line { stroke: var(--leak); stroke-width: 13; stroke-linecap: round; }
+  .steps-bar { display: flex; background: var(--surface); border-top: 1px solid var(--line); padding: 0 28px; }
+  .step-btn { position: relative; flex: 1 1 0; min-width: 0; border: 0; background: none; cursor: pointer; padding: 38px var(--s3) 0 0; text-align: left; color: var(--ink-2); line-height: 1.35; }
+  .step-btn:not(#play-btn)::before { content: ""; position: absolute; left: 0; right: 0; top: 22px; height: 2px; background: var(--line); }
+  .step-btn:nth-last-child(2)::before { display: none; }
+  .step-btn.done::before { background: var(--accent) !important; }
+  .step-btn:not(#play-btn)::after { content: ""; position: absolute; left: 0; top: 16px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-strong); }
+  .step-btn.done::after, .step-btn.active::after { background: var(--accent) !important; border-color: var(--accent) !important; }
+  .step-btn:hover { color: var(--ink); }
+  .step-btn.active { color: var(--ink); font-weight: 600; }
+  .step-btn small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-2); }
+  #play-btn { flex: 0 0 84px; align-self: center; padding: 0; height: 40px; text-align: center; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink); font-weight: 600; font-size: 14px; }
+  #play-btn:hover { background: var(--hover); }
+
+  #ltown-svg .pipe { stroke: var(--pipe); stroke: color-mix(in srgb, var(--pipe-hi) var(--drop, 0%), var(--pipe)); stroke-width: 6; stroke-linecap: round; fill: none; }
+  #ltown-svg .pipe.cand, #ltown-svg .pipe.cand1 { stroke: var(--candidate); stroke-width: 14; }
+  #ltown-svg .leak-halo { stroke: var(--page); stroke-width: 24; stroke-linecap: round; }
+  #ltown-svg .leak-line { stroke: var(--leak); stroke-width: 15; stroke-linecap: round; }
+  #ltown-svg .leak-wave { fill: none; stroke: var(--leak); stroke-width: 5; animation: wave 2.6s ease-out infinite; }
+  @keyframes wave { from { r: 24px; opacity: .9; } to { r: 115px; opacity: 0; } }
+  #ltown-svg .leak-label { font: 600 34px "Segoe UI", -apple-system, sans-serif; fill: var(--ink); paint-order: stroke; stroke: var(--page); stroke-width: 12px; stroke-linejoin: round; }
   #ltown-svg .node { fill: none; stroke: none; }
-  #ltown-svg .node.reservoir { fill: var(--brand-navy); }
-  #ltown-svg .node.tank { fill: var(--brand-navy); }
-  #ltown-svg .sensor { fill: var(--surface); stroke: #8FA1AE; stroke-width: 4; }
-  #ltown-svg .demo-sensor { fill: var(--brand-blue); stroke: #fff; stroke-width: 6; }
-  #ltown-svg .demo-sensor.moved { fill: var(--brand-cyan); stroke: var(--brand-navy); stroke-width: 5; }
-  #ltown-svg .moved-ghost { fill: var(--surface); stroke: var(--brand-blue); stroke-width: 5; stroke-dasharray: 9 7; }
-  #ltown-svg .moved-path { stroke: var(--brand-blue); stroke-width: 5; stroke-dasharray: 16 14; fill: none; opacity: .55; }
-  #ltown-svg .valve, #ltown-svg .pump { fill: #7B8D9A; }
-  #ltown-svg .search-zone { fill: rgba(240, 160, 48, .13); stroke: var(--candidate); stroke-width: 4; display: none; }
+  #ltown-svg .node.reservoir, #ltown-svg .node.tank { fill: var(--ink-2); }
+  #ltown-svg .valve, #ltown-svg .pump { fill: none; }
+  #ltown-svg .demo-sensor { transition: transform 1.4s cubic-bezier(.65, 0, .2, 1); }
+  #ltown-svg .demo-sensor circle { fill: var(--meter); stroke: var(--page); stroke-width: 7; }
+  #ltown-svg .demo-sensor.moved circle { fill: var(--accent); }
+  #ltown-svg .moved-ghost { fill: none; stroke: var(--accent); stroke-width: 4; stroke-dasharray: 8 7; opacity: .7; }
+  #ltown-svg .moved-path { stroke: var(--accent); stroke-width: 4; stroke-dasharray: 12 14; opacity: .4; }
+  #ltown-svg .search-zone { fill: none; stroke: var(--candidate); stroke-width: 5; display: none; }
   #ltown-svg .search-zone.visible { display: block; }
-  .legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-top: var(--s3); font-size: 13px; color: var(--ink-2); }
-  .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .legend svg { flex: none; }
 
   /* ---------- sayilar ---------- */
   .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--s5); border-top: 1px solid var(--line); }
@@ -145,22 +174,22 @@
   .k-val.bad { color: var(--leak); }
   .k-val.good { color: var(--ok); }
   .k-sub { font-size: 13px; color: var(--ink-2); }
-  .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--lift); }
+  .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
   .kpi-strip .kpi { padding: var(--s5); border-bottom: 0; }
   .kpi-strip .kpi + .kpi { border-left: 1px solid var(--line); }
   .extra .row { font-size: 13px; padding: var(--s2) 0; border-bottom: 1px solid var(--line); color: var(--ink-2); display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--s3); }
   .extra .row b { font-weight: 400; }
   .extra .row span { color: var(--ink); font-variant-numeric: tabular-nums; }
   .extra .row:last-child { border-bottom: 0; }
-  details > summary { cursor: pointer; font-size: 13px; font-weight: 500; color: var(--brand-blue); padding: var(--s3) 0; width: max-content; max-width: 100%; }
+  details > summary { cursor: pointer; font-size: 13px; font-weight: 500; color: var(--accent); padding: var(--s3) 0; width: max-content; max-width: 100%; }
   details[open] > summary { margin-bottom: var(--s1); }
 
   /* ---------- ortalama cubuklari ---------- */
   .bars { display: grid; gap: var(--s4); }
   .bar { display: grid; grid-template-columns: minmax(170px, 250px) minmax(0, 1fr) 64px; gap: var(--s4); align-items: center; }
   .bar .b-track { height: 20px; background: var(--hover); border-radius: 3px; }
-  .bar .b-fill { height: 100%; background: #A9BDCB; border-radius: 3px; }
-  .bar.main .b-fill { background: var(--brand-blue); }
+  .bar .b-fill { height: 100%; background: var(--bar); border-radius: 3px; }
+  .bar.main .b-fill { background: var(--accent); }
   .bar.main .b-name { font-weight: 600; }
   .bar .b-val { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
 
@@ -177,7 +206,7 @@
   tbody tr:last-child td { border-bottom: 0; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   tr.hl td { background: var(--tint); font-weight: 600; }
-  tr.hl td:first-child, tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--brand-blue); padding-left: var(--s3); }
+  tr.hl td:first-child, tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--accent); padding-left: var(--s3); }
   tr.sel td { background: var(--tint); }
   tr.clickable { cursor: pointer; }
   tr.clickable:hover td { background: var(--hover); }
@@ -194,14 +223,14 @@
   .field.inline { flex-direction: row; align-items: center; gap: var(--s2); min-height: 40px; }
   select, input[type=number] { height: 40px; border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 var(--s3); background: var(--surface); color: var(--ink); font-size: 14px; }
   input[type=file] { font-size: 14px; max-width: 100%; }
-  input[type=range] { width: 100%; accent-color: var(--brand-blue); }
-  input[type=checkbox] { accent-color: var(--brand-blue); width: 16px; height: 16px; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
   .slider-row { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: var(--s1) var(--s4); align-items: center; padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
   .slider-row label { font-size: 14px; }
   .slider-row input[type=number] { grid-row: span 2; text-align: right; }
   .slider-row .mini { grid-column: 1 / -1; }
-  .btn { height: 40px; border: 1px solid var(--brand-navy); border-radius: 6px; padding: 0 var(--s4); font-size: 14px; font-weight: 600; cursor: pointer; background: var(--brand-navy); color: #fff; }
-  .btn:hover { background: #0D4A78; }
+  .btn { height: 40px; border: 0; border-radius: 6px; padding: 0 var(--s4); font-size: 14px; font-weight: 600; cursor: pointer; background: var(--btn); color: var(--btn-ink); }
+  .btn:hover { background: var(--btn-hover); }
   .btn:disabled { opacity: .5; cursor: not-allowed; }
   .report-box { margin-top: var(--s4); border-top: 1px solid var(--line); padding-top: var(--s4); max-height: 420px; overflow: auto; }
   .report-box pre { margin: 0; white-space: pre-wrap; font: inherit; font-size: 14px; line-height: 1.6; max-width: 75ch; }
@@ -217,9 +246,16 @@
   footer p { max-width: 100ch; }
 
   @media (max-width: 1080px) {
-    .stage-body { grid-template-columns: 1fr; }
-    .story { border-left: 0; border-top: 1px solid var(--line); }
-    .story-text { min-height: 0; }
+    [data-screen="map"] .topbar { position: sticky; background: var(--page); }
+    #screen-map.active { position: static; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+    #field, #ltown-svg { position: static; display: block; height: auto; aspect-ratio: 3120 / 1840; }
+    #field { position: absolute; inset: 0 0 auto; }
+    #ltown-svg { position: relative; }
+    .legend { position: static; width: auto; padding: var(--s4) 28px; grid-column: 1; }
+    .steps-bar { grid-row: 2; min-height: 104px; }
+    .story { grid-column: 1; grid-row: auto; border-left: 0; border-top: 1px solid var(--line); }
+    .story h2 { min-height: 0; }
+    .facts { margin-top: var(--s4); }
     .split, .split.wide-left { grid-template-columns: minmax(0, 1fr); }
     .side { position: static; }
     .kpi-strip { grid-template-columns: 1fr 1fr; }
@@ -232,69 +268,78 @@
     .tab { padding: var(--s2) 0; }
     main { padding: var(--s4) var(--s4) var(--s6); }
     footer { padding-inline: var(--s4); }
-    .steps-bar { flex-wrap: wrap; }
-    .step-btn { flex: 1 1 50%; border-bottom: 1px solid var(--line); padding: var(--s3) var(--s4); }
-    #play-btn { flex: 1 1 100%; border-bottom: 0; }
-    .map-side, .story, .panel { padding: var(--s4); }
+    .theme-btn { margin-left: auto; }
+    #status-pill { display: none; }
+    .tabs { gap: var(--s4); }
+    .tab { font-size: 14px; }
+    .steps-bar { padding: 0 var(--s4) var(--s4); flex-wrap: wrap; }
+    .step-btn { font-size: 13px; padding-right: 6px; }
+    #play-btn { flex: 1 1 100%; margin-top: var(--s4); }
+    .legend { padding-inline: var(--s4); }
+    .story, .panel { padding: var(--s5) var(--s4); }
+    .hero { font-size: 64px; }
     .bar { grid-template-columns: minmax(0, 1fr) 56px; gap: var(--s1) var(--s3); }
     .bar .b-track { grid-column: 1 / -1; grid-row: 2; height: 12px; }
     .kpi-strip .kpi { padding: var(--s4); }
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
-<body>
+<body data-screen="map">
 
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand">
-      <img class="brand-logo" src="/assets/hydra-yatay-acik-zemin.svg" alt="Hydra" height="48" width="68">
+      <img class="brand-logo on-light" src="/assets/hydra-amblem-acik-zemin.svg" alt="">
+      <img class="brand-logo on-dark" src="/assets/hydra-amblem-koyu-zemin.svg" alt="">
       <h1 class="brand-product">HydraMetric</h1>
     </div>
     <nav class="tabs" aria-label="Ekranlar">
-      <button class="tab active" id="tab-map" data-screen="map">Sızıntı haritası</button>
-      <button class="tab" id="tab-turkey" data-screen="turkey">Türkiye 2028 uyumu</button>
+      <button class="tab active" id="tab-map" data-screen="map">Sızıntı</button>
+      <button class="tab" id="tab-results" data-screen="results">Sonuçlar</button>
+      <button class="tab" id="tab-turkey" data-screen="turkey">Türkiye 2028</button>
     </nav>
     <span id="status-pill">Yerel, çevrimdışı</span>
+    <button class="theme-btn" id="theme-btn" type="button">Koyu tema</button>
   </div>
 </header>
 
 <main>
   <!-- ================= EKRAN 1: SIZINTI HARITASI ================= -->
   <section id="screen-map" class="screen active">
-    <div class="stage">
-      <div class="steps-bar" id="step-buttons"></div>
-      <div class="stage-body">
-        <div class="map-side">
-          <svg id="ltown-svg" viewBox="100 50 2800 1600" role="img" aria-label="L-Town şebeke haritası"></svg>
-          <div class="legend">
-            <span><svg width="20" height="8"><line x1="3" y1="4" x2="17" y2="4" stroke="#D0342C" stroke-width="5" stroke-linecap="round"/></svg>Sızan boru</span>
-            <span><svg width="20" height="8"><line x1="3" y1="4" x2="17" y2="4" stroke="#F0A030" stroke-width="5" stroke-linecap="round"/></svg>En olası 3 boru</span>
-            <span><svg width="16" height="16"><circle cx="8" cy="8" r="7" fill="#FDF2E0" stroke="#F0A030"/></svg>300 m arama bölgesi (yaklaşık)</span>
-            <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#1580C4"/></svg>Bu adımdaki ölçer</span>
-            <span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#17BFC9" stroke="#0A3A5E" stroke-width="2"/></svg>Taşınan ölçer</span>
-            <span><svg width="14" height="14"><circle cx="7" cy="7" r="4.5" fill="#fff" stroke="#8FA1AE" stroke-width="2"/></svg>Yarışmanın 33 ölçeri</span>
-            <span><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" fill="#0A3A5E"/></svg>Su kaynağı</span>
-            <span><svg width="14" height="14"><path d="M7 1l6 11H1z" fill="#0A3A5E"/></svg>Depo (T1)</span>
-          </div>
-        </div>
-        <div class="story">
-          <span class="sim-label">Simülasyon, <span id="step-progress">— / 4</span></span>
-          <h2 id="step-title">Adım</h2>
-          <p class="story-text" id="step-story" aria-live="polite"></p>
-          <div class="kpi-grid" id="step-kpis"></div>
-          <details>
-            <summary>Teknik ayrıntılar</summary>
-            <div class="extra" id="step-extra"></div>
-          </details>
-        </div>
+    <div class="map-side">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <svg id="ltown-svg" viewBox="-200 -90 3120 1840" role="img" aria-label="L-Town şebeke haritası"></svg>
+      <div class="legend">
+        <div class="ramp">Sızıntının yarattığı basınç düşüşü<i></i><small><span>0</span><span id="ramp-max"></span></small></div>
+        <span><svg><line x1="2" y1="7" x2="16" y2="7" style="stroke:var(--leak);stroke-width:4"/></svg>Sızan boru</span>
+        <span><svg><line x1="2" y1="7" x2="16" y2="7" style="stroke:var(--candidate);stroke-width:4"/></svg>En olası 3 boru</span>
+        <span><svg><circle cx="9" cy="7" r="5.5" style="fill:var(--meter)"/></svg>Ölçer</span>
+        <span><svg><circle cx="9" cy="7" r="6" style="fill:none;stroke:var(--candidate);stroke-width:2"/></svg>300 m bölgesi (yaklaşık)</span>
+        <span><svg><circle cx="9" cy="7" r="5.5" style="fill:var(--accent)"/></svg>Taşınan ölçer</span>
+        <span><svg><rect x="4" y="2" width="10" height="10" style="fill:var(--ink-2)"/></svg>Su kaynağı, depo</span>
       </div>
     </div>
-    <p class="note">L-Town, araştırmacıların kullandığı örnek bir şebekedir: <span id="graph-meta">785 düğüm, 905 boru</span>. Sonuçlar belirli bir belediye için oran değildir.</p>
+    <div class="steps-bar" id="step-buttons"></div>
+    <aside class="story">
+      <p class="when"><span id="step-when"></span><span id="step-progress" class="sr-only"></span></p>
+      <h2 id="step-title" aria-live="polite">Yükleniyor</h2>
+      <div id="step-kpis"></div>
+      <details>
+        <summary>Teknik ayrıntılar</summary>
+        <p class="mini" id="step-story"></p>
+        <div class="extra" id="step-extra"></div>
+        <p class="note">L-Town: <span id="graph-meta"></span>.</p>
+      </details>
+      <p class="note" id="step-note"></p>
+    </aside>
+  </section>
 
-    <div class="section" id="avg-card" style="display:none">
+  <!-- ================= EKRAN 2: SONUCLAR ================= -->
+  <section id="screen-results" class="screen">
+    <div id="avg-card" style="display:none">
       <div class="section-head">
-        <h2>Haritadaki tek bir örnek. Ortalama ne diyor?</h2>
+        <h2>Bütün borularda ortalama ne diyor?</h2>
         <p>Her borudaki sızıntı tek tek denendi (6 m³/sa, 4 hafta). Çubuklar, sızıntıların yüzde kaçında gösterilen yerin gerçek yere 300 m'den yakın olduğunu gösterir.</p>
       </div>
       <div class="panel">
@@ -336,7 +381,7 @@
     </div>
   </section>
 
-  <!-- ================= EKRAN 2: TURKIYE 2028 ================= -->
+  <!-- ================= EKRAN 3: TURKIYE 2028 ================= -->
   <section id="screen-turkey" class="screen">
     <div class="kpi-strip" id="tr-kpis"></div>
 
@@ -453,7 +498,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const state = {
   graph: null, demo: null, bench: null, izsu: null, iski: null,
   step: 0, timer: null,
-  pipeEls: {}, nodeEls: {}, sensorEls: {}, searchZone: null,
+  pipeEls: {}, nodeEls: {}, searchZone: null,
   selected: null, izsuYear: null,
 };
 
@@ -503,9 +548,25 @@ document.querySelectorAll(".tab").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b === btn));
     document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === "screen-" + btn.dataset.screen));
+    document.body.dataset.screen = btn.dataset.screen;
+    window.scrollTo(0, 0);
+    if (btn.dataset.screen !== "map") stopAuto();
     if (btn.dataset.screen === "turkey") initTurkey();
   });
 });
+
+/* ---------------- tema ---------------- */
+function labelTheme() {
+  $("theme-btn").textContent = document.documentElement.dataset.theme === "dark" ? "Açık tema" : "Koyu tema";
+}
+$("theme-btn").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (_) { /* gizli pencere */ }
+  labelTheme();
+  renderField();
+});
+labelTheme();
 
 /* =====================================================================
    EKRAN 1 — L-Town haritası, 4 adım, CUSUM, benchmark
@@ -584,18 +645,6 @@ function renderNetwork(graph) {
   });
   svg.appendChild(gValves);
 
-  // 33 pressure sensors on top
-  const gSensors = svgEl("g", { id: "sensors-layer" });
-  (graph.sensors || []).forEach((sid) => {
-    const n = pos[sid];
-    if (!n) return;
-    const c = svgEl("circle", { cx: n.x, cy: n.y, r: 10, class: "sensor", "data-sensor": sid });
-    const t = svgEl("title"); t.textContent = `basınç ölçeri ${sid}`;
-    c.appendChild(t); gSensors.appendChild(c);
-    state.sensorEls[sid] = c;
-  });
-  svg.appendChild(gSensors);
-
   // step sensors (may include non-official meter positions): drawn on top from node coordinates
   state.demoSensorLayer = svgEl("g", { id: "demo-sensors-layer" });
   svg.appendChild(state.demoSensorLayer);
@@ -604,12 +653,66 @@ function renderNetwork(graph) {
     `${graph.nodes.length} düğüm, ${graph.pipes.length} boru, ${graph.sensors.length} ölçer, ${(graph.valves || []).length} basınç düşürücü vana, ${(graph.pumps || []).length} pompa`;
 }
 
+/* Basinc dususu (demo_steps.json, 1. adim): borular ve zemin ayni degerle boyanir */
+function dropMap() {
+  return (state.demo && state.demo.steps && state.demo.steps[0] && state.demo.steps[0].pressure_drop_m) || null;
+}
+function renderDrop() {
+  const drop = dropMap();
+  if (!drop || !state.graph) return;
+  const max = Math.max(...Object.values(drop));
+  state.graph.pipes.forEach((p) => {
+    const el = state.pipeEls[p.id];
+    if (!el) return;
+    const mean = ((drop[p.from] || 0) + (drop[p.to] || 0)) / 2;
+    el.style.setProperty("--drop", (100 * Math.max(0, mean) / max).toFixed(1) + "%");
+  });
+  $("ramp-max").textContent = `${fmtNum(max * 100)} cm`;
+  renderField();
+}
+function renderField() {
+  const drop = dropMap(), cv = $("field"), svg = $("ltown-svg");
+  if (!drop || !state.graph || !svg || !cv.clientWidth) return;
+  const w = cv.width = cv.clientWidth, h = cv.height = cv.clientHeight;
+  const m = svg.getScreenCTM(), box = cv.getBoundingClientRect();
+  const max = Math.max(...Object.values(drop)), cell = 10, reach = 115 * m.a;
+  const pts = state.graph.nodes.filter((n) => drop[n.id] != null)
+    .map((n) => [n.x * m.a + m.e - box.left, n.y * m.d + m.f - box.top, Math.max(0, drop[n.id]) / max]);
+  const small = document.createElement("canvas");
+  small.width = Math.ceil(w / cell); small.height = Math.ceil(h / cell);
+  const sx = small.getContext("2d"), img = sx.createImageData(small.width, small.height);
+  const rgb = getComputedStyle(document.documentElement).getPropertyValue("--field").split(",").map(Number);
+  for (let j = 0; j < small.height; j++) {
+    for (let i = 0; i < small.width; i++) {
+      let sum = 0, weight = 0, near = Infinity;
+      for (const q of pts) {
+        const d = (q[0] - i * cell) ** 2 + (q[1] - j * cell) ** 2;
+        if (d < near) near = d;
+        const u = 1 / (d + 60) ** 1.6;
+        sum += u * q[2]; weight += u;
+      }
+      const edge = Math.min(1, Math.max(0, 1 - Math.sqrt(near) / reach) * 1.5), k = (j * small.width + i) * 4;
+      img.data[k] = rgb[0]; img.data[k + 1] = rgb[1]; img.data[k + 2] = rgb[2];
+      img.data[k + 3] = 255 * 0.62 * (sum / weight) * edge;
+    }
+  }
+  sx.putImageData(img, 0, 0);
+  const cx = cv.getContext("2d");
+  cx.imageSmoothingQuality = "high";
+  cx.drawImage(small, 0, 0, w, h);
+}
+new ResizeObserver(() => renderField()).observe($("field"));
+
 function clearStepHighlight() {
   Object.values(state.pipeEls).forEach((l) => l.setAttribute("class", "pipe"));
-  Object.values(state.sensorEls).forEach((c) => { c.setAttribute("class", "sensor"); c.setAttribute("r", "10"); });
   if (state.leakLayer) state.leakLayer.innerHTML = "";
-  if (state.demoSensorLayer) state.demoSensorLayer.innerHTML = "";
   if (state.searchZone) state.searchZone.setAttribute("class", "search-zone");
+}
+
+function stepWhen(st) {
+  if (st.locate_delay_h != null) return `${fmtNum(st.locate_delay_h / 24)}. gün`;
+  if (st.detect_delay_h != null) return `${fmtNum(st.detect_delay_h / 24)}. gün`;
+  return "0. saat";
 }
 
 function renderStepButtons() {
@@ -619,7 +722,7 @@ function renderStepButtons() {
   steps.forEach((st, i) => {
     const b = document.createElement("button");
     b.className = "step-btn" + (i === state.step ? " active" : "");
-    b.innerHTML = `<span class="n">${esc(st.step ?? i + 1)}</span>${esc(st.title || ("Adım " + (i + 1)))}`;
+    b.innerHTML = `${esc(st.title || ("Adım " + (i + 1)))}<small>${esc(stepWhen(st))}</small>`;
     b.addEventListener("click", () => { stopAuto(); selectStep(i); });
     wrap.appendChild(b);
   });
@@ -653,6 +756,7 @@ function selectStep(i) {
   document.querySelectorAll("#step-buttons .step-btn").forEach((b, k) => {
     if (b.id !== "play-btn") {
       b.classList.toggle("active", k === i);
+      b.classList.toggle("done", k < i);
       b.setAttribute("aria-current", k === i ? "step" : "false");
     }
   });
@@ -660,30 +764,47 @@ function selectStep(i) {
 }
 
 function drawStepSensors(st) {
-  if (!state.demoSensorLayer || !state.nodePos) return;
-  state.demoSensorLayer.innerHTML = "";
-  const movedTo = new Set(Array.isArray(st.moved_to) ? st.moved_to : []);
-  (st.moved_from || []).forEach((from, k) => {
-    const a = state.nodePos[from], b = state.nodePos[(st.moved_to || [])[k]];
+  const layer = state.demoSensorLayer;
+  if (!layer || !state.nodePos) return;
+  const from = Array.isArray(st.moved_from) ? st.moved_from : [], to = Array.isArray(st.moved_to) ? st.moved_to : [];
+  // Onceki adimin olcerleri ekrandaysa tasinanlar kayar; degilse dogrudan yerine konur
+  const onScreen = new Map([...layer.querySelectorAll(".demo-sensor")].map((g) => [g.dataset.stepSensor, g]));
+  layer.querySelectorAll(".moved-path, .moved-ghost").forEach((e) => e.remove());
+  from.forEach((f, k) => {
+    const a = state.nodePos[f], b = state.nodePos[to[k]];
     if (!a || !b) return;
-    state.demoSensorLayer.appendChild(svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "moved-path" }));
-    const g = svgEl("circle", { cx: a.x, cy: a.y, r: 16, class: "moved-ghost" });
-    const t = svgEl("title"); t.textContent = `${from}: ölçerin eski yeri`;
-    g.appendChild(t); state.demoSensorLayer.appendChild(g);
+    layer.prepend(svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "moved-path" }),
+      svgEl("circle", { cx: a.x, cy: a.y, r: 18, class: "moved-ghost" }));
   });
+  const keep = new Set();
   (st.sensors || []).forEach((sid) => {
     const n = state.nodePos[sid];
     if (!n) return;
-    const c = svgEl("circle", {
-      cx: n.x, cy: n.y, r: movedTo.has(sid) ? 18 : 20,
-      class: "demo-sensor" + (movedTo.has(sid) ? " moved" : ""),
-      "data-step-sensor": sid,
-    });
-    const t = svgEl("title");
-    t.textContent = `bu adımdaki ölçer ${sid}` + (movedTo.has(sid) ? " (taşındı)" : "");
-    c.appendChild(t);
-    state.demoSensorLayer.appendChild(c);
+    const k = to.indexOf(sid);
+    let g = onScreen.get(sid) || (k >= 0 && onScreen.get(from[k])) || null;
+    if (!g) {
+      g = svgEl("g");
+      g.append(svgEl("title"), svgEl("circle", { r: 24 }));
+      layer.appendChild(g);
+    }
+    g.setAttribute("class", "demo-sensor" + (k >= 0 ? " moved" : ""));
+    g.dataset.stepSensor = sid;
+    g.style.transform = `translate(${n.x}px, ${n.y}px)`;
+    g.querySelector("title").textContent = `ölçer ${sid}` + (k >= 0 ? " (taşındı)" : "");
+    keep.add(g);
   });
+  onScreen.forEach((g) => { if (!keep.has(g)) g.remove(); });
+}
+
+function stepHeadline(st) {
+  if (st.detected == null) return "Yerin altında bir boru sızdırıyor.";
+  if (!st.detected) return "Sızıntı fark edilmedi.";
+  if ((st.moved_to || []).length) {
+    const n = { 1: "Bir", 2: "İki", 3: "Üç", 4: "Dört" }[st.moved_to.length] || st.moved_to.length;
+    return `${n} ölçer taşındı. ${st.distance_to_leak_m === 0 ? "Sızan boru bulundu." : (st.hit_300m ? "Ekip doğru bölgede." : "Yer hâlâ uzak.")}`;
+  }
+  if (st.hit_300m) return "Alarm var, ekip doğru bölgede.";
+  return st.random_band ? "Alarm var. Ama ekip yanlış yere gidiyor." : "Doğru yerleşim ekibi yaklaştırıyor.";
 }
 
 function renderStep(i) {
@@ -693,7 +814,8 @@ function renderStep(i) {
   if (!st) return;
   const total = steps.length;
   $("step-progress").textContent = `${i + 1} / ${total}`;
-  $("step-title").textContent = st.title || ("Adım " + (i + 1));
+  $("step-title").textContent = stepHeadline(st);
+  $("step-when").textContent = stepWhen(st);
 
   clearStepHighlight();
   // sizan boru: aday renginin ustune ayri katmanda cizilir
@@ -704,6 +826,11 @@ function renderStep(i) {
       ["x1", "y1", "x2", "y2"].forEach((k) => { a[k] = leakLine.getAttribute(k); });
       state.leakLayer.appendChild(svgEl("line", a));
     });
+    const mid = pipeMidpoint(state.graph, demo.leak.pipe_id);
+    state.leakLayer.appendChild(svgEl("circle", { cx: mid.x, cy: mid.y, r: 24, class: "leak-wave" }));
+    const label = svgEl("text", { x: mid.x + 46, y: mid.y + 84, class: "leak-label" });
+    label.textContent = "Sızan boru " + demo.leak.pipe_id;
+    state.leakLayer.appendChild(label);
   }
   // candidate pipes (top-3 orange) + search radius
   const loc = st.location || null;
@@ -724,22 +851,27 @@ function renderStep(i) {
 
   $("step-story").textContent = stepStory(st, demo.leak || {});
 
-  // 4 ana sayi, dogrudan demo_steps.json'dan
+  // Tek buyuk sayi + karsilastirma; hepsi dogrudan demo_steps.json'dan
   const none = st.detected == null;
-  const days = st.locate_delay_h != null ? st.locate_delay_h / 24 : null;
-  const kpis = [
-    { label: "Ölçer", val: String((st.sensors || []).length), sub: none ? "henüz yok" : "basınç ölçeri" },
-    { label: "Sızıntı fark edildi mi?", val: none ? "—" : (st.detected ? "Evet" : "Hayır"),
-      sub: st.detect_delay_h != null ? `${fmtNum(st.detect_delay_h)} saatte` : "" },
-    { label: "Gösterilen yerin uzaklığı", val: st.distance_to_leak_m == null ? "—" : `${fmtNum(st.distance_to_leak_m)} m`,
-      cls: st.hit_300m === true ? "good" : (st.hit_300m === false ? "bad" : ""),
-      sub: st.hit_300m === true ? "300 m içinde" : (st.hit_300m === false ? "300 m dışında" : "") },
-    { label: "Akan su", val: st.lost_m3 == null ? "—" : `${fmtNum(st.lost_m3)} m³`,
-      sub: none ? "" : (days != null ? `yer bulunana kadar, ${fmtNum(days)} gün` : "alarma kadar") },
-  ];
-  $("step-kpis").innerHTML = kpis.map((k) => `
-    <div class="kpi"><div class="k-label">${esc(k.label)}</div>
-      <div class="k-val ${k.cls || ""}">${esc(k.val)}</div><div class="k-sub">${esc(k.sub)}</div></div>`).join("");
+  const hero = none
+    ? { v: fmtNum(demo.leak && demo.leak.rate_m3h), u: "m³/sa", sub: "Ölçer yoksa bunu kimse görmez." }
+    : { v: fmtNum(st.distance_to_leak_m), u: "m", cls: st.hit_300m ? "good" : "bad",
+        sub: `gösterilen yer ile sızıntı arası${st.distance_to_leak_m === 0 ? "" : (st.hit_300m ? ", 300 m içinde" : ", 300 m dışında")}` };
+  const seen = steps.slice(0, i + 1).filter((x) => x.distance_to_leak_m != null);
+  const widest = Math.max(...seen.map((x) => x.distance_to_leak_m), 1);
+  const bars = seen.map((x) => `<div class="${x === st ? "on" : ""}"><span>${x.random_band ? "Rastgele" : ((x.moved_to || []).length ? "Taşındıktan sonra" : "Bizim yerleşim")}</span>
+    <i style="width:${(100 * x.distance_to_leak_m / widest).toFixed(1)}%"></i><b>${fmtNum(x.distance_to_leak_m)} m</b></div>`).join("");
+  const facts = [["Ölçer", (st.sensors || []).length || "yok"]];
+  if (none) facts.push(["Günde akan su", `${fmtNum(demo.leak && demo.leak.rate_m3h * 24)} m³`]);
+  if (!none) facts.push(["Fark edilmesi", st.detected ? `${fmtNum(st.detect_delay_h)} saatte` : "fark edilmedi"]);
+  if (!none) facts.push([st.locate_delay_h != null ? "Yer bulunana kadar akan su" : "Alarma kadar akan su", `${fmtNum(st.lost_m3)} m³`]);
+  if (st.search_pipe_length_m != null) facts.push(["Bölgedeki boru", `${fmtNum(st.search_pipe_length_m)} m`]);
+  $("step-kpis").innerHTML = `<p class="hero ${hero.cls || ""}">${esc(hero.v)}<small>${esc(hero.u)}</small></p><p class="hero-sub">${esc(hero.sub)}</p>
+    <div class="compare">${bars}</div>
+    <dl class="facts">${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
+  const ex = demo.example_selection || {};
+  $("step-note").textContent = "Simülasyon, L-Town örnek şebekesi." +
+    (ex.share_of_pipes != null ? ` Anlatım için seçilmiş bir örnek: boruların ${frac(ex.share_of_pipes, 0)} kadarı böyle davranır.` : "");
 
   const rows = [];
   const add = (label, value) => rows.push(`<div class="row"><b>${esc(label)}</b><span>${esc(value)}</span></div>`);
@@ -820,33 +952,33 @@ function renderCusum() {
   const grid = [0, 0.5, 1];
   grid.forEach((f) => {
     const yy = Y1 - f * (Y1 - Y0);
-    svg.appendChild(svgEl("line", { x1: X0, x2: X1, y1: yy, y2: yy, stroke: "#E1E7EB", "stroke-width": 1 }));
-    const t = svgEl("text", { x: X0 - 5, y: yy + 3, "text-anchor": "end", "font-size": 12, fill: "#51636F" });
+    svg.appendChild(svgEl("line", { x1: X0, x2: X1, y1: yy, y2: yy, style: "stroke:var(--line)", "stroke-width": 1 }));
+    const t = svgEl("text", { x: X0 - 5, y: yy + 3, "text-anchor": "end", "font-size": 12, style: "fill:var(--ink-2)" });
     t.textContent = fmtNum(yMin + f * (yMax - yMin));
     svg.appendChild(t);
   });
   if (thr != null && Number.isFinite(thr)) {
     const ty = my(thr);
-    svg.appendChild(svgEl("line", { x1: X0, x2: X1, y1: ty, y2: ty, stroke: "#D0342C", "stroke-width": 1.4, "stroke-dasharray": "5 4" }));
-    const t = svgEl("text", { x: X1, y: ty - 4, "text-anchor": "end", "font-size": 12, fill: "#D0342C", "font-weight": 600 });
+    svg.appendChild(svgEl("line", { x1: X0, x2: X1, y1: ty, y2: ty, style: "stroke:var(--leak)", "stroke-width": 1.4, "stroke-dasharray": "5 4" }));
+    const t = svgEl("text", { x: X1, y: ty - 4, "text-anchor": "end", "font-size": 12, style: "fill:var(--leak)", "font-weight": 600 });
     t.textContent = "alarm eşiği";
     svg.appendChild(t);
   }
   const startAt = state.demo.leak && state.demo.leak.start;
   const si = startAt && Array.isArray(cs.timestamps) ? cs.timestamps.findIndex((x) => x >= startAt) : -1;
   if (si > 0) {
-    svg.appendChild(svgEl("line", { x1: mx(si), x2: mx(si), y1: Y0, y2: Y1, stroke: "#51636F", "stroke-width": 1, "stroke-dasharray": "2 4" }));
-    const t = svgEl("text", { x: mx(si) + 6, y: Y0 + 11, "font-size": 12, fill: "#51636F" });
+    svg.appendChild(svgEl("line", { x1: mx(si), x2: mx(si), y1: Y0, y2: Y1, style: "stroke:var(--ink-2)", "stroke-width": 1, "stroke-dasharray": "2 4" }));
+    const t = svgEl("text", { x: mx(si) + 6, y: Y0 + 11, "font-size": 12, style: "fill:var(--ink-2)" });
     t.textContent = "sızıntı başlıyor";
     svg.appendChild(t);
   }
   const pts = xs.map((i, k) => `${mx(i).toFixed(1)},${my(ys[k]).toFixed(1)}`).join(" ");
-  svg.appendChild(svgEl("polyline", { points: pts, fill: "none", stroke: "#1580C4", "stroke-width": 2.4, "stroke-linejoin": "round" }));
+  svg.appendChild(svgEl("polyline", { points: pts, fill: "none", style: "stroke:var(--accent)", "stroke-width": 2.4, "stroke-linejoin": "round" }));
   const ts = Array.isArray(cs.timestamps) ? cs.timestamps : [];
-  const xl1 = svgEl("text", { x: X0, y: 181, "font-size": 12, fill: "#51636F" });
+  const xl1 = svgEl("text", { x: X0, y: 181, "font-size": 12, style: "fill:var(--ink-2)" });
   xl1.textContent = ts.length ? dtLabel(ts[0]).slice(0, 5) : "başlangıç";
   svg.appendChild(xl1);
-  const xl2 = svgEl("text", { x: X1, y: 181, "text-anchor": "end", "font-size": 12, fill: "#51636F" });
+  const xl2 = svgEl("text", { x: X1, y: 181, "text-anchor": "end", "font-size": 12, style: "fill:var(--ink-2)" });
   xl2.textContent = ts.length ? dtLabel(ts[ts.length - 1]).slice(0, 5) : "son";
   svg.appendChild(xl2);
   $("cusum-label").textContent = `${cs.sensor_id || "—"} ölçeri, günlük birikimli sapma (CUSUM)` + (thr != null ? `, eşik ${fmtNum(thr)}` : "");
@@ -913,7 +1045,7 @@ function renderBenchmark() {
   const b = state.bench;
   const wrap = $("bench-wrap");
   if (!b || !Array.isArray(b.rows)) { wrap.innerHTML = '<div class="placeholder">Benchmark verisi yok.</div>'; return; }
-  const cols = ["Takım", "Sızıntılar", "Yakalanan", "Yanlış alarm", "Ortanca gecikme", "Skor", "Ayarlanmış hidrolik model"];
+  const cols = ["Takım", "Sızıntılar", "Yakalanan", "Yanlış alarm", "Ortanca gecikme", "Net skor", "Ayarlanmış hidrolik model"];
   const subsets = { official_23: "Yarışmanın 23'ü", new_19: "2019'da başlayan 19" };
   const html = [];
   html.push("<table><thead><tr>" + cols.map((c, i) => `<th${i >= 2 && i <= 5 ? ' class="num"' : ""}>${esc(c)}</th>`).join("") + "</tr></thead><tbody>");
@@ -925,7 +1057,7 @@ function renderBenchmark() {
       <td>${esc(name)}</td>
       <td>${esc(subsets[r.subset] || r.subset || "—")}</td>
       <td class="num">${r.tpr == null ? "—" : `${fmtNum(Math.round(r.tpr * r.events))} / ${fmtNum(r.events)}`}</td>
-      <td class="num">${r.fp == null ? "—" : fmtNum(r.fp)}</td>
+      <td class="num">${r.fp == null ? "—" : fmtNum(r.fp)}${ours && !isIf ? "*" : ""}</td>
       <td class="num">${r.delay_h_median == null ? "—" : `${fmtNum(r.delay_h_median / 24)} gün`}</td>
       <td class="num">${fmtEuro(r.score_eur)}</td>
       <td>${r.uses_calibrated_model === true ? "Kullandı" : (r.uses_calibrated_model === false ? "Kullanmadı" : "—")}</td>
@@ -934,7 +1066,7 @@ function renderBenchmark() {
   html.push("</tbody></table>");
   wrap.innerHTML = html.join("");
   const meta = b.meta || {};
-  $("bench-footnote").textContent = "Kazanan takımlar ölçümlere göre ayarlanmış hidrolik model kullandı. Biz alarmı yalnız ölçümlerden veriyoruz, yeri bulurken ayarlanmamış hazır modeli kullanıyoruz. Gecikme, 2019'da başlayan ve yakalanan sızıntıların ortancasıdır." +
+  $("bench-footnote").textContent = "* Sistem 2019 boyunca 854 alarm verdi: 12 sızıntı, 18 yanlış alarm ve aynı olaylar için 824 tekrar. Yarışma tekrarlara ceza vermez, ama sahada azaltılmaları gerekir. Kazanan takımlar ölçümlere göre ayarlanmış hidrolik model kullandı. Biz alarmı yalnız ölçümlerden veriyoruz, yeri bulurken ayarlanmamış hazır modeli kullanıyoruz. Gecikme, 2019'da başlayan ve yakalanan sızıntıların ortancasıdır." +
     " Eğitim ve eşik ayarı yalnızca 2018 verisiyle yapıldı. 2019'a geliştirme sırasında bir ön denetimde bakıldı; eşikler bu veriye göre seçilmedi.";
   $("bench-meta").textContent = `Eşiklerin dondurulduğu sürüm: ${meta.frozen_commit || "—"}. Tek 2019 koşusu: ${dtLabel(meta.generated_at)}.`;
 }
@@ -949,16 +1081,17 @@ async function initMap() {
   try {
     state.demo = await getJSON("/api/scada/demo-steps");
     renderStepButtons();
-    renderStep(0);
+    renderDrop();
+    selectStep(0);
     renderCusum();
     renderFailure();
     renderAverage();
   } catch (err) {
     state.demo = null;
     $("step-buttons").innerHTML = "";
-    $("step-title").textContent = "Demo adımları henüz yayınlanmadı";
+    $("step-title").textContent = "Örnek sızıntı yüklenemedi";
     $("step-progress").textContent = "— / 4";
-    $("step-kpis").innerHTML = `<div class="placeholder" style="grid-column:1/-1">${esc(err.message)}<br>Harita ve 33 ölçer yüklendi; adımlar K3 demo verisi (demo_steps.json) yayınlanınca burada görünür.</div>`;
+    $("step-kpis").innerHTML = `<div class="placeholder" style="grid-column:1/-1">${esc(err.message)}</div>`;
     $("step-story").textContent = "";
     $("step-extra").innerHTML = "";
     const csvg = $("cusum-svg"); if (csvg) csvg.style.display = "none";

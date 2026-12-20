@@ -34,7 +34,7 @@ def test_static_frontend_is_served_offline():
     assert "text/html" in r.headers["content-type"]
     html = r.text
     assert "HydraMetric" in html
-    assert 'viewBox="100 50 2800 1600"' in html
+    assert 'viewBox="-200 -90 3120 1840"' in html
     assert "ltown-svg" in html
     assert "/api/scada/network" in html
     # Ekran 1 regression guards (Nazire #166): CUSUM svg, demo sensors, 300 m fields, average table, logo
@@ -45,7 +45,7 @@ def test_static_frontend_is_served_offline():
     assert 'id="avg-card"' in html and "average_over_all_pipes" in html and "renderAverage" in html
     # #171 cross-review: cusum note, HYDRA logo, ETKB 2022 CO2 factor, Incheon + KASKI DY labelling
     assert 'id="cusum-note"' in html
-    assert 'src="/assets/hydra-yatay-acik-zemin.svg"' in html
+    assert "/assets/hydra-amblem-acik-zemin.svg" in html and "/assets/hydra-amblem-koyu-zemin.svg" in html
     assert 'rel="icon"' in html and "/assets/hydra-uygulama-ikonu.svg" in html
     assert "0,474" in html and "0.474" in html
     assert "0,427" not in html and "0.427" not in html
@@ -55,7 +55,7 @@ def test_static_frontend_is_served_offline():
 
 
 def test_logo_assets_are_served():
-    for name in ("hydra-yatay-acik-zemin.svg", "hydra-uygulama-ikonu.svg"):
+    for name in ("hydra-amblem-acik-zemin.svg", "hydra-amblem-koyu-zemin.svg", "hydra-uygulama-ikonu.svg"):
         r = client.get(f"/assets/{name}")
         assert r.status_code == 200, name
         assert "image/svg+xml" in r.headers["content-type"]
