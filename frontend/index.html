@@ -531,7 +531,7 @@
         <span><svg><circle cx="9" cy="7" r="6" style="fill:none;stroke:var(--candidate);stroke-width:2;stroke-dasharray:3 2"/></svg>Aranacak 300 m</span>
         <span><svg><circle cx="9" cy="7" r="5.5" style="fill:var(--accent)"/></svg>Taşınan ölçer</span>
         <span><svg><rect x="4" y="2" width="10" height="10" style="fill:var(--ink-2)"/></svg>Su kaynağı, depo</span>
-        <span class="reach-key"><b>Ölçer alanları:</b> her boru, orada çıkan sızıntıyı en güçlü gören ölçerin renginde. Kalın: o ölçer tek başına net görüyor (doğal oynamanın 3 katından büyük). Kesikli: zayıf görüyor. Gri: hiçbir ölçer görmüyor.</span>
+        <span class="reach-key"><b>Ölçer alanları:</b> her boru, orada çıkan sızıntıyı en güçlü gören ölçerin renginde. Kalın: o ölçer tek başına net görüyor (doğal oynamanın 3 katından büyük). Kesikli: zayıf görüyor. Gri: hiçbir ölçer görmüyor. <b>Model tahmini, ölçüm değil.</b></span>
       </div>
     </div>
     <div class="live-bar">
@@ -1806,7 +1806,7 @@ function liveResult() {
       <div><dt>Toplam kaçan su</dt><dd>${fmtNum(r.rate_m3h * 24 * LIVE.repaired)} m³</dd></div>
       <div><dt>Ölçerler</dt><dd>${moved ? "taşınan 3 ölçer ilk yerinde" : "hiç taşınmadı"}</dd></div>
     </dl>
-    <p class="mini">Varsayım: ekip 1 günde bölgeyi akustik cihazla dinler, 1 günde kazıp onarır. Gerçek süre ekibe ve zemine bağlı.</p></div>`;
+    <p class="mini">Varsayım: ekip 1 günde bölgeyi akustik cihazla dinler, 1 günde kazıp onarır. Gerçek süre ekibe ve zemine bağlı. Simülasyon doğru yeri bildiği için ekip ilk doğru gösterimde yola çıkar. Sahada ekip önce yanlış bölgeyi de dinleyebilir.</p></div>`;
     $("live-why-text").innerHTML = liveWhy();
     $("live-why").hidden = false;
     return;
