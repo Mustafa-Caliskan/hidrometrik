@@ -1,0 +1,514 @@
+{
+ "meta": {
+  "schema": "placement/v1",
+  "generated_at": "2026-12-20T03:34:45",
+  "git_commit": "8da8c48",
+  "data_kind": "simulation",
+  "source": "nominal L-TOWN.inp (Zenodo 4017659) + WNTR/EPANET",
+  "stage": "osp",
+  "assumptions": [
+   "sızıntı 3/6/12 m3/sa, sabit debi (varsayım)",
+   "günlük talep oynaması: düğüm başına %10, ortak %2 (varsayım)",
+   "sınav modelleri: pürüzlülük ve talep ±%10 oynatılmış 3 model",
+   "ölçer başına günlük ortak hata 0.02 m std (varsayım), ayrıca 5 dk ölçüm gürültüsü",
+   "ölçerin yeri için sızıntısız dönemden baz değer var",
+   "4 haftalık tarama, geziciler haftada bir yer değiştirir; gezici kurulum hatası 0.05 m std (varsayım)",
+   "sızıntı taramanın ilk gününde başlar ve sürer",
+   "alarm eşiği: 4 haftada %5 yanlış alarm (nominal model)",
+   "taşıma yolu ve araç süresi hesaba katılmadı"
+  ]
+ },
+ "runs": [
+  {
+   "k": 8,
+   "mode": "fixed8",
+   "sensors": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229",
+    "n709",
+    "n175",
+    "n50"
+   ],
+   "detect_rate": 0.714,
+   "isolate_300m_rate": 0.161,
+   "detect_rate_week1": 0.448,
+   "mean_detect_week": 1.6,
+   "random_band": null,
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 3.0,
+   "mobile_bias_m": null,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0669
+  },
+  {
+   "k": 8,
+   "mode": "fixed8",
+   "sensors": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229",
+    "n709",
+    "n175",
+    "n50"
+   ],
+   "detect_rate": 0.974,
+   "isolate_300m_rate": 0.33,
+   "detect_rate_week1": 0.898,
+   "mean_detect_week": 1.11,
+   "random_band": null,
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 6.0,
+   "mobile_bias_m": null,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0669
+  },
+  {
+   "k": 8,
+   "mode": "fixed8",
+   "sensors": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229",
+    "n709",
+    "n175",
+    "n50"
+   ],
+   "detect_rate": 0.992,
+   "isolate_300m_rate": 0.429,
+   "detect_rate_week1": 0.988,
+   "mean_detect_week": 1.01,
+   "random_band": null,
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 12.0,
+   "mobile_bias_m": null,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0669
+  },
+  {
+   "k": 5,
+   "mode": "fixed5_only",
+   "sensors": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229"
+   ],
+   "detect_rate": 0.606,
+   "isolate_300m_rate": 0.119,
+   "detect_rate_week1": 0.386,
+   "mean_detect_week": 1.57,
+   "random_band": null,
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 3.0,
+   "mobile_bias_m": null,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0664
+  },
+  {
+   "k": 5,
+   "mode": "fixed5_only",
+   "sensors": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229"
+   ],
+   "detect_rate": 0.943,
+   "isolate_300m_rate": 0.235,
+   "detect_rate_week1": 0.83,
+   "mean_detect_week": 1.16,
+   "random_band": null,
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 6.0,
+   "mobile_bias_m": null,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0664
+  },
+  {
+   "k": 5,
+   "mode": "fixed5_only",
+   "sensors": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229"
+   ],
+   "detect_rate": 0.99,
+   "isolate_300m_rate": 0.291,
+   "detect_rate_week1": 0.983,
+   "mean_detect_week": 1.01,
+   "random_band": null,
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 12.0,
+   "mobile_bias_m": null,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0664
+  },
+  {
+   "k": 8,
+   "mode": "fixed5_mobile3",
+   "sensors": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229",
+    "n709",
+    "n550",
+    "n50"
+   ],
+   "detect_rate": 0.825,
+   "isolate_300m_rate": 0.211,
+   "detect_rate_week1": 0.397,
+   "mean_detect_week": 1.87,
+   "random_band": null,
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 3.0,
+   "mobile_bias_m": 0.02,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0681
+  },
+  {
+   "k": 8,
+   "mode": "fixed5_mobile3",
+   "sensors": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229",
+    "n709",
+    "n550",
+    "n50"
+   ],
+   "detect_rate": 0.986,
+   "isolate_300m_rate": 0.42,
+   "detect_rate_week1": 0.88,
+   "mean_detect_week": 1.13,
+   "random_band": null,
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 6.0,
+   "mobile_bias_m": 0.02,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0681
+  },
+  {
+   "k": 8,
+   "mode": "fixed5_mobile3",
+   "sensors": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229",
+    "n709",
+    "n550",
+    "n50"
+   ],
+   "detect_rate": 0.994,
+   "isolate_300m_rate": 0.566,
+   "detect_rate_week1": 0.987,
+   "mean_detect_week": 1.01,
+   "random_band": null,
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 12.0,
+   "mobile_bias_m": 0.02,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0681
+  },
+  {
+   "k": 8,
+   "mode": "fixed5_mobile3",
+   "sensors": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229",
+    "n50",
+    "n737",
+    "n135"
+   ],
+   "detect_rate": 0.664,
+   "isolate_300m_rate": 0.144,
+   "detect_rate_week1": 0.339,
+   "mean_detect_week": 1.84,
+   "random_band": null,
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 3.0,
+   "mobile_bias_m": 0.05,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0661
+  },
+  {
+   "k": 8,
+   "mode": "fixed5_mobile3",
+   "sensors": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229",
+    "n50",
+    "n737",
+    "n135"
+   ],
+   "detect_rate": 0.967,
+   "isolate_300m_rate": 0.31,
+   "detect_rate_week1": 0.821,
+   "mean_detect_week": 1.21,
+   "random_band": null,
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 6.0,
+   "mobile_bias_m": 0.05,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0661
+  },
+  {
+   "k": 8,
+   "mode": "fixed5_mobile3",
+   "sensors": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229",
+    "n50",
+    "n737",
+    "n135"
+   ],
+   "detect_rate": 0.991,
+   "isolate_300m_rate": 0.444,
+   "detect_rate_week1": 0.984,
+   "mean_detect_week": 1.01,
+   "random_band": null,
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 12.0,
+   "mobile_bias_m": 0.05,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0661
+  },
+  {
+   "k": 8,
+   "mode": "fixed5_mobile3",
+   "sensors": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229",
+    "n50",
+    "n404",
+    "n737"
+   ],
+   "detect_rate": 0.605,
+   "isolate_300m_rate": 0.125,
+   "detect_rate_week1": 0.343,
+   "mean_detect_week": 1.73,
+   "random_band": null,
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 3.0,
+   "mobile_bias_m": 0.1,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0625
+  },
+  {
+   "k": 8,
+   "mode": "fixed5_mobile3",
+   "sensors": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229",
+    "n50",
+    "n404",
+    "n737"
+   ],
+   "detect_rate": 0.949,
+   "isolate_300m_rate": 0.275,
+   "detect_rate_week1": 0.81,
+   "mean_detect_week": 1.22,
+   "random_band": null,
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 6.0,
+   "mobile_bias_m": 0.1,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0625
+  },
+  {
+   "k": 8,
+   "mode": "fixed5_mobile3",
+   "sensors": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229",
+    "n50",
+    "n404",
+    "n737"
+   ],
+   "detect_rate": 0.99,
+   "isolate_300m_rate": 0.373,
+   "detect_rate_week1": 0.983,
+   "mean_detect_week": 1.01,
+   "random_band": null,
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 12.0,
+   "mobile_bias_m": 0.1,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0625
+  },
+  {
+   "k": 8,
+   "mode": "random",
+   "sensors": null,
+   "detect_rate": 0.679,
+   "isolate_300m_rate": 0.107,
+   "detect_rate_week1": 0.413,
+   "mean_detect_week": 1.63,
+   "random_band": {
+    "mean": 0.679,
+    "p10": 0.61,
+    "p90": 0.734,
+    "n_runs": 50
+   },
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 3.0,
+   "mobile_bias_m": null,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0654
+  },
+  {
+   "k": 8,
+   "mode": "random",
+   "sensors": null,
+   "detect_rate": 0.954,
+   "isolate_300m_rate": 0.218,
+   "detect_rate_week1": 0.854,
+   "mean_detect_week": 1.15,
+   "random_band": {
+    "mean": 0.954,
+    "p10": 0.925,
+    "p90": 0.972,
+    "n_runs": 50
+   },
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 6.0,
+   "mobile_bias_m": null,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0654
+  },
+  {
+   "k": 8,
+   "mode": "random",
+   "sensors": null,
+   "detect_rate": 0.991,
+   "isolate_300m_rate": 0.318,
+   "detect_rate_week1": 0.984,
+   "mean_detect_week": 1.01,
+   "random_band": {
+    "mean": 0.991,
+    "p10": 0.989,
+    "p90": 0.993,
+    "n_runs": 50
+   },
+   "noise_m": 0.05,
+   "window": "daily",
+   "rate_m3h": 12.0,
+   "mobile_bias_m": null,
+   "fixed_bias_m": 0.02,
+   "false_alarm_rate_4w": 0.0654
+  }
+ ],
+ "roving": [
+  {
+   "week": 1,
+   "fixed": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229"
+   ],
+   "mobile": [
+    "n50",
+    "n737",
+    "n135"
+   ]
+  },
+  {
+   "week": 2,
+   "fixed": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229"
+   ],
+   "mobile": [
+    "n404",
+    "n725",
+    "n153"
+   ]
+  },
+  {
+   "week": 3,
+   "fixed": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229"
+   ],
+   "mobile": [
+    "n547",
+    "n259",
+    "n470"
+   ]
+  },
+  {
+   "week": 4,
+   "fixed": [
+    "n93",
+    "n734",
+    "n480",
+    "n1",
+    "n229"
+   ],
+   "mobile": [
+    "n55",
+    "n296",
+    "n187"
+   ]
+  }
+ ]
+}
