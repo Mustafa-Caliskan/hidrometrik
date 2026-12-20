@@ -97,3 +97,65 @@ def test_build_matches_contract():
     assert {"interval_min", "loss_model", "loss_rate", "packing", "tpr", "delay_h_median", "fp"} <= set(row)
     assert {r["interval_min"] for r in data["rows"]} == {5, 15, 30}
     assert {r["loss_model"] for r in data["rows"]} == {"none", "random", "burst"}
+
+
+def fake_detector(df):
+    """Stand-in for src.ml.detect: share of delivered readings as 'tpr'."""
+    return {"tpr": round(float(df.value.notna().mean()), 4), "delay_h_median": 1.0, "fp": 0}
+
+
+def write_sensors(path, year=2018):
+    ts = pd.date_range(f"{year}-01-01", periods=288, freq="5min")
+    df = pd.DataFrame({
+        "timestamp": np.tile(ts, 3),
+        "sensor_id": np.repeat(["n1", "n4", "n31"], len(ts)),
+        "kind": np.repeat(["pressure", "pressure", "flow"], len(ts)),
+        "value": 50.0,
+        "valid": 1,
+    })
+    df.loc[5, "valid"] = 0
+    df.to_csv(path, index=False)
+    return path
+
+
+def test_load_sensors_filters_kind_and_invalid(tmp_path):
+    df = L.load_sensors(write_sensors(tmp_path / "sensors_2018.csv.gz"))
+    assert set(df.sensor_id) == {"n1", "n4"}
+    assert df.value.isna().sum() == 1
+
+
+def test_load_sensors_rejects_2019(tmp_path):
+    with pytest.raises(PermissionError):
+        L.load_sensors(write_sensors(tmp_path / "sensors_2019.csv.gz", year=2019))
+
+
+def test_load_sensors_blocks_forbidden_file(tmp_path):
+    with pytest.raises(PermissionError):
+        L.load_sensors(tmp_path / "2019_Leakages.csv")
+
+
+def test_load_detector_spec():
+    f = L.load_detector("tests.test_lorawan:fake_detector")
+    assert f.__name__ == "fake_detector" and f(pd.DataFrame({"value": [1.0, None]}))["tpr"] == 0.5
+    with pytest.raises(ValueError):
+        L.load_detector("no_colon")
+
+
+def test_cli_end_to_end(tmp_path):
+    import json
+    sensors = write_sensors(tmp_path / "sensors_2018.csv.gz")
+    out = L.main(["--sensors", str(sensors), "--detector", "tests.test_lorawan:fake_detector",
+                  "--out", str(tmp_path / "lorawan.json")])
+    data = json.loads(out.read_text(encoding="utf-8"))
+    assert next(iter(data)) == "meta"
+    assert data["meta"]["stage"] == "train" and "sensors_2018.csv.gz" in data["meta"]["source"]
+    assert data["meta"]["generated_at"] and "git_commit" in data["meta"]
+    none_row = next(r for r in data["rows"] if r["loss_model"] == "none" and r["interval_min"] == 5
+                    and r["packing"] == "single")
+    assert none_row["tpr"] == pytest.approx(575 / 576, abs=1e-4)   # 2 pressure sensors, 1 invalid
+    assert all(r["fp"] == 0 for r in data["rows"])
+
+
+def test_cli_detector_requires_sensors(tmp_path):
+    with pytest.raises(SystemExit):
+        L.main(["--detector", "tests.test_lorawan:fake_detector", "--out", str(tmp_path / "x.json")])
