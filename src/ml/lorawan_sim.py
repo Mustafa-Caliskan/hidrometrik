@@ -18,13 +18,20 @@ Loss rates are assumptions, not measurements.
 """
 from __future__ import annotations
 
+import argparse
+import importlib
+import json
 import math
+import subprocess
 from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
 from typing import Callable, Iterable
 
 import numpy as np
 import pandas as pd
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
 BW_HZ = 125_000
 CODING_RATE = 1            # 4/5
 PREAMBLE_SYMBOLS = 8
@@ -203,11 +210,46 @@ def budget_table(sfs: Iterable[int] = (7, 9, 10, 12)) -> list[dict]:
     return [radio_budget(i, p, sf) for sf in sfs for i in INTERVALS_MIN for p in PACKINGS]
 
 
+def load_sensors(path: str | Path, kind: str = "pressure") -> pd.DataFrame:
+    """Read sensors_<yıl>.csv.gz (CONTRACTS.md §3.1). valid == 0 readings become NaN.
+
+    Only 2018 data is allowed here: the guard runs with stage="train".
+    """
+    from .guards import assert_allowed_path
+    path = assert_allowed_path(path, stage="train")
+    df = pd.read_csv(path, parse_dates=["timestamp"])
+    missing = {"timestamp", "sensor_id", "kind", "value", "valid"} - set(df.columns)
+    if missing:
+        raise ValueError(f"{path.name} is missing columns {sorted(missing)} (CONTRACTS.md §3.1)")
+    if df["timestamp"].dt.year.max() > 2018:
+        raise PermissionError(f"{path.name} contains data after 2018; LoRaWAN runs use 2018 only")
+    df = df[df["kind"] == kind].copy()
+    df.loc[df["valid"] == 0, "value"] = np.nan
+    return df[["timestamp", "sensor_id", "value"]]
+
+
+def load_detector(spec: str) -> Detector:
+    """'package.module:function' -> callable."""
+    module_name, _, attr = spec.partition(":")
+    if not module_name or not attr:
+        raise ValueError(f"detector must look like 'src.ml.detect:lorawan_eval', got {spec!r}")
+    return getattr(importlib.import_module(module_name), attr)
+
+
+def _git_commit() -> str | None:
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO_ROOT,
+                              capture_output=True, text=True, check=True).stdout.strip() or None
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
 def build(n_sensors: int = 33, days: int = 7, detector: Detector | None = None,
-          sensors: pd.DataFrame | None = None) -> dict:
+          sensors: pd.DataFrame | None = None, source: str | None = None) -> dict:
     """lorawan.json. Without real sensor data, delivery stats use a synthetic 5-min grid
     (values do not matter for delivery); tpr/delay/fp stay null until a detector is given."""
-    if sensors is None:
+    synthetic = sensors is None
+    if synthetic:
         ts = pd.date_range("2018-01-01", periods=days * 288, freq="5min")
         sensors = pd.DataFrame({
             "timestamp": np.tile(ts, n_sensors),
@@ -217,10 +259,13 @@ def build(n_sensors: int = 33, days: int = 7, detector: Detector | None = None,
     return {
         "meta": {
             "schema": "lorawan/v1",
+            "generated_at": datetime.now().replace(microsecond=0).isoformat(),
+            "git_commit": _git_commit(),
             "data_kind": "simulation",
-            "source": "src/ml/lorawan_sim.py; Semtech LoRa time-on-air formula; "
+            "source": ("sentetik 5 dk ızgara" if synthetic else (source or "sensör tablosu"))
+                      + "; src/ml/lorawan_sim.py; Semtech LoRa time-on-air formula; "
                       "EU868 Regional Parameters; ETSI EN 300 220",
-            "stage": None,
+            "stage": None if synthetic else "train",
             "assumptions": [
                 "kayıp oranları (0/5/10/20 %) ve patlama uzunluğu (ort. 4 paket) varsayım",
                 "51 B yük sınırı (SF10-12), %1 görev çevrimi, 13 B MAC başlığı",
@@ -234,16 +279,33 @@ def build(n_sensors: int = 33, days: int = 7, detector: Detector | None = None,
     }
 
 
-if __name__ == "__main__":
-    import json
-    from pathlib import Path
-    out = Path(__file__).resolve().parents[2] / "data" / "processed" / "lorawan.json"
-    data = build()
+def main(argv: list[str] | None = None) -> Path:
+    ap = argparse.ArgumentParser(description="Build lorawan.json (CONTRACTS.md §3.8)")
+    ap.add_argument("--sensors", help="sensors_2018.csv.gz; omit for the synthetic grid")
+    ap.add_argument("--detector", help="'module:function', e.g. src.ml.detect:lorawan_eval")
+    ap.add_argument("--out", default=str(REPO_ROOT / "data" / "processed" / "lorawan.json"))
+    args = ap.parse_args(argv)
+    if args.detector and not args.sensors:
+        ap.error("--detector needs --sensors (a detector on the synthetic grid is meaningless)")
+
+    sensors = load_sensors(args.sensors) if args.sensors else None
+    detector = load_detector(args.detector) if args.detector else None
+    data = build(sensors=sensors, detector=detector,
+                 source=Path(args.sensors).name if args.sensors else None)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
                    encoding="utf-8")
     for r in data["rows"]:
         if r["loss_rate"] in (0.0, 0.1):
-            print(r)
+            print({k: r[k] for k in ("interval_min", "loss_model", "loss_rate", "packing",
+                                     "tpr", "delay_h_median", "fp", "delivered_share")})
     bad = [b for b in data["radio_budget"] if not b["ttn_fair_use_ok"]]
     print("TTN fair-use violations:", [(b["sf"], b["interval_min"], b["packing"],
                                         b["airtime_s_per_day"]) for b in bad])
+    print(f"wrote {out}")
+    return out
+
+
+if __name__ == "__main__":
+    main()
