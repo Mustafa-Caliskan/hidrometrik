@@ -100,6 +100,25 @@ Bir satır: "Üç kişi, üç katman, tek kural: doğrulanmamış hiçbir sayı 
 - %32 → %40: **D (hesap)**, `osp_exp_b.json`; kazanç yeni yerin normal basıncının bilinmesine bağlı (5 cm hatada %40, 10 cm'de %33). Soru gelirse bunu söyle.
 - Eski "8 ölçer = %96" sayısını kullanma (gürültüsüz ön deney, §6).
 
+**Rakiplerden farkımız** (slaytta tablo; yalnız resmî sayfası açılıp doğrulanan örnekler)
+
+| Örnek | Ne yapıyor | Ön koşulu | Bizim farkımız |
+|---|---|---|---|
+| Siemens SIWA Leak Finder | SCADA'nın geçmiş debi ve basınç verisiyle eğitilen yapay zekâ ile kaçak bulur; kurum içi kurulum seçeneği var | Çalışan SCADA ve geçmiş ölçüm verisi | SCADA'sı olmayan ya da bekleyen belediye: 8 ölçerle başlar, alarmdan sonra 3'ünü taşır (300 m isabeti %32 → %40, simülasyon) |
+| TaKaDu | Bulutta olay yönetimi: kaçak, basınç ve sayaç olaylarını tek ekranda izler | DMA yapısı, GIS, yaklaşık 1 yıllık geçmiş veri, bulut | Tamamen kurum içi, internetsiz çalışır; veri dışarı çıkmaz |
+| Qatium | Şebeke dijital ikizi ve karar desteği; 16.000 aboneye kadar ücretsiz paket | Şebeke ve GIS verisi | Türkçe, Türkiye mevzuatına göre çıktı: 2028 kayıp hedefi ve su dengesi denetimi (İzmir'de 102 satırın 32'sinde denge tutmuyor) |
+| Badger Meter (Syrinix) PIPEMINDER | Hidrant üstü yüksek frekanslı basınç izleme cihazı + kendi yazılımı | Firmanın kendi donanımı | Marka bağımsız: piyasadaki herhangi bir basınç ölçerin verisini okur; Yıl 1'de donanım satmıyoruz |
+
+Söyleyeceğimiz cümle: "Bunlar SCADA'sı, GIS'i ya da bütçesi olan idareler için iyi araçlar. Biz SCADA bekleyen küçük belediyenin ilk adımıyız ve kurum içinde, Türkçe, mevzuat raporuyla çalışıyoruz." Pilot yolu: 2026 doğrudan temin sınırı (büyükşehir dışı 340.391 TL), tek yıllık.
+
+**Kaynak (rakip tablosu):**
+- SIWA Leak Finder: **D**, siemens.com/tr-tr/industries/water/non-revenue-water/ (Türkiye NRW sayfası).
+- TaKaDu ön koşulları: **D**, TaKaDu "deployment preparation" belgesi (takadu.com/wp-content/uploads/2023/04/TaKaDu-deployment-preparation.pdf); olay yönetimi: takadu.com/solution/.
+- Qatium ücretsiz paket: **D**, qatium.com/pricing/.
+- PIPEMINDER: **D**, badgermeter.com/products/pressure-and-leak-monitoring/pipeminder/.
+- Doğrulama 19.12.2026 red-team taramasında yapıldı (#46, Zeynep'teki `reports/AQUAGUARD_REDTEAM.md`). Sahneden önce linkleri bir kez daha açın.
+- **Deme:** "Rakibimiz yok", "İSKİ Siemens SCADA kullanıyor" (DY), "FIDO donanıma kilitli" (haksız; United Utilities "hardware-neutral" diyor), EcoLeaks (kaynak yok). Fiyat kıyası yapma (çoğu fiyat teklifle).
+
 ---
 
 ## Slayt 6: İş Değerlemesi
@@ -173,6 +192,7 @@ Konuşma ~260 kelime (dakikada ~130 kelimeyle ~2 dk); kalan ~1 dk ekrandaki tık
 | "Hiç hidrolik model kullanmıyor musunuz?" | Alarm için kullanmıyoruz; yer bulmak için şebekenin boru planından kurulan, ölçümlere göre ayarlanmamış bir model kullanıyoruz. Belediyenin elinde boru planı olması yeterli; kalibrasyon şart değil. | `src/ml/detect.py`, `src/ml/sensitivity.py` |
 | "2019 verisine hiç bakmadınız mı?" | Baktık: geliştirme sırasında bir ön denetimde. Eşikler bu veriye göre seçilmedi; yalnız 2018'deki 10 onarımla seçildi ve 2019 koşusundan önce commit edildi (`0457745`). Arayüzde de bu yazıyor. | Sonuçlar sayfası, kıyas tablosu notu; SOURCES_CHECK §8.2 |
 | "18 yanlış alarm çok değil mi?" | Resmî skorda 18. Ama şeffaf olalım: bir yılda toplam 854 alarm çıktı; 12'si yeni sızıntı, 18'i yanlış, 824'ü zaten yakalanmış sızıntılar için tekrar. Resmî skor tekrarları cezalandırmıyor, sahada ise ekip yükü. Aynı sızıntıya ait alarmları birleştirmek Yıl 2 işi. | `battledim_2019.json`, `alarms_eval_2019.json` |
+| "Siemens, Qatium gibi araçlar zaten var, farkınız ne?" | Onlar SCADA'sı, GIS'i ya da bulutu olan idareler için. Biz SCADA bekleyen küçük belediyede 8 ölçerle başlıyor, alarmdan sonra ölçer taşıyoruz; kurum içinde, internetsiz, Türkçe ve Bakanlık raporu formatında çalışıyoruz. Saha referansımız henüz yok; onlarınki var. | Slayt 5 rakip tablosu, SOURCES_CHECK §8.5 |
 | "Gerçek bir belediyede denendi mi?" | Hayır. Türkiye modülü gerçek açık veriyle çalışıyor; tespit ve yerleşim yarışma şebekesinde ve simülasyonda. İlk hedef saha pilotu. | — |
 | "LoRaWAN'la çalışır mı?" | Kayıpsız iletimde 30 dakikalık raporlama yeterli. Ölçerler farklı anlarda veri kaybederse yanlış alarm artıyor; kayba dayanıklı sürüm Yıl 2'de. | SOURCES_CHECK §8.3 |
 | "Ceza riski var mı?" | Yönetmelikte TL ceza yok; denetim ve 2560 sayılı Kanun'a atıf var. Biz cezayla değil, belgeli raporla satıyoruz. | SOURCES_CHECK §2 |
@@ -187,4 +207,4 @@ SOURCES_CHECK §6 ve §7'deki her şey, ayrıca:
 - TÜBİTAK destek tutarları, Teknokent istisnası (kaynak denetiminden geçmedi)
 - Burdur'un kayıp oranı tek rakam olarak
 - "Kendi sensörümüzü üreteceğiz", "2028'e kadar sensör zorunlu"
-- Rakip ürün adları ve özellikleri (Product Hunt taraması kaynak denetiminden geçmedi)
+- Slayt 5'teki doğrulanmış 4 örnek dışında rakip adı ve özelliği (Product Hunt taraması kaynak denetiminden geçmedi)
