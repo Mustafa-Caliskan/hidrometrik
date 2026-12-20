@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "schema": "report_output/v1",
+    "generated_at": "2026-12-20T04:02:47",
+    "git_commit": "0986305",
+    "data_kind": "open_data",
+    "source": "report_input.json",
+    "stage": null,
+    "assumptions": [
+      "%25 hedefi ve 2028 yılı yönetmelik hedefi olarak alındı (Z4'te doğrulanacak)",
+      "field_order örnektir (L-Town simülasyonu), İzmir ilçesine ait değildir"
+    ]
+  },
+  "text": "SU KAYBI DURUM RAPORU — Kınık (İZSU verisi), 2023\n\n1. Su dengesi\nSisteme giren su 1.264.525 m³, kayıp 704.498 m³; kayıp oranı %55,7. Kaynakta fiziki kayıp 70.297 m³, idari kayıp 1.701 m³ olarak raporlanmış; ikisinin toplamı toplam kayıpla tutmuyor (bkz. Veri kalitesi). Bir önceki yıl oran %56,5 idi.\n\n2. 2028 hedefi\nYönetmelikteki %25 hedefinin 30,7 puan üstünde. Hedefe inmek için önce fiziki kaybın yoğun olduğu bölgeler ölçülmeli ve sızıntı araması oraya yönlendirilmeli.\n\n3. Veri kalitesi\nSu dengesi tutmuyor (kayıp = fiziki + idari kayıp): fark 632.500 m³.\n\n4. Saha iş emri\nAlarm A-017: öncelikli borular p257, p261, p430; arama yarıçapı 300 m (boru ağı üzerinden).\n\nNot\nSu Verimliliği Yönetmeliği Ek-4'teki ilk Yeşil Su Verimliliği Belgesi kriteri, büyükşehir ve il belediyeleri için kayıp oranının en fazla %25 olmasıdır; bu ilçe bu kriteri karşılamıyor.\nBu rapor Bakanlığa gönderilen su kayıpları yıllık raporu ve envanter formlarının yerine geçmez; ön bilgi amaçlıdır.\nRakamlar İZSU açık verisinden otomatik alınmıştır; metindeki her sayı kaynak veriyle karşılaştırılmıştır.",
+  "generator": "template",
+  "numbers_checked": true,
+  "unverified_numbers": [],
+  "fallback_reason": null
+}
