@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "schema": "report_input/v1",
+    "generated_at": "2026-12-20T03:50:04",
+    "git_commit": "2b859c7",
+    "data_kind": "open_data",
+    "source": "turkey_izsu.json (KINIK 2023)",
+    "stage": null,
+    "assumptions": [
+      "%25 hedefi ve 2028 yılı yönetmelik hedefi olarak alındı (Z4'te doğrulanacak)",
+      "field_order örnektir (L-Town simülasyonu), İzmir ilçesine ait değildir"
+    ]
+  },
+  "municipality": "Kınık (İZSU verisi)",
+  "year": 2023,
+  "numbers": {
+    "loss_pct": 55.71,
+    "gap_to_25pct": 30.71,
+    "lost_m3": 704498,
+    "system_input_m3": 1264525,
+    "physical_m3": 70297,
+    "apparent_m3": 1701,
+    "prev_loss_pct": 56.55,
+    "balance_gaps_m3": [
+      632500.0
+    ]
+  },
+  "quality_flag": null,
+  "balance_issues": [
+    "loss=physical+apparent"
+  ],
+  "ek4_status": "DY",
+  "field_order": {
+    "alarm_id": "A-017",
+    "pipe_ids": [
+      "p257",
+      "p261",
+      "p430"
+    ],
+    "radius_m": 300
+  }
+}
