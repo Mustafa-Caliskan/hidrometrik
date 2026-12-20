@@ -237,8 +237,11 @@ def _match_columns(columns: list[Any]) -> dict[str, str]:
     return found
 
 
+_DOT_THOUSANDS_RE = re.compile(r"^\d{1,3}(?:\.\d{3})+$")
+
+
 def _to_float(value: Any) -> float | None:
-    """Tolerant number parsing (Turkish decimal comma, thousands dots); missing → None."""
+    """Tolerant number parsing: Turkish decimal comma, Turkish thousand dots ("1.200.000"), missing → None."""
     if value is None:
         return None
     if isinstance(value, (int, float)):
@@ -247,10 +250,6 @@ def _to_float(value: Any) -> float | None:
     s = str(value).strip()
     if s == "" or s.lower() in {"nan", "none", "null", "-", "na", "n/a"}:
         return None
-    try:
-        return float(s)
-    except ValueError:
-        pass
     cleaned = s.replace(" ", "").replace("\u00a0", "")
     if "," in cleaned and "." in cleaned:
         if cleaned.rfind(",") > cleaned.rfind("."):
@@ -259,6 +258,10 @@ def _to_float(value: Any) -> float | None:
             cleaned = cleaned.replace(",", "")
     elif "," in cleaned:
         cleaned = cleaned.replace(",", ".")
+    elif _DOT_THOUSANDS_RE.match(cleaned.lstrip("-")) and not cleaned.lstrip("-").startswith("0"):
+        # Turkish thousand separators ("1.200.000", "1.200" → 1200000, 1200);
+        # plain decimals such as "0.427" or "12.34" keep their dot.
+        cleaned = cleaned.replace(".", "")
     try:
         return float(cleaned)
     except ValueError:

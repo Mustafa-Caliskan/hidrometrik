@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/assets/hydra-uygulama-ikonu.svg">
 <title>HidroMetrik — Yeşil Rota · SKA 11</title>
 <style>
   :root {
@@ -39,15 +40,18 @@
     box-shadow: 0 2px 12px rgba(2, 12, 27, .35);
     position: sticky; top: 0; z-index: 20;
   }
-  .brand { display: flex; align-items: center; gap: 10px; min-width: 250px; }
-  .brand .logo {
-    width: 38px; height: 38px; border-radius: 10px;
-    display: grid; place-items: center;
-    background: linear-gradient(140deg, #14b8a6, #0ea5e9);
-    color: #fff; font-size: 20px; font-weight: 700;
+  .brand { display: flex; align-items: center; gap: 14px; min-width: 300px; }
+  .brand-logo { height: 54px; width: auto; display: block; flex: none; }
+  #izsu-meta, #iski-meta, #bench-meta, #avg-meta { white-space: normal; overflow-wrap: anywhere; text-align: left; }
+  .brand-sub {
+    margin: 0; font-size: 11.5px; opacity: .84; line-height: 1.35;
+    border-left: 1px solid rgba(255,255,255,.22); padding-left: 12px;
   }
-  .brand h1 { margin: 0; font-size: 19px; letter-spacing: .2px; }
-  .brand p { margin: 0; font-size: 11.5px; opacity: .82; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  @media (max-width: 860px) { .brand-sub { display: none; } }
   .tabs { display: flex; gap: 8px; margin-left: 6px; flex-wrap: wrap; }
   .tab {
     border: 1px solid rgba(255,255,255,.22);
@@ -114,6 +118,8 @@
   #ltown-svg .node.tank { fill: #6d28d9; stroke: #fff; stroke-width: 3; }
   #ltown-svg .sensor { fill: #0ea5e9; stroke: #ffffff; stroke-width: 4; }
   #ltown-svg .sensor.on { fill: #f59e0b; stroke: #ffffff; stroke-width: 5; }
+  #ltown-svg .demo-sensor { fill: #f59e0b; stroke: #ffffff; stroke-width: 5; }
+  #ltown-svg .demo-sensor.moved { fill: #7c3aed; }
   #ltown-svg .valve { fill: #0f766e; stroke: #fff; stroke-width: 2; }
   #ltown-svg .pump { fill: #be123c; stroke: #fff; stroke-width: 2; }
   #ltown-svg .search-zone { fill: rgba(245, 158, 11, .15); stroke: #b45309; stroke-width: 8; stroke-dasharray: 34 22; display: none; }
@@ -189,11 +195,9 @@
 
 <header class="topbar">
   <div class="brand">
-    <div class="logo">◈</div>
-    <div>
-      <h1>HidroMetrik</h1>
-      <p>Yeşil Rota · BM SKA 11 · on-prem, salt-okur karar destek</p>
-    </div>
+    <img class="brand-logo" src="/assets/hydra-yatay-koyu-zemin.svg" alt="HYDRA — HidroMetrik" height="54" width="77">
+    <h1 class="sr-only">HidroMetrik</h1>
+    <p class="brand-sub">Yeşil Rota · BM SKA 11<br>on-prem, salt-okur karar destek</p>
   </div>
   <nav class="tabs">
     <button class="tab active" id="tab-map" data-screen="map">1 · L-Town Haritası <small>Simülasyon</small></button>
@@ -225,6 +229,7 @@
             <span><i style="background:#6d28d9"></i>depo (T1)</span>
             <span><i style="background:#0ea5e9"></i>basınç ölçeri (33)</span>
             <span><i style="background:#f59e0b"></i>bu adımdaki ölçerler</span>
+            <span><i style="background:#7c3aed"></i>bu adımda taşınan ölçer</span>
             <span><span class="l-line" style="background:#dc2626"></span>sızıntı borusu</span>
             <span><span class="l-line" style="background:#ea580c"></span>en olası 3 boru</span>
             <span><i style="border:2px dashed #b45309;background:rgba(245,158,11,.18)"></i>300 m arama bölgesi (x_topo)</span>
@@ -251,7 +256,11 @@
             <span class="spacer"></span>
             <span class="tag" id="cusum-label">—</span>
           </div>
-          <div id="cusum-wrap"><div class="placeholder">CUSUM serisi yükleniyor…</div></div>
+          <div id="cusum-wrap">
+            <svg id="cusum-svg" viewBox="0 0 620 190" role="img" aria-label="CUSUM grafiği"></svg>
+            <div id="cusum-empty" class="placeholder" style="display:none">CUSUM serisi bu demoda yok.</div>
+          </div>
+          <p class="note" id="cusum-note" style="display:none"></p>
         </div>
 
         <div class="card" id="failure-card" style="display:none">
@@ -259,6 +268,17 @@
           <div id="failure-body"></div>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;display:none" id="avg-card">
+      <div class="card-head">
+        <h2>Tüm borularda ortalama — 4 hafta, 6 m³/sa</h2>
+        <span class="tag sim">Simülasyon · average_over_all_pipes</span>
+        <span class="spacer"></span>
+        <span class="tag info" id="avg-meta"></span>
+      </div>
+      <div class="table-wrap" id="avg-wrap"></div>
+      <p class="note" id="avg-note"></p>
     </div>
 
     <div class="card" style="margin-top:14px">
@@ -315,8 +335,8 @@
             <div class="row">
               <div class="slider-row">
                 <label for="tl-slider">Su değeri (TL/m³)</label>
-                <input id="tl-num" type="number" step="0.5" min="0" max="200" value="26.9">
-                <input id="tl-slider" type="range" min="5" max="60" step="0.5" value="26.9">
+                <input id="tl-num" type="number" step="0.1" min="0" max="200" value="26.9">
+                <input id="tl-slider" type="range" min="5" max="60" step="0.1" value="26.9">
                 <span class="mini" id="tl-tag"></span>
               </div>
             </div>
@@ -324,8 +344,9 @@
           <div class="kpi-grid" style="margin-top:10px" id="impact-kpis"></div>
           <p class="note">
             Kurtarılacak su = sistem girişi × (kayıp % − 25)/100 · Enerji = su × kWh/m³ ·
-            CO₂ = enerji × 0,427 t/MWh (ETKB 2024) · Değer = su × su değeri.
-            Varsayılan kWh/m³ 0,46 (Min et al. 2024, doi:10.3390/w16172473); su değeri KASKİ 2024 örneği ~26,9 TL/m³.
+            CO₂ = enerji × 0,474 tCO2/MWh (ETKB 2022, dağıtım hattından bağlı tüketim noktası) · Değer = su × su değeri.
+            Varsayılan kWh/m³ 0,46: İncheon (Kore) örneği, yalnız içme suyu (Min et al. 2024, doi:10.3390/w16172473);
+            su değeri 26,9 TL/m³: KASKİ 2024 örneği, <b>DY — doğrulanamadı</b>.
             Bu bir üst-sınır potansiyeldir; sahada ölçülecek.
           </p>
         </div>
@@ -478,6 +499,7 @@ function renderNetwork(graph) {
   svg.innerHTML = "";
   const pos = {};
   graph.nodes.forEach((n) => { pos[n.id] = n; });
+  state.nodePos = pos;
 
   const gPipes = svgEl("g", { id: "pipes-layer" });
   graph.pipes.forEach((p) => {
@@ -548,6 +570,10 @@ function renderNetwork(graph) {
   });
   svg.appendChild(gSensors);
 
+  // step sensors (may include non-official meter positions): drawn on top from node coordinates
+  state.demoSensorLayer = svgEl("g", { id: "demo-sensors-layer" });
+  svg.appendChild(state.demoSensorLayer);
+
   $("graph-meta").textContent =
     `${graph.nodes.length} düğüm · ${graph.pipes.length} boru · ${graph.sensors.length} ölçer · ${(graph.valves || []).length} PRV · ${(graph.pumps || []).length} pompa`;
 }
@@ -555,6 +581,7 @@ function renderNetwork(graph) {
 function clearStepHighlight() {
   Object.values(state.pipeEls).forEach((l) => l.setAttribute("class", "pipe"));
   Object.values(state.sensorEls).forEach((c) => { c.setAttribute("class", "sensor"); c.setAttribute("r", "11"); });
+  if (state.demoSensorLayer) state.demoSensorLayer.innerHTML = "";
   if (state.searchZone) state.searchZone.setAttribute("class", "search-zone");
 }
 
@@ -601,6 +628,25 @@ function selectStep(i) {
   renderStep(i);
 }
 
+function drawStepSensors(st) {
+  if (!state.demoSensorLayer || !state.nodePos) return;
+  state.demoSensorLayer.innerHTML = "";
+  const movedTo = new Set(Array.isArray(st.moved_to) ? st.moved_to : []);
+  (st.sensors || []).forEach((sid) => {
+    const n = state.nodePos[sid];
+    if (!n) return;
+    const c = svgEl("circle", {
+      cx: n.x, cy: n.y, r: 18,
+      class: "demo-sensor" + (movedTo.has(sid) ? " moved" : ""),
+      "data-step-sensor": sid,
+    });
+    const t = svgEl("title");
+    t.textContent = `bu adımdaki ölçer ${sid}` + (movedTo.has(sid) ? " (taşındı)" : "");
+    c.appendChild(t);
+    state.demoSensorLayer.appendChild(c);
+  });
+}
+
 function renderStep(i) {
   const demo = state.demo;
   const steps = (demo && demo.steps) || [];
@@ -629,22 +675,32 @@ function renderStep(i) {
       state.searchZone.setAttribute("class", "search-zone visible");
     }
   }
-  // active sensors (amber)
-  (st.sensors || []).forEach((sid) => {
-    const c = state.sensorEls[sid];
-    if (c) { c.setAttribute("class", "sensor on"); c.setAttribute("r", "19"); }
-  });
+  // active sensors (amber): ALL nodes listed in st.sensors, drawn from node coordinates
+  drawStepSensors(st);
 
   // 4 headline numbers — read directly from demo_steps.json
   const sensorCount = Array.isArray(st.sensors) ? st.sensors.length : null;
   let detectedTxt = "—";
-  if (st.detected === true) detectedTxt = "Evet";
-  else if (st.detected === false) detectedTxt = "Hayır";
+  let detectedSub = "senaryo";
+  if (st.detected === true) {
+    detectedTxt = "Evet";
+    if (st.hit_300m === true) {
+      detectedSub = st.distance_to_leak_m != null ? `300 m içinde · ${fmtNum(st.distance_to_leak_m)} m` : "300 m içinde";
+    } else if (st.hit_300m === false) {
+      detectedSub = st.distance_to_leak_m != null ? `300 m dışında · ${fmtNum(st.distance_to_leak_m)} m` : "300 m dışında";
+    } else {
+      detectedSub = "tespit edildi";
+    }
+  } else if (st.detected === false) {
+    detectedTxt = "Hayır";
+    detectedSub = "bu yerleşimle değil";
+  }
+  const lostSub = st.locate_delay_h != null ? "tespit + konum gecikmesiyle" : "tespit gecikmesiyle";
   const kpis = [
     { label: "Ölçer sayısı", val: sensorCount == null ? "—" : String(sensorCount), sub: sensorCount === 0 ? "henüz kurulmadı" : "basınç ölçeri" },
-    { label: "Yakalanan sızıntı", val: detectedTxt, sub: st.detected === true ? "300 m içinde" : (st.detected === false ? "bu yerleşimle değil" : "senaryo") },
+    { label: "Yakalanan sızıntı", val: detectedTxt, sub: detectedSub },
     { label: "Arama alanı", val: st.search_area_m == null ? "—" : `${fmtNum(st.search_area_m)} m`, sub: "topolojik yarıçap (x_topo)" },
-    { label: "Kaybolan su", val: st.lost_m3 == null ? "—" : `${fmtNum(st.lost_m3)} m³`, sub: "tespit gecikmesiyle" },
+    { label: "Kaybolan su", val: st.lost_m3 == null ? "—" : `${fmtNum(st.lost_m3)} m³`, sub: lostSub },
   ];
   $("step-kpis").innerHTML = kpis.map((k) => `
     <div class="kpi"><div class="k-label">${esc(k.label)}</div>
@@ -661,15 +717,33 @@ function renderStep(i) {
   if (st.detect_delay_h != null) {
     rows.push(`<div class="row"><b>Tespit gecikmesi:</b> ${fmtNum(st.detect_delay_h, 1)} saat</div>`);
   }
+  if (st.locate_delay_h != null) {
+    const tot = (st.detect_delay_h != null ? Number(st.detect_delay_h) : 0) + Number(st.locate_delay_h);
+    const weekTxt = st.week != null ? ` · ${st.week}. hafta` : "";
+    const totTxt = st.detect_delay_h != null ? ` · toplam ${fmtNum(tot, 0)} sa (${fmtNum(tot / 24, 1)} gün)` : "";
+    rows.push(`<div class="row"><b>Konum bulma gecikmesi:</b> ${fmtNum(st.locate_delay_h, 0)} saat (${fmtNum(Number(st.locate_delay_h) / 24, 1)} gün)${weekTxt}${totTxt}</div>`);
+  }
+  if (st.distance_to_leak_m != null || typeof st.hit_300m === "boolean") {
+    const hitTxt = st.hit_300m === true ? "Evet" : (st.hit_300m === false ? "Hayır" : "—");
+    const distTxt = st.distance_to_leak_m != null ? ` · sızıntıya topolojik uzaklık ${fmtNum(st.distance_to_leak_m)} m` : "";
+    rows.push(`<div class="row"><b>300 m isabeti:</b> ${hitTxt}${distTxt}</div>`);
+  }
+  if (Array.isArray(st.moved_from) && Array.isArray(st.moved_to) && st.moved_from.length) {
+    rows.push(`<div class="row"><b>Taşınan ölçerler:</b> ${st.moved_from.map(esc).join(", ")} → ${st.moved_to.map(esc).join(", ")}</div>`);
+  }
+  if (st.search_pipe_length_m != null) {
+    const np = Array.isArray(st.suspect_pipes) ? st.suspect_pipes.length : null;
+    rows.push(`<div class="row"><b>Aranacak hat:</b> ${fmtNum(st.search_pipe_length_m)} m${np != null ? ` · ${np} boru adayı` : ""} <span class="muted">(300 m arama bölgesi)</span></div>`);
+  }
   if (loc && Array.isArray(loc.pipe_ids)) {
     rows.push(`<div class="row"><b>En olası 3 boru:</b> ${loc.pipe_ids.map(esc).join(" · ")} &nbsp;<span class="muted">(${fmtNum(loc.radius_m || 300)} m topolojik arama bölgesi)</span></div>`);
   }
   if (st.pressure_drop_m && typeof st.pressure_drop_m === "object") {
     const drops = Object.entries(st.pressure_drop_m)
       .filter(([, v]) => typeof v === "number" && Math.abs(v) > 1e-9)
-      .sort((a, b) => a[1] - b[1]).slice(0, 3);
+      .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3);
     if (drops.length) {
-      rows.push(`<div class="row"><b>En çok basınç düşen düğümler:</b> ${drops.map(([n, v]) => `${esc(n)} (${fmtNum(v, 3)} m)`).join(" · ")}</div>`);
+      rows.push(`<div class="row"><b>En çok basınç düşen düğümler:</b> ${drops.map(([n, v]) => `${esc(n)} (−${fmtNum(Math.abs(v), 3)} m)`).join(" · ")}</div>`);
     }
   }
   if (Array.isArray(st.sensors) && st.sensors.length) {
@@ -683,13 +757,22 @@ function renderStep(i) {
 }
 
 function renderCusum() {
-  const wrap = $("cusum-wrap");
+  const csvg = $("cusum-svg");
+  const cempty = $("cusum-empty");
+  const cnote = $("cusum-note");
   const cs = state.demo && state.demo.cusum_series;
+  if (cnote) {
+    if (cs && cs.note) { cnote.style.display = "block"; cnote.textContent = "Not: " + cs.note; }
+    else { cnote.style.display = "none"; cnote.textContent = ""; }
+  }
   if (!cs || !Array.isArray(cs.values) || !cs.values.length) {
-    wrap.innerHTML = '<div class="placeholder">CUSUM serisi bu demoda yok.</div>';
+    if (csvg) csvg.style.display = "none";
+    if (cempty) { cempty.style.display = "block"; cempty.textContent = "CUSUM serisi bu demoda yok."; }
     $("cusum-label").textContent = "—";
     return;
   }
+  if (csvg) csvg.style.display = "block";
+  if (cempty) cempty.style.display = "none";
   const vals = cs.values.map(Number);
   const n = vals.length;
   const stride = Math.max(1, Math.ceil(n / 420));
@@ -709,7 +792,7 @@ function renderCusum() {
   const X0 = 42, X1 = 606, Y0 = 12, Y1 = 158;
   const mx = (i) => X0 + (i / Math.max(1, n - 1)) * (X1 - X0);
   const my = (v) => Y1 - ((v - yMin) / (yMax - yMin)) * (Y1 - Y0);
-  const svg = $("cusum-svg");
+  const svg = csvg;
   svg.innerHTML = "";
   svg.setAttribute("viewBox", "0 0 620 190");
   const grid = [0, 0.25, 0.5, 0.75, 1];
@@ -748,6 +831,62 @@ function renderFailure() {
   if (typeof fe.share_of_pipes === "number") extra += ` · boruların ${frac(fe.share_of_pipes)}'i`;
   $("failure-body").innerHTML =
     `<div class="row"><b>${esc(fe.pipe_id || "—")}</b> — ${esc(fe.why || "bu yerleşimle yakalanamadı")}${esc(extra)}</div>`;
+}
+
+const MODE_LABELS = {
+  fixed8: "8 sabit",
+  fixed5_only: "5 sabit",
+  fixed5_mobile3: "5 sabit + 3 gezici (tarama)",
+  follow_up_mobile3: "Alarm sonrası 3 ölçer taşıma",
+  random: "8 rastgele",
+};
+
+function renderAverage() {
+  const card = $("avg-card");
+  if (!card) return;
+  const d = state.demo;
+  const rows = d && Array.isArray(d.average_over_all_pipes) ? d.average_over_all_pipes : [];
+  if (!rows.length) { card.style.display = "none"; return; }
+  card.style.display = "block";
+  const head = [
+    "Mod", "Hız (m³/sa)", "Taşıma hatası (m)", "Yakalama", "300 m isabet",
+    "Alarm anı 300 m", "İlk taşıma sonrası 300 m", "Sabit kalsa 300 m",
+    "Ort. tespit haftası", "Hareket / alarm",
+  ];
+  const body = rows.map((r) => {
+    const hl = r.mode === "follow_up_mobile3" ? ' class="hl"' : "";
+    const rate = r.rate_m3h != null ? r.rate_m3h : 6.0; // base rows: 4-week 6 m3/h scenario
+    const bias = r.mobile_bias_m != null ? fmtNum(r.mobile_bias_m, 2) : "—";
+    const atAlarm = r.isolate_300m_at_alarm != null ? frac(r.isolate_300m_at_alarm) : "—";
+    const after = r.isolate_300m_after_first_move != null ? frac(r.isolate_300m_after_first_move) : "—";
+    const stay = r.isolate_300m_stay != null ? frac(r.isolate_300m_stay) : "—";
+    const week = r.mean_detect_week != null ? fmtNum(r.mean_detect_week, 2) : "—";
+    const moves = r.moves_per_alarm != null ? fmtNum(r.moves_per_alarm, 1) : "—";
+    return `<tr${hl}>
+      <td><b>${esc(MODE_LABELS[r.mode] || r.mode)}</b> <span class="muted mini">${esc(r.mode)}</span></td>
+      <td class="num">${fmtNum(rate, 1)}</td>
+      <td class="num">${bias}</td>
+      <td class="num">${frac(r.detect_rate)}</td>
+      <td class="num"><b>${frac(r.isolate_300m_rate)}</b></td>
+      <td class="num">${atAlarm}</td>
+      <td class="num">${after}</td>
+      <td class="num">${stay}</td>
+      <td class="num">${week}</td>
+      <td class="num">${moves}</td>
+    </tr>`;
+  }).join("");
+  const th = head.map((h, i) => `<th${i >= 1 ? ' class="num"' : ""}>${esc(h)}</th>`).join("");
+  $("avg-wrap").innerHTML = `<table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table>`;
+  $("avg-meta").textContent = `${rows.length} satır · örnek boru ${d.leak && d.leak.pipe_id ? d.leak.pipe_id : "—"}`;
+  const notes = [
+    "Yakalama = 8 ölçerle tespit oranı; 300 m isabet = tespit edilenlerde topolojik 300 m içinde kalma (4 hafta, 6 m³/sa). Hız alanı olmayan satırlar 6 m³/sa senaryosudur; yeşil satırlar alarm sonrası 3 gezici ölçer taşıma kuralıdır.",
+  ];
+  const ex = d.example_selection || null;
+  if (ex) {
+    const rep = ex.representative === false ? " (temsili değil; açıklayıcı örnek)" : "";
+    notes.push(`Seçilen örnek ${d.leak && d.leak.pipe_id ? d.leak.pipe_id : "—"}: boruların ~${frac(ex.share_of_pipes)}'i böyle — ${ex.rule}${rep}.`);
+  }
+  $("avg-note").textContent = notes.join(" ");
 }
 
 function renderBenchmark() {
@@ -792,6 +931,7 @@ async function initMap() {
     renderStep(0);
     renderCusum();
     renderFailure();
+    renderAverage();
   } catch (err) {
     state.demo = null;
     $("step-buttons").innerHTML = "";
@@ -799,8 +939,11 @@ async function initMap() {
     $("step-progress").textContent = "— / 4";
     $("step-kpis").innerHTML = `<div class="placeholder" style="grid-column:1/-1">${esc(err.message)}<br>Harita ve 33 ölçer yüklendi; adımlar K3 demo verisi (demo_steps.json) yayınlanınca burada görünür.</div>`;
     $("step-extra").innerHTML = "";
-    $("cusum-wrap").innerHTML = '<div class="placeholder">CUSUM serisi için demo verisi bekleniyor.</div>';
+    const csvg = $("cusum-svg"); if (csvg) csvg.style.display = "none";
+    const cemp = $("cusum-empty"); if (cemp) { cemp.style.display = "block"; cemp.textContent = "CUSUM serisi için demo verisi bekleniyor."; }
+    const cnote = $("cusum-note"); if (cnote) cnote.style.display = "none";
     $("cusum-label").textContent = "—";
+    const avgCard = $("avg-card"); if (avgCard) avgCard.style.display = "none";
   }
   try {
     state.bench = await getJSON("/api/scada/benchmark");
@@ -847,9 +990,10 @@ function renderIzu() {
     renderIzuTable();
     renderImpact();
   };
-  $("izsu-meta").textContent = data.meta ? `${data.meta.source || ""}`.slice(0, 70) : "";
+  $("izsu-meta").textContent = data.meta ? [data.meta.schema, data.meta.source].filter(Boolean).join(" · ") : "";
   renderIzuTable();
   renderReportControls();
+  renderImpact();
 }
 
 function renderIzuTable() {
@@ -928,8 +1072,8 @@ function renderImpact() {
   const tl = Number($("tl-slider").value);
   $("kwh-num").value = kwh.toFixed(2);
   $("tl-num").value = tl.toFixed(1);
-  $("kwh-tag").textContent = "varsayım · Min et al. 2024";
-  $("tl-tag").textContent = "varsayım · KASKİ 2024 örneği";
+  $("kwh-tag").textContent = "varsayım · 0,46 İncheon (Kore) örneği (Min et al. 2024)";
+  $("tl-tag").textContent = "varsayım · DY — KASKİ 2024 örneği doğrulanamadı";
   if (!row) {
     $("impact-target").textContent = "Bir ilçe satırı seçin.";
     $("impact-kpis").innerHTML = "";
@@ -940,7 +1084,7 @@ function renderImpact() {
   const over = gap != null && gap > 0 && sysIn != null;
   const volume = over ? sysIn * gap / 100 : 0;
   const energy = volume * kwh;
-  const co2 = energy / 1000 * 0.427; // tCO2e (0.427 tCO2/MWh, ETKB 2024)
+  const co2 = energy / 1000 * 0.474; // tCO2e (0.474 tCO2/MWh, ETKB 2022 — dağıtım hattından bağlı tüketim noktası)
   const value = volume * tl;
   $("impact-target").innerHTML = over
     ? `<b>${esc(row.district)} (${state.izsuYear})</b>: kayıp ${pctNum(row.loss_pct, 1)}, hedefin <b class="bad">+${fmtNum(gap, 1)} puan</b> üstünde. Sistem girişi ${fmtNum(sysIn)} m³.`
@@ -948,7 +1092,7 @@ function renderImpact() {
   $("impact-kpis").innerHTML = [
     { l: "Kurtarılacak su (m³)", v: fmtNum(volume), s: over ? "hedefe ≤ %25" : "hedef içinde" },
     { l: "Enerji (kWh)", v: fmtNum(energy), s: `× ${fmtNum(kwh, 2)} kWh/m³` },
-    { l: "CO₂ (t)", v: fmtNum(co2, 1), s: "× 0,427 t/MWh" },
+    { l: "CO₂ (t)", v: fmtNum(co2, 1), s: "× 0,474 tCO2/MWh (ETKB 2022)" },
     { l: "Ekonomik değer (TL)", v: fmtNum(value), s: `× ${fmtNum(tl, 1)} TL/m³` },
   ].map((k) => `<div class="kpi"><div class="k-label">${esc(k.l)}</div>
       <div class="k-val">${esc(k.v)}</div><div class="k-sub">${esc(k.s)}</div></div>`).join("");
@@ -998,7 +1142,7 @@ async function runReport() {
 function renderIski() {
   const data = state.iski;
   const m = data.metrics || {};
-  $("iski-meta").textContent = data.meta ? `${data.meta.schema || ""} · ${data.meta.source || ""}`.slice(0, 80) : "";
+  $("iski-meta").textContent = data.meta ? [data.meta.schema, data.meta.source].filter(Boolean).join(" · ") : "";
   const rows = (data.mahalleler || []).slice().sort((a, b) => (b.faults_per_1000_buildings || 0) - (a.faults_per_1000_buildings || 0)).slice(0, 12);
   const head = `<thead><tr><th>Mahalle</th><th>İlçe</th><th class="num">Bina</th><th class="num">Arıza</th>
     <th class="num">Arıza / 1.000 bina</th><th class="num">Tahmin (Ridge)</th><th class="num">Geçen yılın aynısı</th>
@@ -1064,6 +1208,7 @@ getJSON("/api/health").then((h) => {
 }).catch(() => { $("status-pill").textContent = "API bağlantısı yok"; });
 
 initMap();
+initTurkey();
 </script>
 </body>
 </html>
