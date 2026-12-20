@@ -62,7 +62,7 @@ Bir satır: "Üç kişi, üç katman, tek kural: doğrulanmamış hiçbir sayı 
 
 ## Slayt 4: Fonksiyonlar
 
-**Başlık:** Üç katman, iki ekran, internet gerekmez
+**Başlık:** Üç katman, üç sayfa, internet gerekmez
 
 1. **Türkiye modülü (ölçersiz, ilk gün):**
    - İzmir'in 21 ilçesi için 2019–2023 su dengesi; 2023'te **11 ilçe %25 hedefinin üstünde** (Kınık %55,7).
@@ -71,15 +71,15 @@ Bir satır: "Üç kişi, üç katman, tek kural: doğrulanmamış hiçbir sayı 
    - Bakanlığa giden yıllık raporun taslağı tek tıkla; içindeki her sayı veriyle karşılaştırılır.
    - Belediye kendi CSV'sini yükler; dosya diske yazılmaz.
 2. **Sızıntı erken uyarı (SCADA verisi, kalibre model şart değil):** BattLeDIM 2019'da **23 sızıntının %52,2'si** (12/23), resmî skorda 18 yanlış alarm, **217.938 € resmî net skor**. Toplam **854 alarmın 824'ü** aynı sızıntı için tekrarlanan alarm: resmî skor bunları saymıyor, ama sahada ekip yükü demek.
-3. **Ölçer yerleşimi ve gezici ölçer planı:** 8 ölçerle sızıntıyı 300 m içinde bulma oranı rastgele yerleşimde **%12**, bizim yerleşimde **%19** (simülasyon).
+3. **Ölçer yerleşimi ve gezici ölçer planı:** 8 ölçerle 4 haftada sızıntıyı 300 m içinde bulma oranı rastgele yerleşimde **%22**, bizim yerleşimde **%32** (simülasyon, bütün borular).
 
-**Arayüz:** İki ekran (L-Town haritası, Türkiye 2028 uyumu); Docker ile kurum içinde, çevrimdışı; SCADA'ya salt-okur, vanaya komut gönderilmez.
+**Arayüz:** Üç sayfa (Sızıntı haritası, Sonuçlar, Türkiye 2028 uyumu); Docker ile kurum içinde, çevrimdışı; SCADA'ya salt-okur, vanaya komut gönderilmez.
 
 **Kaynak:**
 - Demo örneği (p12) anlatım için kuralla seçildi, boruların ~%6'sı böyle (`representative: false`). Konuşmada "bu örnekte" de, ortalamayı ayrıca söyle.
 - İzmir ve İSKİ sayıları: **D (hesap)**, `src/turkey/`, SOURCES_CHECK §4.
 - K2 2019: **D (hesap)**, `battledim_2019.json` ve `alarms_eval_2019.json` (854 alarm), SOURCES_CHECK §8.2; bağımsız denetimde birebir yeniden üretildi (#195). "Tasarruf" deme: 217.938 € yarışmanın resmî **net skoru**, belediyenin cebine giren para değil. "Yalnız 18 alarm" deme: 18 resmî yanlış alarm + 824 tekrar = 854 alarm.
-- Yerleşim: **D (hesap)**, `osp_exp_a.json`; simülasyon, gürültü 0,05 m + günlük kayma 0,02 m varsayım. Rastgele 100 koşunun üst bandı %15; bizimki bandın üstünde.
+- Yerleşim: **D (hesap)**, `osp_exp_b.json` (4 hafta, 6 m³/sa, her boru tek tek); ekrandaki Sonuçlar sayfasıyla aynı sayılar. 1 günlük Deney A'daki %12 / %19'u (`osp_exp_a.json`, rastgele 100 koşunun üst bandı %15) slaytta kullanma: jüri ekrandaki %22 / %32 ile çelişki sanır. Soru gelirse: "1 günde %19, 4 haftada %32".
 
 ---
 
@@ -91,7 +91,7 @@ Bir satır: "Üç kişi, üç katman, tek kural: doğrulanmamış hiçbir sayı 
 - **Kilitli eşikle değerlendirme:** Alarm eşikleri yalnız 2018 verisiyle seçildi ve 2019 koşusundan **önce** commit edildi (`0457745`, 2019 koşusu 2 dakika sonra). 2019'un cevap dosyaları kodda yasak; okumaya çalışan kod durur.
 - **Ölçer yerleşimi 300 metreyi hedefliyor:** Yalnız "sızıntıyı duy" değil, "300 m içinde yerini ayırt et" diye seçiliyor.
 - **Alarmdan sonra ölçer taşıma:** 4 haftalık simülasyonda 300 m isabeti 8 sabit ölçerde **%32**; alarm sonrası 3 ölçeri taşıyınca **%40**.
-- **Yapay zekâ rapor yazar ama sayı uyduramaz:** Yerel model (Ollama) raporu yeniden yazar; içindeki her sayı veriyle karşılaştırılır, tutmazsa şablon kullanılır.
+- **Uydurulan sayı rapora giremez:** Raporun her sayısı veriyle karşılaştırılır. Yerel model (Ollama) denendiğinde uydurduğu sayı kontrolde yakalanır ve hazır şablona dönülür. Cümlelerin anlamını insan kontrol eder; sahnede şablon gösterilir (#205).
 
 **Kaynak:**
 - Tongji / Under Pressure: **D**, Vrachimis vd. BattLeDIM ön baskısı (Zenodo 6641304), Tablo 4. Kıyasta "kalibre model kullandılar" dipnotu **zorunlu**; "onları geçtik" deme.
@@ -149,12 +149,12 @@ Konuşma ~260 kelime (dakikada ~130 kelimeyle ~2 dk); kalan ~1 dk ekrandaki tık
 **0:20–0:45 · Sorun Burdur'da (Slayt 2)**
 "Bu haftanın Burdur'u: 450 kilometrelik şebeke için SCADA projesi beklemede. Belediye kaçağı bulmak için kendi küçük basınç ölçerlerini üretmiş. Pahalı sistem yok, kalibre edilmiş hidrolik model yok, birkaç ölçer var. HydraMetric tam bu belediye için."
 
-**0:45–1:25 · Canlı demo, Ekran 2 (Slayt 4)**
-[Türkiye sekmesi]
-"İlk gün ölçer bile gerekmiyor. İzmir'in açık verisi: 21 ilçenin 11'i hedefin üstünde, Kınık yüzde 55,7. Ama asıl bulgu şu: belediye tablosunun 102 satırının 32'sinde su dengesi tutmuyor. [Kınık'a tıkla] Hedefe inmek için yılda 388 bin metreküp. [Rapor Oluştur] Bakanlığa giden yıllık raporun taslağı tek tıkla; yapay zekâ yazsa bile her sayı veriyle karşılaştırılıyor."
+**0:45–1:25 · Canlı demo, Türkiye 2028 sayfası (Slayt 4)**
+[Türkiye 2028 sekmesi]
+"İlk gün ölçer bile gerekmiyor. İzmir'in açık verisi: 21 ilçenin 11'i hedefin üstünde, Kınık yüzde 55,7. Ama asıl bulgu şu: belediye tablosunun 102 satırının 32'sinde su dengesi tutmuyor. [Kınık'a tıkla] Hedefe inmek için yılda 388 bin metreküp. [Rapor Oluştur] Bakanlığa giden yıllık raporun taslağı tek tıkla; içindeki her sayı veriyle karşılaştırılıyor."
 
-**1:25–2:10 · Canlı demo, Ekran 1 (Slayt 4–5)**
-[L-Town sekmesi, 4 adımı sırayla]
+**1:25–2:10 · Canlı demo, Sızıntı ve Sonuçlar sayfaları (Slayt 4–5)**
+[Sızıntı sekmesi, 4 adımı sırayla; "Bütün borularda ortalama" cümlesinde Sonuçlar sekmesine geç]
 "Belediyenin 8 ölçeri var. Bu örnekte rastgele yerleşim sızıntıyı duyuyor ama ekibi 497 metre uzağa gönderiyor; bizim yerleşimimiz 314 metreye yaklaşıyor. Alarmdan sonra 3 ölçeri taşıyınca ikinci haftada sızıntı borusunun kendisini buluyoruz. Bütün borularda ortalama: 300 metre isabeti sabit 8 ölçerde yüzde 32, taşıyınca yüzde 40. Tespit modelimiz yarışma verisinde 23 sızıntının yüzde 52'sini buldu. Birinciler yüzde 57 ve 65 aldı, ama ölçümlere göre ayarlanmış modelle. Biz ayarlanmamış, boru planından kurulan modelle çalıştık; eşikleri yalnız 2018 verisiyle seçip 2019 koşusundan önce kilitledik."
 
 **2:10–2:40 · Fiyat ve değer (Slayt 3, 6)**
@@ -171,7 +171,7 @@ Konuşma ~260 kelime (dakikada ~130 kelimeyle ~2 dk); kalan ~1 dk ekrandaki tık
 |---|---|---|
 | "Kazananlardan düşük skor almışsınız." | Evet. Onlar ölçümlere göre ayarlanmış (kalibre) hidrolik model kullandı; küçük belediyede o model yok. Biz alarmı ölçümlerden, yeri ayarlanmamış boru planı modelinden bularak %52,2'ye geldik; eşikleri yalnız 2018 verisiyle seçip 2019 koşusundan önce kilitledik. | SOURCES_CHECK §5, §8.2 |
 | "Hiç hidrolik model kullanmıyor musunuz?" | Alarm için kullanmıyoruz; yer bulmak için şebekenin boru planından kurulan, ölçümlere göre ayarlanmamış bir model kullanıyoruz. Belediyenin elinde boru planı olması yeterli; kalibrasyon şart değil. | `src/ml/detect.py`, `src/ml/sensitivity.py` |
-| "2019 verisine hiç bakmadınız mı?" | Baktık: geliştirme sırasında bir ön denetimde. Eşikler bu veriye göre seçilmedi; yalnız 2018'deki 10 onarımla seçildi ve 2019 koşusundan önce commit edildi (`0457745`). Arayüzde de bu yazıyor. | Ekran 1 kıyas tablosu notu; SOURCES_CHECK §8.2 |
+| "2019 verisine hiç bakmadınız mı?" | Baktık: geliştirme sırasında bir ön denetimde. Eşikler bu veriye göre seçilmedi; yalnız 2018'deki 10 onarımla seçildi ve 2019 koşusundan önce commit edildi (`0457745`). Arayüzde de bu yazıyor. | Sonuçlar sayfası, kıyas tablosu notu; SOURCES_CHECK §8.2 |
 | "18 yanlış alarm çok değil mi?" | Resmî skorda 18. Ama şeffaf olalım: bir yılda toplam 854 alarm çıktı; 12'si yeni sızıntı, 18'i yanlış, 824'ü zaten yakalanmış sızıntılar için tekrar. Resmî skor tekrarları cezalandırmıyor, sahada ise ekip yükü. Aynı sızıntıya ait alarmları birleştirmek Yıl 2 işi. | `battledim_2019.json`, `alarms_eval_2019.json` |
 | "Gerçek bir belediyede denendi mi?" | Hayır. Türkiye modülü gerçek açık veriyle çalışıyor; tespit ve yerleşim yarışma şebekesinde ve simülasyonda. İlk hedef saha pilotu. | — |
 | "LoRaWAN'la çalışır mı?" | Kayıpsız iletimde 30 dakikalık raporlama yeterli. Ölçerler farklı anlarda veri kaybederse yanlış alarm artıyor; kayba dayanıklı sürüm Yıl 2'de. | SOURCES_CHECK §8.3 |
