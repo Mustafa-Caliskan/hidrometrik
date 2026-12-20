@@ -935,7 +935,8 @@ function renderBenchmark() {
   wrap.innerHTML = html.join("");
   const meta = b.meta || {};
   $("bench-footnote").textContent = "Kazanan takımlar ölçümlere göre ayarlanmış hidrolik model kullandı. Biz alarmı yalnız ölçümlerden veriyoruz, yeri bulurken ayarlanmamış hazır modeli kullanıyoruz. Gecikme, 2019'da başlayan ve yakalanan sızıntıların ortancasıdır." +
-    " Eğitim ve eşik ayarı yalnızca 2018 verisiyle yapıldı. 2019'a geliştirme sırasında bir ön denetimde bakıldı; eşikler bu veriye göre seçilmedi.";
+    " Eğitim ve eşik ayarı yalnızca 2018 verisiyle yapıldı. 2019'a geliştirme sırasında bir ön denetimde bakıldı; eşikler bu veriye göre seçilmedi." +
+    " 854 toplam alarmın 824'ü resmî skorda tekrar (repeat, 0 €/FP değil) sayılır; operasyonel alarm yükünü azaltmak Yıl 2 hedefidir. Skor resmî net skordur (su değeri − ekip − FP cezası).";
   $("bench-meta").textContent = `Eşiklerin dondurulduğu sürüm: ${meta.frozen_commit || "—"}. Tek 2019 koşusu: ${dtLabel(meta.generated_at)}.`;
 }
 

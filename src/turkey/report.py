@@ -242,11 +242,16 @@ def render_template(inp: dict) -> str:
 
     lines.append("Not")
     if inp.get("ek4_status") == "D":
-        met = n.get("loss_pct") is not None and n["loss_pct"] <= TARGET_LOSS_PCT
-        lines.append(f"Su Verimliliği Yönetmeliği Ek-4'teki ilk Yeşil Su Verimliliği Belgesi "
-                     f"kriteri, büyükşehir ve il belediyeleri için kayıp oranının en fazla "
-                     f"%{int(TARGET_LOSS_PCT)} olmasıdır; bu ilçe bu kriteri "
-                     f"{'karşılıyor' if met else 'karşılamıyor'}.")
+        loss = n.get("loss_pct")
+        if loss is None:
+            lines.append(f"Su Verimliliği Yönetmeliği Ek-4 ilk kriteri (büyükşehir/il idaresi "
+                         f"≤%{int(TARGET_LOSS_PCT)}) su idaresinin tamamına uygulanır, tek bir ilçeye değil; "
+                         f"bu ilçenin kayıp oranı hesaplanamadığı için hedefle karşılaştırılamadı.")
+        else:
+            cmp_txt = "üstünde" if loss > TARGET_LOSS_PCT else "içinde"
+            lines.append(f"Su Verimliliği Yönetmeliği Ek-4 ilk kriteri (büyükşehir/il idaresi "
+                         f"≤%{int(TARGET_LOSS_PCT)}) su idaresinin tamamına uygulanır, tek bir ilçeye değil; "
+                         f"bu ilçenin kayıp oranı (%{fmt_tr(loss, 1)}) büyükşehir hedefinin {cmp_txt}.")
     else:
         lines.append("Yeşil Su Verimliliği Belgesi kriterleri (Ek-4) bu rapor için "
                      "doğrulanmadı.")

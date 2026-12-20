@@ -60,7 +60,11 @@ def test_template_passes_number_check(inp):
     assert out["numbers_checked"] is True and out["unverified_numbers"] == []
     assert "%55,7" in out["text"] and "1.264.525 m³" in out["text"]
     assert "30,7 puan" in out["text"] and "p257, p261, p430" in out["text"]
-    assert "bu ilçe bu kriteri karşılamıyor" in out["text"]
+    # Ek-4 ≤%25 is a water-utility (metropolitan/province) criterion, not a single-district one
+    assert "Ek-4 ilk kriteri (büyükşehir/il idaresi ≤%25)" in out["text"]
+    assert "tek bir ilçeye değil" in out["text"]
+    assert "büyükşehir hedefinin üstünde" in out["text"]
+    assert "bu ilçe bu kriteri karşılamıyor" not in out["text"]
     assert "envanter formlarının yerine geçmez" in out["text"]
 
 
@@ -68,7 +72,9 @@ def test_template_below_target_and_quality_notes():
     data = izsu_fixture()
     below = report.generate(report.build_input(data, "ÇEŞME", 2023))
     assert "altında (5,3 puan)" in below["text"] and below["numbers_checked"]
-    assert "bu ilçe bu kriteri karşılıyor" in below["text"]
+    assert "Ek-4 ilk kriteri (büyükşehir/il idaresi ≤%25)" in below["text"]
+    assert "büyükşehir hedefinin içinde" in below["text"]
+    assert "bu ilçe bu kriteri karşılıyor" not in below["text"]
     urla = report.generate(report.build_input(data, "URLA", 2021))
     assert "birebir aynı" in urla["text"]
     assert "1.836.858 m³" in urla["text"] and "toplamı toplam kayıpla tutmuyor" in urla["text"]

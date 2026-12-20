@@ -220,6 +220,10 @@ _CSV_SYNONYMS: dict[str, set[str]] = {
     },
     "loss_m3": {"SU_KAYIPLARI", "KAYIP_M3", "KAYIPLAR", "LOSS_M3", "LOSS"},
     "revenue_m3": {"SATILAN_SU", "SATILAN_SU_MIKTARI", "REVENUE_M3", "FATURALANAN_SU", "FATURALANAN_M3"},
+    "unbilled_authorized_m3": {
+        "BEDELSIZ_SU", "BEDELSIZ_SU_MIKTARI", "FATURALANMAYAN_IZINLI_TUKETIM",
+        "UNBILLED_AUTHORIZED_M3", "UNBILLED_M3",
+    },
     "physical_m3": {"FIZIKI_KAYIP", "FIZIKI_KAYIPLAR", "FIZIKI_SU_KAYBI", "PHYSICAL_M3"},
     "apparent_m3": {"IDARI_KAYIP", "IDARI_KAYIPLAR", "IDARI_SU_KAYBI", "APPARENT_M3"},
 }
@@ -309,7 +313,7 @@ def summarize_izsu_csv(text: str, filename: str) -> dict[str, Any]:
             status_code=422,
             detail=(
                 "CSV sütunları eksik: " + ", ".join(missing)
-                + ". Beklenen: YIL, ILCE, SU_KAYIPLARI, SISTEME_GIREN_SU_MIKTARI (isteğe bağlı SATILAN_SU, FIZIKI_KAYIP, IDARI_KAYIP)."
+                + ". Beklenen: YIL, ILCE, SU_KAYIPLARI, SISTEME_GIREN_SU_MIKTARI (isteğe bağlı SATILAN_SU, BEDELSIZ_SU, FIZIKI_KAYIP, IDARI_KAYIP)."
             ),
         )
 
@@ -332,6 +336,9 @@ def summarize_izsu_csv(text: str, filename: str) -> dict[str, Any]:
                 "year": int(year),
                 "system_input_m3": sys_in,
                 "revenue_m3": _to_float(r[cols["revenue_m3"]]) if "revenue_m3" in cols else None,
+                "unbilled_authorized_m3": (
+                    _to_float(r[cols["unbilled_authorized_m3"]]) if "unbilled_authorized_m3" in cols else None
+                ),
                 "loss_m3": loss,
                 "loss_pct": loss_pct,
                 "physical_m3": _to_float(r[cols["physical_m3"]]) if "physical_m3" in cols else None,
@@ -345,6 +352,26 @@ def summarize_izsu_csv(text: str, filename: str) -> dict[str, Any]:
         raise HTTPException(status_code=422, detail="Geçerli satır bulunamadı (yıl/ilçe/debi alanlarını kontrol edin)")
 
     rows.sort(key=lambda r: (r["year"], r["district"]))
+
+    # --- data-quality flags (§3.7): identical 2019 & 2020 rows + IWA identity gaps where columns exist
+    numeric_keys = ("system_input_m3", "revenue_m3", "unbilled_authorized_m3", "loss_m3", "physical_m3", "apparent_m3")
+    by_key = {(r["district"], r["year"]): r for r in rows}
+    for (district, year), row in by_key.items():
+        if year != 2019:
+            continue
+        other = by_key.get((district, 2020))
+        if other is None:
+            continue
+        sig = tuple(row[k] for k in numeric_keys)
+        if sig == tuple(other[k] for k in numeric_keys) and any(v is not None for v in sig):
+            row["quality_flag"] = "duplicate_row_2019_2020"
+            other["quality_flag"] = "duplicate_row_2019_2020"
+    for r in rows:
+        if r["loss_m3"] is not None and r["physical_m3"] is not None and r["apparent_m3"] is not None:
+            gap_m3 = r["loss_m3"] - (r["physical_m3"] + r["apparent_m3"])
+            if abs(gap_m3) > 1.0:
+                r["balance_issues"].append({"identity": "loss=physical+apparent", "gap_m3": round(gap_m3, 2)})
+
     years = sorted({r["year"] for r in rows})
     latest = years[-1]
     totals: list[dict[str, Any]] = []
@@ -390,6 +417,10 @@ def summarize_izsu_csv(text: str, filename: str) -> dict[str, Any]:
         "summary": {
             "latest_year": latest,
             "districts_above_target": [r["district"] for r in above],
+            "duplicate_districts": sorted({
+                r["district"] for r in rows if r["quality_flag"] == "duplicate_row_2019_2020"
+            }),
+            "rows_with_balance_issues": sum(1 for r in rows if r["balance_issues"]),
             "n_rows": len(rows),
             "n_latest_year": sum(1 for r in rows if r["year"] == latest),
             "rows_with_missing_input": sum(1 for r in rows if r["loss_pct"] is None),
