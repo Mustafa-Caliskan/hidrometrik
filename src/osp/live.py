@@ -111,7 +111,9 @@ def simulate(pipe_id: str | None = None, rate_m3h: float = 6.0, layout: str = "f
            "days": HORIZON, "signal": [round(max(0.0, float(x)), 3) for x in signal],
            "detected": alarm is not None, "alarm_day": None if alarm is None else alarm + 1,
            "lost_m3": rate_m3h * 24 * (HORIZON if alarm is None else alarm + 1),
-           "reach": {"pipe_ids": pipes, **_reach(idx, len(idx), RATES.index(rate_m3h))}}
+           "reach": {"pipe_ids": pipes, **_reach(idx, len(idx), RATES.index(rate_m3h))},
+           # her borunun sizan boruya boru boyunca uzakligi (reach.pipe_ids sirasinda); vana/pompa otesi None
+           "pipe_dist_m": [round(float(x)) if np.isfinite(x) else None for x in dist[i]]}
     out.update(place(P[alarm]) if alarm is not None else {"location": None, "distance_to_leak_m": None, "hit_300m": False})
 
     out["follow_up"] = []

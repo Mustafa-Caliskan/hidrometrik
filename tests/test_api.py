@@ -33,7 +33,18 @@ def test_static_frontend_is_served_offline():
     assert r.status_code == 200
     assert "text/html" in r.headers["content-type"]
     html = r.text
-    assert "HydraMetric" in html
+    assert "HidroMetrik" in html and "HydraMetric" not in html
+    # #275: no Harita tab; the app opens on the live simulation
+    assert 'id="tab-map"' not in html and '<body data-screen="live">' in html
+    assert '<button class="tab active" id="tab-live"' in html
+    # pipe/meter info card moved onto the live map
+    assert 'id="live-card"' in html and "livePipeCard" in html and "liveMeterCard" in html
+    # meter health / LoRa link view (simulation, grounded on lorawan.json)
+    # Yonetim (admin) prototype: own network file, placement without hydraulics, said on screen
+    assert 'id="tab-admin"' in html and 'id="screen-admin"' in html and "parseInp" in html and "hidrolik hesap yok" in html
+    assert 'id="adm-sample"' in html and 'id="adm-layer"' in html and "admLogRepair" in html and 'id="adm-log"' in html
+    assert 'id="live-ops"' in html and "Taşıma ekibini gönder" in html and "Onarımı onayla ve ölçerleri geri çağır" in html and 'id="adm-ops"' in html and "Çözüldüğü tarih" in html and "Onay bekliyor" in html and "liveTrack" in html and "Saha ölçümü" in html and ">Operatör paneli<" in html
+    assert "liveHealthBox" in html and "/api/lorawan" in html and "data-down" in html and "(simülasyon)" in html
     assert 'viewBox="-200 -90 3120 1840"' in html
     assert "ltown-svg" in html
     assert "/api/scada/network" in html
@@ -45,15 +56,15 @@ def test_static_frontend_is_served_offline():
     assert 'id="avg-card"' in html and "average_over_all_pipes" in html and "renderAverage" in html
     # canli simulasyon sekmesi (#218 ucunu kullanir)
     assert 'id="screen-live"' in html and "/api/scada/simulate-leak" in html and "expected" in html
-    # #171 cross-review: cusum note, HYDRA logo, ETKB 2022 CO2 factor, Incheon + KASKI DY labelling
+    # #171 cross-review: cusum note, HYDRA logo, ETKB 2022 CO2 factor, Incheon labelling
     assert 'id="cusum-note"' in html
     assert "/assets/hydra-amblem-acik-zemin.svg" in html and "/assets/hydra-amblem-koyu-zemin.svg" in html
     assert 'rel="icon"' in html and "/assets/hydra-uygulama-ikonu.svg" in html
     assert "0,474" in html and "0.474" in html
     assert "0,427" not in html and "0.427" not in html
     assert "İncheon" in html and "ETKB 2022" in html
-    assert "DY" in html and "doğrulanamadı" in html
-    assert 'step="0.1"' in html  # 26.9 is reachable on the TL/m3 slider (box/text consistent)
+    # #272: the unverified KASKI 26.9 TL/m3 price is no longer on screen
+    assert "KASKİ" not in html and "26.9" not in html and 'id="tl-slider"' not in html
     # audit #195: repeat transparency note in the benchmark table footnote
     assert "854 toplam alarmın 824'ü resmî skorda tekrar (repeat, 0 €/FP değil) sayılır" in html
     assert "operasyonel alarm yükünü azaltmak Yıl 2 hedefidir" in html

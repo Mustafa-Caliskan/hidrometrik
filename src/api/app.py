@@ -38,7 +38,7 @@ ALLOWED_METHODS = ("cusum", "iforest", "threshold")
 TARGET_LOSS_PCT = 25.0
 
 app = FastAPI(
-    title="HydraMetric",
+    title="HidroMetrik",
     version="1.0",
     description="Yeşil Rota — SKA 11: on-prem su kaybı tespit ve 2028 uyum karar destek paneli",
 )
