@@ -1,0 +1,299 @@
+"""Tests for the FastAPI backend (``src/api/app.py``) and static frontend."""
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from src.api.app import app
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+REAL_DATA = REPO_ROOT / "data" / "processed"
+client = TestClient(app)
+
+
+# ---------------------------------------------------------------------------
+# Real data/processed endpoints (guarded conditionally for not-yet-merged files)
+# ---------------------------------------------------------------------------
+
+def test_health_returns_status_and_ollama_flag(monkeypatch):
+    monkeypatch.setenv("OLLAMA_URL", "http://127.0.0.1:9")  # closed port → fast False
+    r = client.get("/api/health")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "ok"
+    assert body["ollama"] is False
+
+
+def test_static_frontend_is_served_offline():
+    r = client.get("/")
+    assert r.status_code == 200
+    assert "text/html" in r.headers["content-type"]
+    html = r.text
+    assert "HidroMetrik" in html
+    assert 'viewBox="100 50 2800 1600"' in html
+    assert "ltown-svg" in html
+    assert "/api/scada/network" in html
+
+
+def test_network_real():
+    r = client.get("/api/scada/network")
+    assert r.status_code == 200
+    g = r.json()
+    assert list(g.keys())[0] == "meta"
+    assert len(g["nodes"]) == 785 and len(g["pipes"]) == 905 and len(g["sensors"]) == 33
+    assert {n["kind"] for n in g["nodes"]} == {"junction", "reservoir", "tank"}
+
+
+def test_benchmark_real():
+    r = client.get("/api/scada/benchmark")
+    assert r.status_code == 200
+    b = r.json()
+    assert b["meta"]["schema"] == "benchmark/v1"
+    assert b["meta"]["stage"] == "eval_2019"
+    assert b["meta"]["frozen_commit"]
+    teams = [row["team"] for row in b["rows"]]
+    assert "Tongji" in teams and "Under Pressure" in teams
+    assert any(t.startswith("HidroMetrik") for t in teams)
+    for row in b["rows"]:
+        assert "subset" in row and row["subset"] in ("official_23", "new_19")
+
+
+def test_alarms_and_locations_real():
+    r = client.get("/api/scada/alarms", params={"stage": "eval_2019"})
+    assert r.status_code == 200
+    a = r.json()
+    assert list(a.keys())[0] == "meta"
+    assert a["meta"]["schema"] == "alarm/v1"
+    assert a["meta"]["stage"] == "eval_2019"
+    assert a["meta"]["frozen_commit"]
+    assert len(a["alarms"]) > 0
+    first = a["alarms"][0]
+    assert set(first) == {"alarm_id", "start", "end", "score", "channels", "method"}
+    assert first["method"] == "cusum"
+
+    # IF baseline file (additive, method=iforest)
+    r_if = client.get("/api/scada/alarms", params={"stage": "eval_2019", "method": "iforest"})
+    assert r_if.status_code == 200
+    assert r_if.json()["meta"]["stage"] == "eval_2019"
+
+    # calibrate stage
+    r18 = client.get("/api/scada/alarms", params={"stage": "calibrate"})
+    assert r18.status_code == 200
+    assert r18.json()["meta"]["stage"] == "calibrate"
+
+    rl = client.get("/api/scada/locations", params={"stage": "eval_2019"})
+    assert rl.status_code == 200
+    loc = rl.json()["locations"][0]
+    assert set(loc) == {"alarm_id", "pipe_ids", "pipe_scores", "radius_m", "center_node"}
+    assert len(loc["pipe_ids"]) == 3 and loc["radius_m"] == 300
+
+    assert client.get("/api/scada/alarms", params={"stage": "bogus"}).status_code == 400
+    assert client.get("/api/scada/alarms", params={"stage": "eval_2019", "method": "bogus"}).status_code == 400
+    assert client.get("/api/scada/locations", params={"stage": "bogus"}).status_code == 400
+
+
+def test_turkey_endpoints_real():
+    rz = client.get("/api/turkey/izsu")
+    assert rz.status_code == 200
+    izsu = rz.json()
+    assert izsu["meta"]["schema"] == "turkey_izsu/v1"
+    assert len(izsu["districts"]) == 102
+    assert izsu["summary"]["latest_year"] == 2023
+    assert "KINIK" in izsu["summary"]["districts_above_target"]
+
+    ri = client.get("/api/turkey/iski")
+    assert ri.status_code == 200
+    iski = ri.json()
+    assert iski["meta"]["schema"] == "turkey_iski/v1"
+    assert len(iski["mahalleler"]) == 947
+    assert iski["metrics"]["r2_ridge"] > iski["metrics"]["r2_naive"]
+
+
+def test_lorawan_endpoint_real():
+    if not (REAL_DATA / "lorawan.json").exists():
+        pytest.skip("lorawan.json not present")
+    r = client.get("/api/lorawan")
+    assert r.status_code == 200
+    d = r.json()
+    assert d["meta"]["schema"] == "lorawan/v1"
+    assert len(d["rows"]) >= 1 and len(d["radio_budget"]) >= 1
+    assert {"tpr", "delay_h_median", "fp", "delivered_share"} <= set(d["rows"][0])
+
+
+# ---------------------------------------------------------------------------
+# Synthetic DATA_DIR: demo / OSP filtering / graceful 404s
+# ---------------------------------------------------------------------------
+
+@pytest.fixture
+def tmp_data(tmp_path, monkeypatch):
+    d = tmp_path / "processed"
+    d.mkdir()
+    (d / "ltown_graph.json").write_text(
+        json.dumps({"meta": {"schema": "graph/v1"}, "nodes": [], "pipes": [], "sensors": [], "valves": [], "pumps": []}),
+        encoding="utf-8",
+    )
+    (d / "demo_steps.json").write_text(
+        json.dumps(
+            {
+                "meta": {"schema": "demo/v1"},
+                "leak": {"pipe_id": "p257", "rate_m3h": 6.0, "injected": True},
+                "steps": [
+                    {"step": 1, "title": "Sızıntı başlar", "sensors": [], "detected": None, "search_area_m": None, "lost_m3": 0},
+                    {"step": 4, "title": "Gezici ölçerler", "sensors": ["n1"], "detected": True, "search_area_m": 300, "lost_m3": 54,
+                     "location": {"pipe_ids": ["p257", "p261", "p430"], "radius_m": 300}},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    runs = [
+        {"k": 8, "mode": "hybrid", "sensors": ["n1"], "detect_rate": 0.6, "isolate_300m_rate": 0.4,
+         "random_band": None, "noise_m": 0.02, "window": "daily"},
+        {"k": 8, "mode": "random", "sensors": None, "detect_rate": 0.1, "isolate_300m_rate": 0.02,
+         "random_band": {"mean": 0.1, "p10": 0.07, "p90": 0.13, "n_runs": 100}, "noise_m": 0.02, "window": "daily"},
+        {"k": 16, "mode": "hybrid", "sensors": ["n1", "n54"], "detect_rate": 0.7, "isolate_300m_rate": 0.5,
+         "random_band": None, "noise_m": 0.02, "window": "daily"},
+        {"k": 8, "mode": "hybrid", "sensors": ["n1"], "detect_rate": 0.3, "isolate_300m_rate": 0.2,
+         "random_band": None, "noise_m": 0.05, "window": "night_02_05"},
+    ]
+    (d / "osp_exp_a.json").write_text(json.dumps({"meta": {"schema": "placement/v1"}, "runs": runs}), encoding="utf-8")
+    (d / "osp_exp_b.json").write_text(
+        json.dumps({"meta": {"schema": "placement/v1"}, "runs": [{"k": 8, "mode": "fixed8"}],
+                    "roving": [{"week": 1, "fixed": ["n1"], "mobile": ["n2"]}]}),
+        encoding="utf-8",
+    )
+    if (REAL_DATA / "turkey_izsu.json").exists():
+        shutil.copy(REAL_DATA / "turkey_izsu.json", d / "turkey_izsu.json")
+    monkeypatch.setenv("DATA_DIR", str(d))
+    return d
+
+
+def test_demo_steps_and_graceful_404(tmp_data):
+    r = client.get("/api/scada/demo-steps")
+    assert r.status_code == 200
+    assert r.json()["steps"][0]["step"] == 1
+    # files that do not exist in the temp DATA_DIR → clean 404 detail
+    rb = client.get("/api/scada/benchmark")
+    assert rb.status_code == 404
+    assert "henüz üretilmedi" in rb.json()["detail"]
+    assert client.get("/api/turkey/iski").status_code == 404
+
+
+def test_osp_placement_filters(tmp_data):
+    all_runs = client.get("/api/osp/placement").json()
+    assert len(all_runs["runs"]) == 4
+    k8 = client.get("/api/osp/placement", params={"k": 8}).json()
+    assert len(k8["runs"]) == 3
+    hyb = client.get("/api/osp/placement", params={"k": 8, "mode": "hybrid"}).json()
+    assert len(hyb["runs"]) == 2  # daily/noise 0.02 and night/noise 0.05
+    hyb_day = client.get("/api/osp/placement", params={"k": 8, "mode": "hybrid", "window": "daily", "noise_m": 0.02}).json()
+    assert len(hyb_day["runs"]) == 1
+    assert hyb_day["runs"][0]["sensors"] == ["n1"]
+    rnd = client.get("/api/osp/placement", params={"k": 8, "mode": "random"}).json()
+    assert len(rnd["runs"]) == 1 and rnd["runs"][0]["random_band"]["n_runs"] == 100
+    night = client.get("/api/osp/placement", params={"window": "night_02_05"}).json()
+    assert len(night["runs"]) == 1
+    noise = client.get("/api/osp/placement", params={"noise_m": 0.05}).json()
+    assert len(noise["runs"]) == 1
+    assert client.get("/api/osp/placement", params={"k": 99}).json()["runs"] == []
+    rov = client.get("/api/osp/roving").json()
+    assert len(rov["runs"]) == 1 and len(rov["roving"]) == 1
+
+
+# ---------------------------------------------------------------------------
+# CSV upload summary (stateless)
+# ---------------------------------------------------------------------------
+
+def test_upload_csv_semicolon_turkish_decimal_and_zero_vs_missing(tmp_data):
+    csv_text = (
+        "YIL;ILCE;SU_KAYIPLARI;SISTEME_GIREN_SU_MIKTARI\n"
+        "2023;KINIK;1.500,5;2.000,0\n"
+        "2023;MENDERES;0;1.000\n"
+        "2023;EKSIK;;500\n"
+    )
+    before = sorted(p.name for p in tmp_data.iterdir())
+    r = client.post("/api/turkey/upload-csv", files={"file": ("ornek.csv", csv_text.encode("utf-8"), "text/csv")})
+    assert r.status_code == 200
+    d = r.json()
+    assert list(d.keys())[0] == "meta"
+    assert d["meta"]["schema"] == "turkey_upload/v1"
+    assert d["meta"]["source"] == "ornek.csv"
+    rows = {row["district"]: row for row in d["districts"]}
+    assert rows["KINIK"]["loss_pct"] == pytest.approx(75.025, abs=0.01)  # 1500.5 / 2000 * 100
+    assert rows["KINIK"]["gap_to_25pct"] == pytest.approx(50.025, abs=0.01)
+    assert rows["KINIK"]["physical_m3"] is None
+    # 0 is a value (not missing): 0 / 1000 → 0.0 %
+    assert rows["MENDERES"]["loss_pct"] == 0.0
+    assert rows["MENDERES"]["gap_to_25pct"] == -25.0
+    # missing cell → null (never zero-filled)
+    assert rows["EKSIK"]["loss_pct"] is None and rows["EKSIK"]["gap_to_25pct"] is None
+    assert d["summary"]["latest_year"] == 2023
+    assert d["summary"]["districts_above_target"] == ["KINIK"]
+    assert d["summary"]["rows_with_missing_input"] == 1
+    # nothing written to the data directory
+    assert sorted(p.name for p in tmp_data.iterdir()) == before
+
+
+def test_upload_csv_comma_separated_english_headers():
+    csv_text = "year,district,loss_m3,system_input_m3\n2022,ALIAGA,200,1000\n2023,ALIAGA,300,1000\n"
+    r = client.post("/api/turkey/upload-csv", files={"file": ("en.csv", csv_text.encode("utf-8"), "text/csv")})
+    assert r.status_code == 200
+    d = r.json()
+    assert d["summary"]["latest_year"] == 2023
+    assert d["summary"]["districts_above_target"] == ["ALIAGA"]
+    assert d["districts"][-1]["loss_pct"] == 30.0
+    assert d["districts"][-1]["gap_to_25pct"] == 5.0
+
+
+def test_upload_csv_missing_columns_is_422(tmp_data):
+    csv_text = "YIL;ILCE\n2023;KINIK\n"
+    r = client.post("/api/turkey/upload-csv", files={"file": ("bad.csv", csv_text.encode("utf-8"), "text/csv")})
+    assert r.status_code == 422
+    assert "eksik" in r.json()["detail"]
+
+
+def test_upload_csv_empty_is_422(tmp_data):
+    r = client.post("/api/turkey/upload-csv", files={"file": ("empty.csv", b"", "text/csv")})
+    assert r.status_code == 422
+
+
+# ---------------------------------------------------------------------------
+# Report generation (template first, numbers verified)
+# ---------------------------------------------------------------------------
+
+def test_report_generate_by_district_and_year(tmp_data):
+    if not (tmp_data / "turkey_izsu.json").exists():
+        pytest.skip("turkey_izsu.json not present")
+    r = client.post("/api/report/generate", json={"district": "KINIK", "year": 2023, "use_ollama": False})
+    assert r.status_code == 200
+    out = r.json()
+    assert out["generator"] == "template"
+    assert out["numbers_checked"] is True
+    assert out["unverified_numbers"] == []
+    assert isinstance(out["text"], str) and len(out["text"]) > 100
+    assert "KINIK" in out["text"].upper()
+
+
+def test_report_generate_direct_report_input(tmp_data):
+    src = REAL_DATA / "report_input.json"
+    if not src.exists() or not (tmp_data / "turkey_izsu.json").exists():
+        pytest.skip("report_input.json not present")
+    inp = json.loads(src.read_text(encoding="utf-8"))
+    r = client.post("/api/report/generate", json=inp)
+    assert r.status_code == 200
+    out = r.json()
+    assert out["numbers_checked"] is True
+    assert out["generator"] in ("template", "ollama")
+
+
+def test_report_generate_unknown_district_404_and_bad_body_422(tmp_data):
+    if not (tmp_data / "turkey_izsu.json").exists():
+        pytest.skip("turkey_izsu.json not present")
+    r404 = client.post("/api/report/generate", json={"district": "YOKBOYLE", "year": 2023})
+    assert r404.status_code == 404
+    r422 = client.post("/api/report/generate", json={"foo": "bar"})
+    assert r422.status_code == 422
