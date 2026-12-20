@@ -37,6 +37,47 @@ def test_static_frontend_is_served_offline():
     assert 'viewBox="100 50 2800 1600"' in html
     assert "ltown-svg" in html
     assert "/api/scada/network" in html
+    # Ekran 1 regression guards (Nazire #166): CUSUM svg, demo sensors, 300 m fields, average table, logo
+    assert 'id="cusum-svg"' in html and 'id="cusum-empty"' in html
+    assert "drawStepSensors" in html and "demo-sensor" in html
+    assert "hit_300m" in html and "distance_to_leak_m" in html
+    assert "locate_delay_h" in html
+    assert 'id="avg-card"' in html and "average_over_all_pipes" in html and "renderAverage" in html
+    assert 'src="/assets/logo-dark.svg"' in html
+    assert 'rel="icon"' in html and "/assets/logo-mark.svg" in html
+
+
+def test_logo_assets_are_served():
+    for name in ("logo-dark.svg", "logo-light.svg", "logo-mark.svg"):
+        r = client.get(f"/assets/{name}")
+        assert r.status_code == 200, name
+        assert "image/svg+xml" in r.headers["content-type"]
+        assert "<svg" in r.text
+
+
+def test_demo_steps_ui_fields_if_present():
+    """Guard the demo_steps.json fields the Ekran 1 renderer depends on (K3 data)."""
+    r = client.get("/api/scada/demo-steps")
+    if r.status_code == 404:
+        pytest.skip("demo_steps.json not present")
+    assert r.status_code == 200
+    d = r.json()
+    assert len(d.get("steps", [])) == 4
+    st1, st2, st3, st4 = d["steps"]
+    # step 2/3: detected but outside the 300 m window → UI must not print "300 m içinde"
+    assert st2["detected"] is True and st2["hit_300m"] is False and st2["distance_to_leak_m"] > 300
+    assert st3["detected"] is True and st3["hit_300m"] is False and st3["distance_to_leak_m"] > 300
+    # step 4: moved sensors, hit within 300 m, locate delay exposed
+    assert st4["hit_300m"] is True and st4["distance_to_leak_m"] <= 300
+    assert st4["locate_delay_h"] is not None and st4["locate_delay_h"] > 0
+    assert len(st4["sensors"]) >= 8 and len(st4.get("moved_to", [])) == 3
+    # average_over_all_pipes summary incl. the follow-up (relocation) rows
+    avg = d.get("average_over_all_pipes", [])
+    assert len(avg) >= 1
+    assert any(row.get("mode") == "follow_up_mobile3" for row in avg)
+    # pressure drop magnitudes are positive; UI sorts them descending by magnitude
+    drops = list(st1["pressure_drop_m"].values())
+    assert max(drops) > 0 and min(drops) >= 0
 
 
 def test_network_real():
