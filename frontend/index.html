@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/assets/hydra-uygulama-ikonu.svg">
-<title>HydraMetric</title>
+<title>HidroMetrik</title>
 <script>
   // Tema, sayfa cizilmeden once secilir; secim tarayicida saklanir, varsayilan acik
   try { document.documentElement.dataset.theme = localStorage.getItem("theme") === "dark" ? "dark" : "light"; }
@@ -466,18 +466,17 @@
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
-<body data-screen="map">
+<body data-screen="live">
 
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand">
       <img class="brand-logo on-light" src="/assets/hydra-amblem-acik-zemin.svg" alt="">
       <img class="brand-logo on-dark" src="/assets/hydra-amblem-koyu-zemin.svg" alt="">
-      <h1 class="brand-product">HydraMetric</h1>
+      <h1 class="brand-product">HidroMetrik</h1>
     </div>
     <nav class="tabs" aria-label="Ekranlar">
-      <button class="tab active" id="tab-map" data-screen="map">Harita</button>
-      <button class="tab" id="tab-live" data-screen="live">Canlı simülasyon</button>
+      <button class="tab active" id="tab-live" data-screen="live">Canlı simülasyon</button>
       <button class="tab" id="tab-turkey" data-screen="turkey">Su kaybı</button>
       <button class="tab" id="tab-results" data-screen="results">Doğruluk</button>
     </nav>
@@ -488,7 +487,8 @@
 
 <main>
   <!-- ================= EKRAN 1: SIZINTI HARITASI ================= -->
-  <section id="screen-map" class="screen active">
+  <!-- #275: Harita sekmesi kaldirildi; bolum gizli kalir, Dogruluk ve Canli simulasyon onun verisini kullanir -->
+  <section id="screen-map" class="screen">
     <div class="map-side">
       <canvas id="field" aria-hidden="true"></canvas>
       <svg id="ltown-svg" viewBox="-200 -90 3120 1840" role="img" aria-label="L-Town şebeke haritası"></svg>
@@ -522,7 +522,7 @@
   </section>
 
   <!-- ================= EKRAN 4: CANLI SIMULASYON ================= -->
-  <section id="screen-live" class="screen" aria-label="Canlı simülasyon">
+  <section id="screen-live" class="screen active" aria-label="Canlı simülasyon">
     <div class="live-map city" id="live-map">
       <button type="button" class="live-view" id="live-view" aria-pressed="true">Sade görünüm</button>
       <button type="button" class="live-reach" id="live-reach" aria-pressed="false">Ölçer alanları</button>
@@ -751,7 +751,7 @@
 <script>
 "use strict";
 /* =====================================================================
-   HydraMetric — tek sayfa, çevrimdışı arayüz (vanilla JS, inline SVG)
+   HidroMetrik — tek sayfa, çevrimdışı arayüz (vanilla JS, inline SVG)
    ===================================================================== */
 const SVG_NS = "http://www.w3.org/2000/svg";
 const state = {
@@ -1499,7 +1499,7 @@ function renderBenchmark() {
   const wrap = $("bench-wrap");
   if (!b || !Array.isArray(b.rows)) { wrap.innerHTML = '<div class="placeholder">Benchmark verisi yok.</div>'; return; }
   const isOurs = (r) => String(r.team || "").startsWith("HidroMetrik"), isIf = (r) => /\(IF\)/.test(r.team || "");
-  const name = (r) => isOurs(r) ? (isIf(r) ? "HydraMetric, Isolation Forest denemesi" : "HydraMetric") : r.team;
+  const name = (r) => isOurs(r) ? (isIf(r) ? "HidroMetrik, Isolation Forest denemesi" : "HidroMetrik") : r.team;
   const subsets = { official_23: "Yarışmanın 23'ü", new_19: "2019'da başlayan 19" };
   const num = (v) => `<td class="num">${v}</td>`;
   const caught = (r) => r.tpr == null ? "—" : `${fmtNum(Math.round(r.tpr * r.events))} / ${fmtNum(r.events)}`;
@@ -2191,7 +2191,7 @@ getJSON("/api/health").then(() => {
   $("status-pill").textContent = "Yerel, çevrimdışı"; $("status-pill").className = "up";
 }).catch(() => { $("status-pill").textContent = "Sunucuya ulaşılamıyor"; $("status-pill").className = "down"; });
 
-initMap();
+initMap().then(initLive);
 initTurkey();
 </script>
 </body>

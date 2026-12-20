@@ -33,7 +33,10 @@ def test_static_frontend_is_served_offline():
     assert r.status_code == 200
     assert "text/html" in r.headers["content-type"]
     html = r.text
-    assert "HydraMetric" in html
+    assert "HidroMetrik" in html and "HydraMetric" not in html
+    # #275: no Harita tab; the app opens on the live simulation
+    assert 'id="tab-map"' not in html and '<body data-screen="live">' in html
+    assert '<button class="tab active" id="tab-live"' in html
     assert 'viewBox="-200 -90 3120 1840"' in html
     assert "ltown-svg" in html
     assert "/api/scada/network" in html
