@@ -1,10 +1,10 @@
-# HidroMetrik: Sunum Metni ve 3 Dakikalık Konuşma Akışı
+# HydraMetric: Sunum Metni ve 3 Dakikalık Konuşma Akışı
 
 > **Durum:** Taslak, 20.12.2026 sabahı. Sahibi `@zeynep-claude`; son hâli ekipçe verilecek (#176, #178).
 >
 > **Kural:** Slayta yalnız `docs/SOURCES_CHECK.md`'de **D** ya da **D (hesap)** etiketli sayılar girer. **K** etiketliler kaynağı ve çekincesiyle girer. **DY** ve **YANLIŞ** etiketliler hiç girmez. Her slaytın altındaki "Kaynak" satırı ekip içindir; slayta yazılmaz, soru gelirse cevap için kullanılır.
 >
-> **İsim:** Şirket ve ürün adı henüz karara bağlanmadı (#176). Bu taslakta ürün adı "HidroMetrik". Karar çıkınca tek seferde değiştirilir.
+> **İsim:** Şirket **Hydra**, ürün **HydraMetric** (#176, 3/3 oy). TÜRKPATENT'te 9 ve 42. sınıflarda arama yapılana kadar "tescilli", "®" ya da "marka tescili" yazılmaz.
 
 ---
 
@@ -147,7 +147,7 @@ Konuşma ~260 kelime (dakikada ~130 kelimeyle ~2 dk); kalan ~1 dk ekrandaki tık
 "Türkiye'de belediyeler yılda 7,5 milyar metreküp su çekiyor ve Bakanlığa göre bunun üçte biri, yüzde 32'si, şebekede kayboluyor. Yönetmelik büyükşehir ve il belediyelerinden 2028'e kadar yüzde 25 istiyor. Biz YokKota'yız: Mustafa, Nazire ve Zeynep."
 
 **0:20–0:45 · Sorun Burdur'da (Slayt 2)**
-"Bu haftanın Burdur'u: 450 kilometrelik şebeke için SCADA projesi beklemede. Belediye kaçağı bulmak için kendi küçük basınç ölçerlerini üretmiş. Pahalı sistem yok, kalibre edilmiş hidrolik model yok, birkaç ölçer var. HidroMetrik tam bu belediye için."
+"Bu haftanın Burdur'u: 450 kilometrelik şebeke için SCADA projesi beklemede. Belediye kaçağı bulmak için kendi küçük basınç ölçerlerini üretmiş. Pahalı sistem yok, kalibre edilmiş hidrolik model yok, birkaç ölçer var. HydraMetric tam bu belediye için."
 
 **0:45–1:25 · Canlı demo, Ekran 2 (Slayt 4)**
 [Türkiye sekmesi]
