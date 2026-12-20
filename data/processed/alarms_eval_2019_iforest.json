@@ -1,16 +1,15 @@
 {
  "meta": {
   "schema": "alarm/v1",
-  "generated_at": "2026-12-20T04:30:53",
-  "git_commit": "1fbdbe4",
+  "generated_at": "2026-12-20T07:32:11",
+  "git_commit": "bab8fa8",
   "data_kind": "benchmark",
-  "source": "BattLeDIM 2019 SCADA (single frozen run) + nominal L-TOWN.inp signatures (IsolationForest baseline)",
+  "source": "BattLeDIM 2019 SCADA (2. koşu: konum uzayı düzeltmesi #208) + nominal L-TOWN.inp imzaları (IsolationForest baseline)",
   "stage": "eval_2019",
   "assumptions": [
-   "frozen_commit=0457745 (configs/frozen_thresholds.json)",
-   "Eşikler yalnız 2018'de seçildi ve 2019 koşusundan önce commit edildi",
-   "Konum: 33 basınç ölçer artık deseni ile tasarım sızıntı imzaları kosinüs benzerliği (300 m topolojik pencere)",
-   "IsolationForest kıyas modeli aynı artıklar üzerinde 1-7 Ocak 2018 eşiğiyle çalışır"
+   "frozen_commit=0457745",
+   "Konum: residual-space imzalar (A=I−B, #208) + kosinüs benzerliği (300 m topolojik pencere)",
+   "Alarm zamanları ve sayısı 1. koşu ile aynıdır (eşikler değiştirilmedi)"
   ],
   "frozen_commit": "0457745",
   "method": "iforest"

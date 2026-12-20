@@ -88,5 +88,72 @@
    "source": "HidroMetrik kendi 2019 tek koşu (resmi scoring_function.m portu)"
   }
  ],
- "footnote": "Kazananlar kalibre hidrolik model kullandı; K2 yalnız veriyle çalışır. hit_300m = 300 m topolojik pencere içinde yakalanan olay oranı (resmi skorda TP şartı olduğu için TPR'a eşittir). Gecikme ortancası yalnız 2019'da başlayan olaylar içindir; 4 devreden sızıntıda başlangıç 1 Ocak 2019 kabul edilir."
+ "footnote": "Kazananlar kalibre hidrolik model kullandı; K2 yalnız veriyle çalışır. hit_300m = 300 m topolojik pencere içinde yakalanan olay oranı (resmi skorda TP şartı olduğu için TPR'a eşittir). Gecikme ortancası yalnız 2019'da başlayan olaylar içindir; 4 devreden sızıntıda başlangıç 1 Ocak 2019 kabul edilir.",
+ "post_loc_fix_run2": {
+  "meta": {
+   "schema": "benchmark_run/v1",
+   "generated_at": "2026-12-20T07:32:10",
+   "git_commit": "bab8fa8",
+   "data_kind": "benchmark",
+   "source": "BattLeDIM 2019 SCADA — 2. koşu: locate_events imzaları Ridge artık uzayına (A=I−B) çevrildi",
+   "stage": "eval_2019",
+   "assumptions": [
+    "frozen_commit=0457745 (configs/frozen_thresholds.json — eşikler 1. koşu ile aynı, değiştirilmedi)",
+    "Tek değişiklik: konum imzaları ev_sig=(dp@A.T)/scale, A=I−B (#208); alarm zamanları/sayısı 1. koşu ile aynıdır",
+    "1. koşu satırları (battledim_2019.json rows) silinmedi; bu kayıt ayrı 2. koşudur"
+   ],
+   "frozen_commit": "0457745"
+  },
+  "rows": [
+   {
+    "team": "HidroMetrik K2",
+    "subset": "official_23",
+    "events": 23,
+    "tpr": 0.6522,
+    "fp": 54,
+    "delay_h_median": 652.0,
+    "hit_300m": 0.6522,
+    "score_eur": 213598.7,
+    "uses_calibrated_model": false,
+    "source": "HidroMetrik kendi 2019 tek koşu (resmi scoring_function.m portu) — 2. koşu (konum uzayı düzeltmesi #208; eşikler değiştirilmedi)"
+   },
+   {
+    "team": "HidroMetrik K2",
+    "subset": "new_19",
+    "events": 19,
+    "tpr": 0.6842,
+    "fp": 54,
+    "delay_h_median": 652.0,
+    "hit_300m": 0.6842,
+    "score_eur": 129254.96,
+    "uses_calibrated_model": false,
+    "source": "HidroMetrik kendi 2019 tek koşu (resmi scoring_function.m portu) — 2. koşu (konum uzayı düzeltmesi #208; eşikler değiştirilmedi)"
+   },
+   {
+    "team": "HidroMetrik K2 (IF)",
+    "subset": "official_23",
+    "events": 23,
+    "tpr": 0.1304,
+    "fp": 3,
+    "delay_h_median": 5.5833,
+    "hit_300m": 0.1304,
+    "score_eur": 92931.95,
+    "uses_calibrated_model": false,
+    "source": "HidroMetrik kendi 2019 tek koşu (resmi scoring_function.m portu) — 2. koşu (konum uzayı düzeltmesi #208; eşikler değiştirilmedi)"
+   },
+   {
+    "team": "HidroMetrik K2 (IF)",
+    "subset": "new_19",
+    "events": 19,
+    "tpr": 0.0526,
+    "fp": 3,
+    "delay_h_median": 5.5833,
+    "hit_300m": 0.0526,
+    "score_eur": 8617.35,
+    "uses_calibrated_model": false,
+    "source": "HidroMetrik kendi 2019 tek koşu (resmi scoring_function.m portu) — 2. koşu (konum uzayı düzeltmesi #208; eşikler değiştirilmedi)"
+   }
+  ],
+  "note": "Hata düzeltmesi sonrası 2. koşu (#208): locate_events artık ölçekli Ridge artığı ile aynı uzaydaki imzaları (A=I−B) kosinüsle kıyaslar. Eşikler 0457745'te dondurulmuş haliyle değiştirilmedi."
+ }
 }
