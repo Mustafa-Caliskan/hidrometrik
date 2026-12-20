@@ -222,6 +222,11 @@
   #adm-svg .ap.far { stroke: #E8A33B; }
   #adm-svg .am { fill: var(--meter); stroke: var(--page); stroke-width: 8px; }
   #adm-svg .alog { stroke: #27AE60; stroke-linecap: round; }
+  #adm-svg .alog.open { stroke: #E8432F; } #adm-svg .alog-dot.open { fill: #E8432F; }
+  #adm-svg .ahl { fill: none; stroke: #0A3A5E; stroke-dasharray: 4 3; } #adm-svg .ahl-t { fill: #0A3A5E; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+  #adm-svg .acand { stroke: #E8A33B; stroke-linecap: round; stroke-dasharray: 6 4; }
+  .adm-ops { margin: 0 0 var(--s4); } .adm-ops .row { display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; }
+  .adm-ops .btn { width: auto; }
   #adm-svg .alog-dot { fill: #27AE60; stroke: #fff; }
   .adm-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: #FFF1D6; color: #7A4B00; margin-bottom: var(--s2); }
   @media (max-width: 1000px) { .adm-grid { grid-template-columns: 1fr; } }
@@ -805,6 +810,7 @@
       </select></label>
     </div>
     <div id="adm-msg" class="msg" role="status"></div>
+    <div class="ops adm-ops" id="adm-ops"></div>
     <div class="adm-grid">
       <div class="adm-map"><svg id="adm-svg" role="img" aria-label="Yüklenen şebeke ve önerilen ölçer yerleri"></svg><p class="note" id="adm-legend"></p></div>
       <div class="panel" id="adm-side">
@@ -899,6 +905,7 @@ document.querySelectorAll(".tab").forEach((btn) => {
     if (btn.dataset.screen === "turkey") initTurkey();
     if (btn.dataset.screen === "admin") initAdmin();
     if (btn.dataset.screen === "live") { initLive(); if (LIVE.run && LIVE.day < liveEnd()) liveTick(); }
+    else if (btn.dataset.screen === "admin") { opsRender(); if (LIVE.run && LIVE.day < liveEnd() && !OPS.gate) liveTick(); }
     else liveStop();
   });
 });
@@ -924,31 +931,38 @@ function admSave() { try { localStorage.setItem("hm-log", JSON.stringify(ADM.log
 function admLogRepair(r, d) {
   if (!r || LIVE.logged === r) return; LIVE.logged = r;
   const inc = opsIncident();
-  Object.assign(inc, { found: LIVE.found, repaired: d, lost: r.rate_m3h * 24 * d, status: "Kapatıldı" });
+  Object.assign(inc, { found: LIVE.found, repaired: d, lost: r.rate_m3h * 24 * d, status: "Kapatıldı", closedAt: opsDate() });
   if (!OPS.done.has("repair")) inc.steps.push({ at: opsNow(), day: d, text: "Onarıldı, ölçerler döndü" });
   inc.steps.push({ at: opsNow(), day: d, text: `Kapatıldı: ${r.pipe_id} borusunda çözüldü` });
   admSave();
   if (ADM.ready) { admRenderLog(); if (ADM.ltown && ADM.net) admDraw(ADM.res || null); }
 }
+/* Simulasyona bagli olmayan (eski) acik olaylar icin elle adim: Alarm -> Tasima -> Dinleme -> Kapatildi */
+function admNext(e) {
+  if (!e || e.status === "Kapatıldı") return null;
+  if (e === LIVE.inc && LIVE.run && !LIVE.repaired) return null; // canli olay: dugme simulasyonla birlikte
+  if (e.status === "Açık" || e.status === "Alarm") return ["Taşıma ekibini gönder", () => { e.status = "Taşıma ekibi yolda"; return "Taşıma ekibi gönderildi (Yönetim)"; }];
+  if (e.status === "Taşıma ekibi yolda") return ["Dinleme ekibine iş emri çıkar", () => { e.team = `Dinleme ekibi ${1 + (ADM.log.filter((x) => x.team).length % 3)}`; e.status = "Dinleniyor"; return `${e.team} gönderildi, iş emri çıktı (Yönetim)`; }];
+  return ["Onarımı onayla ve ölçerleri geri çağır", () => { e.status = "Kapatıldı"; e.closedAt = opsDate(); return `Onarım onaylandı, ölçerler geri çağrıldı; kapatıldı (Yönetim)`; }];
+}
 function admIncident(id) {
   const e = ADM.log.find((x) => x.id === id); if (!e) return;
-  if (e.status !== "Kapatıldı" && !e.team) {
-    const team = `Dinleme ekibi ${1 + (ADM.log.filter((x) => x.team).length % 3)}`;
-    e.team = team; e.status = "Ekip yolda";
-    (e.steps = e.steps || []).push({ at: opsNow(), day: "—", text: `${team} Yönetim ekranından gönderildi` });
-    admSave(); admRenderLog();
-  }
+  ADM.sel = id;
+  if (ADM.hl !== e.pipe) { ADM.hl = e.pipe; if (!ADM.ltown && state.graph) { $("adm-sample").value = "ltown"; $("adm-sample").dispatchEvent(new Event("change")); } else if (ADM.net) admDraw(ADM.res || null); }
+  const nx = admNext(e), live = e === LIVE.inc && LIVE.run && !LIVE.repaired;
   const steps = (e.steps || []).map((x) => `<li>${esc(x.at)} · ${x.day === "—" ? "" : x.day + ". gün · "}${esc(x.text)}</li>`).join("");
-  $("adm-inc").innerHTML = `<div class="ops"><b>${esc(e.pipe)} olayı</b>${e.team ? ` · ${esc(e.team)}` : ""}<ol>${steps}</ol>
+  $("adm-inc").innerHTML = `<div class="ops"><div class="top"><b>${esc(e.pipe)} olayı${e.team ? ` · ${esc(e.team)}` : ""}</b><span class="ops-badge">${esc(e.status || "")}</span></div><ol>${steps}</ol>
+    ${live ? `<p class="note">Bu olay simülasyonda sürüyor; adımlar yukarıdaki canlı olay kartından.</p>` : nx ? `<button class="btn" type="button" id="adm-next">${nx[0]}</button>` : ""}
     <textarea readonly id="adm-order">${esc(opsOrder(e))}</textarea><button class="btn ghost" type="button" id="adm-copy">İş emrini kopyala (SMS/WhatsApp)</button></div>`;
+  if (nx && !live) $("adm-next").onclick = () => { const t = nx[1](); (e.steps = e.steps || []).push({ at: opsNow(), day: "—", text: t }); admSave(); admRenderLog(); if (ADM.ltown && ADM.net) admDraw(ADM.res || null); admIncident(id); };
   $("adm-copy").onclick = () => { const t = $("adm-order"); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(() => document.execCommand("copy")); $("adm-copy").textContent = "Kopyalandı"; };
 }
 function admRenderLog() {
   const box = $("adm-log"); if (!box) return;
   ADM.log.forEach((e, i) => { if (!e.id) e.id = i + 1; });
   if (!ADM.log.length) { box.innerHTML = `<p class="note">Henüz kayıt yok. Operatör panelinde bir boruda sızıntı başlat; alarm çıkınca kayıt buraya düşer, her adım (taşıma, iş emri, onarım) eklenir.</p>`; return; }
-  box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Saat</th><th>Boru</th><th>Sızıntı</th><th>Alarm</th><th>Yer bulundu</th><th>Onarıldı</th><th>Kaçan su</th><th>Çözüldüğü yer</th><th>Durum</th><th></th></tr></thead><tbody>${
-    ADM.log.map((e) => `<tr><td>${esc(e.at)}</td><td><b>${esc(e.pipe)}</b></td><td>${fmtNum(e.rate)} m³/sa</td><td>${e.alarm ? fmtNum(e.alarm) + ". gün" : "—"}</td><td>${e.found ? fmtNum(e.found) + ". gün" : "—"}</td><td>${e.repaired ? fmtNum(e.repaired) + ". gün" : "—"}</td><td>${e.lost != null ? fmtNum(e.lost) + " m³" : "—"}</td><td>${e.repaired ? `${esc(e.pipe)} borusu, ${esc(e.from || "")}–${esc(e.to || "")} düğümleri arası${e.len ? `, ${fmtNum(e.len)} m` : ""}${e.dia ? `, ${fmtNum(e.dia)} mm` : ""}` : "—"}</td><td>${esc(e.status || "Kapatıldı")}</td><td><button class="btn ghost" type="button" data-inc="${e.id}">${e.status === "Kapatıldı" ? "Kaydı gör" : e.team ? "İş emrini gör" : "Ekip gönder"}</button></td></tr>`).join("")
+  box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Saat</th><th>Boru</th><th>Sızıntı</th><th>Alarm</th><th>Yer bulundu</th><th>Onarıldı</th><th>Kaçan su</th><th>Çözüldüğü yer (boru parçası)</th><th>Çözüldüğü tarih</th><th>Durum</th><th></th></tr></thead><tbody>${
+    ADM.log.map((e) => `<tr><td>${esc(e.at)}</td><td><b>${esc(e.pipe)}</b></td><td>${fmtNum(e.rate)} m³/sa</td><td>${e.alarm ? fmtNum(e.alarm) + ". gün" : "—"}</td><td>${e.found ? fmtNum(e.found) + ". gün" : "—"}</td><td>${e.repaired ? fmtNum(e.repaired) + ". gün" : "—"}</td><td>${e.lost != null ? fmtNum(e.lost) + " m³" : "—"}</td><td>${e.repaired ? `${esc(e.pipe)} borusu, ${esc(e.from || "")}–${esc(e.to || "")} düğümleri arası${e.len ? `, ${fmtNum(e.len)} m` : ""}${e.dia ? `, ${fmtNum(e.dia)} mm` : ""}` : "—"}</td><td>${e.closedAt ? esc(e.closedAt) : "—"}</td><td>${esc(e.status || "Kapatıldı")}</td><td><button class="btn ghost" type="button" data-inc="${e.id}">${e.status === "Kapatıldı" ? "Kaydı gör" : "Aç / adım at"}</button></td></tr>`).join("")
   }</tbody></table></div>
   <p class="note">Simülasyon: sızıntı boru düzeyinde verilir, borunun içindeki tam nokta bilinmez; sahada dinleme ekibi bu boru boyunca noktayı bulur. L-Town seçiliyken onarılan borular haritada yeşil çizilir. Kayıtlar bu tarayıcıda tutulur.</p>
   <div id="adm-inc"></div>
@@ -1019,9 +1033,14 @@ function admDraw(res) {
     if (lay && e.pipe) { const v = lay.val(e); if (Number.isFinite(v)) { ln.style.stroke = admColor((v - lay.lo) / (lay.hi - lay.lo || 1), lay.rev); ln.style.strokeWidth = sw * 1.8; } }
     const t = svgEl("title"); t.textContent = admTip(e); ln.appendChild(t); g.appendChild(ln);
   });
-  if (ADM.ltown) ADM.log.forEach((lg) => { const e = net.edges.find((x) => x.id === lg.pipe); if (!e) return; const a = net.nodes[e.from], b = net.nodes[e.to];
-    const ln = svgEl("line", { x1: a.x, y1: -a.y, x2: b.x, y2: -b.y, class: "alog" }); ln.style.strokeWidth = sw * 4; const t = svgEl("title"); t.textContent = `${lg.pipe}: ${lg.repaired}. günde onarıldı`; ln.appendChild(t); g.appendChild(ln);
-    const c = svgEl("circle", { cx: (a.x + b.x) / 2, cy: -(a.y + b.y) / 2, r: sw * 4, class: "alog-dot" }); c.style.strokeWidth = sw; g.appendChild(c); });
+  if (ADM.ltown && LIVE.inc && !LIVE.repaired && LIVE.loc) ((LIVE.loc.location || {}).pipe_ids || []).forEach((id) => { const e = net.edges.find((x) => x.id === id); if (!e) return; const a = net.nodes[e.from], b = net.nodes[e.to];
+    const ln = svgEl("line", { x1: a.x, y1: -a.y, x2: b.x, y2: -b.y, class: "acand" }); ln.style.strokeWidth = sw * 4; g.appendChild(ln); });
+  if (ADM.ltown) ADM.log.forEach((lg) => { const e = net.edges.find((x) => x.id === lg.pipe); if (!e) return; const a = net.nodes[e.from], b = net.nodes[e.to], open = lg.status !== "Kapatıldı" ? " open" : "";
+    const ln = svgEl("line", { x1: a.x, y1: -a.y, x2: b.x, y2: -b.y, class: "alog" + open }); ln.style.strokeWidth = sw * 4; const t = svgEl("title"); t.textContent = open ? `${lg.pipe}: açık olay (${lg.status})` : `${lg.pipe}: ${lg.repaired}. günde onarıldı`; ln.appendChild(t); g.appendChild(ln);
+    const c = svgEl("circle", { cx: (a.x + b.x) / 2, cy: -(a.y + b.y) / 2, r: sw * 4, class: "alog-dot" + open }); c.style.strokeWidth = sw; g.appendChild(c); });
+  if (ADM.ltown && ADM.hl) { const e = net.edges.find((x) => x.id === ADM.hl); if (e) { const a = net.nodes[e.from], b = net.nodes[e.to], cx = (a.x + b.x) / 2, cy = -(a.y + b.y) / 2;
+    const ring = svgEl("circle", { cx, cy, r: sw * 22, class: "ahl" }); ring.style.strokeWidth = sw * 2.5; g.appendChild(ring);
+    const tx = svgEl("text", { x: cx + sw * 26, y: cy - sw * 10, class: "ahl-t" }); tx.style.fontSize = (sw * 16) + "px"; tx.textContent = `${ADM.hl} · ${e.from}–${e.to}`; g.appendChild(tx); } }
   if (res) res.meters.forEach((id, i) => { const n = net.nodes[id]; if (!Number.isFinite(n.x)) return; const c = svgEl("circle", { cx: n.x, cy: -n.y, r: sw * 6, class: "am" }); c.style.strokeWidth = sw * 1.5; const t = svgEl("title"); t.textContent = `Ölçer ${i + 1}: ${id}`; c.appendChild(t); g.appendChild(c); });
   svg.appendChild(g);
 }
@@ -1070,7 +1089,8 @@ function admRun() {
     <p class="note">Sahada ölçer hidrant ya da vana odasına takılır; son yer ekiple seçilir.</p>`;
 }
 function initAdmin() {
-  admRenderLog();
+  admRenderLog(); opsRender();
+  setTimeout(() => { if (!ADM.net && state.graph && !$("adm-sample").value) { $("adm-sample").value = "ltown"; $("adm-sample").dispatchEvent(new Event("change")); } }, 0);
   if (ADM.ready) return; ADM.ready = true;
   $("adm-layer").addEventListener("change", () => { if (ADM.net) admDraw(ADM.res || null); });
   $("adm-sample").addEventListener("change", async () => {
@@ -2155,7 +2175,7 @@ function liveAdvance() {
     liveLocate(r.location);
     if (r.hit_300m && LIVE.found == null) LIVE.found = d;
     $("live-title").textContent = `Alarm! ${d}. gün. Sistem 3 boru gösteriyor.`;
-    opsIncident(); opsStep(`Alarm: sistem 3 boru gösteriyor (${(r.location.pipe_ids || []).join(", ")})`, d);
+    opsIncident().status = "Alarm"; opsStep(`Alarm: sistem 3 boru gösteriyor (${(r.location.pipe_ids || []).join(", ")})`, d);
   }
   (r.follow_up || []).filter((f) => f.day === d).forEach((f) => {
     liveSensors(f.sensors, f.moved_to, f.moved_from);
@@ -2173,6 +2193,7 @@ function liveAdvance() {
 /* Operator is akisi: karar noktalarinda simulasyon durur, operator dugmeye basinca devam eder.
    Her olay Yonetim ekranindaki islem gunlugune ayni kayit olarak duser. */
 const OPS = { auto: false, done: new Set(), gate: null };
+const opsDate = () => new Date().toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 const opsNow = () => new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
 function opsIncident() {
   const r = LIVE.run; if (!r) return null; if (LIVE.inc) return LIVE.inc;
@@ -2186,7 +2207,7 @@ function opsIncident() {
 function opsStep(text, day) {
   const inc = opsIncident(); if (!inc) return;
   inc.steps.push({ at: opsNow(), day: day != null ? day : LIVE.day, text });
-  admSave(); if (ADM.ready) admRenderLog(); opsRender();
+  admSave(); if (ADM.ready) { admRenderLog(); if (ADM.sel === inc.id) admIncident(inc.id); if (ADM.ltown && ADM.net) admDraw(ADM.res || null); } opsRender();
 }
 function opsOrder(inc) {
   const cand = (inc.cand || []).join(", ") || "—";
@@ -2205,7 +2226,7 @@ function opsGate() {
 function opsPass(g, auto) {
   OPS.done.add(g.k); OPS.gate = null;
   const tag = auto ? " (otomatik)" : "";
-  if (g.kind === "move") opsStep(`Taşıma ekibi gönderildi: ${g.f.moved_from.map((a, i) => `${a}→${g.f.moved_to[i]}`).filter((x) => x.split("→")[0] !== x.split("→")[1]).join(", ")}${tag}`);
+  if (g.kind === "move") { opsIncident().status = "Taşıma ekibi yolda"; } if (g.kind === "move") opsStep(`Taşıma ekibi gönderildi: ${g.f.moved_from.map((a, i) => `${a}→${g.f.moved_to[i]}`).filter((x) => x.split("→")[0] !== x.split("→")[1]).join(", ")}${tag}`);
   if (g.kind === "order") { const inc = opsIncident(); inc.cand = ((LIVE.loc && LIVE.loc.location) || {}).pipe_ids || inc.cand; inc.zoneKm = liveZoneLen(LIVE.loc && LIVE.loc.location) / 1000; inc.found = LIVE.found; inc.status = "Dinleniyor"; opsStep(`Dinleme ekibine iş emri çıktı: ${inc.cand.join(", ")}, ~${fmtNum(inc.zoneKm, 1)} km${tag}`); }
   if (g.kind === "repair") opsStep(`Onarım onaylandı, ölçerler geri çağrıldı${tag}`, LIVE.day + 1);
 }
@@ -2217,10 +2238,8 @@ function opsStatus() {
   if (r.detected && LIVE.day >= r.alarm_day) return ["Alarm", "alarm"];
   return ["Normal", ""];
 }
-function opsRender() {
-  const box = $("live-ops"), r = LIVE.run; if (!box) return;
-  box.hidden = !r; if (!r) return;
-  const [st, cls] = opsStatus(), g = OPS.gate, inc = LIVE.inc;
+function opsHtml(where) {
+  const r = LIVE.run, [st, cls] = opsStatus(), g = OPS.gate, inc = LIVE.inc;
   let note = "", act = "";
   if (g && g.kind === "move") {
     const mv = g.f.moved_from.map((a, i) => [a, g.f.moved_to[i]]).filter(([a, b]) => a !== b).map(([a, b]) => `${a}→${b}`).join(", ");
@@ -2232,14 +2251,25 @@ function opsRender() {
   } else if (g && g.kind === "repair") {
     note = `<p class="ops-note">Ekip sızıntıyı buldu ve onarıyor.</p>`;
     act = `<button class="btn" type="button" data-ops="go">Onarımı onayla ve ölçerleri geri çağır</button>`;
-  } else if (!r.detected) note = `<p class="ops-note">Ölçerler normal. Alarm yok.</p>`;
-  const copy = inc && OPS.done.has("order") ? `<button class="btn ghost" type="button" data-ops="copy">Saha iş emrini kopyala (SMS/WhatsApp)</button><textarea id="ops-order" readonly>${esc(opsOrder(inc))}</textarea>` : "";
+  } else if (!r.detected || LIVE.day < r.alarm_day) note = `<p class="ops-note">Ölçerler normal. Alarm yok.</p>`;
+  else if (!LIVE.repaired) note = `<p class="ops-note">Simülasyon sürüyor: ${LIVE.day}. gün.</p>`;
+  const copy = inc && OPS.done.has("order") ? `<button class="btn ghost" type="button" data-ops="copy">Saha iş emrini kopyala (SMS/WhatsApp)</button><textarea class="ops-order" readonly>${esc(opsOrder(inc))}</textarea>` : "";
   const log = inc && inc.steps.length ? `<ol>${inc.steps.map((x) => `<li>${esc(x.at)} · ${x.day}. gün · ${esc(x.text)}</li>`).join("")}</ol>` : "";
-  box.innerHTML = `<div class="top"><b>Operatör iş akışı</b><span class="ops-badge ${cls}">${st}</span></div>${note}${act}${copy}${log}
-    <label class="auto"><input type="checkbox" id="ops-auto"${OPS.auto ? " checked" : ""}> Otomatik (karar noktalarında durma)</label>`;
-  const go = box.querySelector('[data-ops="go"]'); if (go) go.onclick = () => { if (OPS.gate) opsPass(OPS.gate, false); opsRender(); liveTick(); };
-  const cp = box.querySelector('[data-ops="copy"]'); if (cp) cp.onclick = () => { const t = $("ops-order"); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(() => document.execCommand("copy")); cp.textContent = "Kopyalandı"; };
-  $("ops-auto").onchange = (e) => { OPS.auto = e.target.checked; if (OPS.auto && OPS.gate) { opsPass(OPS.gate, true); opsRender(); liveTick(); } };
+  const head = where === "adm" ? `Canlı olay · ${esc(r.pipe_id)} · ${LIVE.day}. gün <small class="mini">(Operatör paneliyle eş zamanlı)</small>` : "Operatör iş akışı";
+  const jump = where === "adm" ? `<button class="link-btn" type="button" data-ops="jump">Operatör panelinde haritada gör</button>` : "";
+  return `<div class="top"><b>${head}</b><span class="ops-badge ${cls}">${st}</span></div>${note}${act}${copy}${log}
+    <label class="auto"><input type="checkbox" class="ops-auto"${OPS.auto ? " checked" : ""}> Otomatik (karar noktalarında durma)</label>${jump}`;
+}
+function opsRender() {
+  [["live-ops", "live"], ["adm-ops", "adm"]].forEach(([id, where]) => {
+    const box = $(id); if (!box) return;
+    box.hidden = !LIVE.run; if (!LIVE.run) { box.innerHTML = ""; return; }
+    box.innerHTML = opsHtml(where);
+    const go = box.querySelector('[data-ops="go"]'); if (go) go.onclick = () => { if (OPS.gate) opsPass(OPS.gate, false); opsRender(); liveTick(); };
+    const cp = box.querySelector('[data-ops="copy"]'); if (cp) cp.onclick = () => { const t = box.querySelector(".ops-order"); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(() => document.execCommand("copy")); cp.textContent = "Kopyalandı"; };
+    const jp = box.querySelector('[data-ops="jump"]'); if (jp) jp.onclick = () => $("tab-live").click();
+    box.querySelector(".ops-auto").onchange = (e) => { OPS.auto = e.target.checked; if (OPS.auto && OPS.gate) { opsPass(OPS.gate, true); } opsRender(); liveTick(); };
+  });
 }
 /* Ekip sizintiyi onardi: basinc normale doner, alarm sonrasi tasinan 3 olcer ilk (optimize) yerlerine doner */
 function liveRepair(d) {
@@ -2344,7 +2374,7 @@ function liveFinish() {
 }
 function liveTick() {
   liveStop();
-  if (!LIVE.run || LIVE.paused || !$("screen-live").classList.contains("active")) return;
+  if (!LIVE.run || LIVE.paused || !($("screen-live").classList.contains("active") || $("screen-admin").classList.contains("active"))) return;
   if (LIVE.day >= liveEnd()) { liveFinish(); return; }
   const g = opsGate();
   if (g) { if (OPS.auto) opsPass(g, true); else { OPS.gate = g; opsRender(); return; } }
