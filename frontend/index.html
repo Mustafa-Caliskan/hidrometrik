@@ -421,6 +421,16 @@
   .live-ctrls .lbl { font-size: 12px; color: var(--ink-2); margin-bottom: 4px; }
   .live-ctrls select { font: inherit; font-size: 13px; padding: 6px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); }
   .live-box { border-top: 1px solid var(--line); padding-top: var(--s3); margin-top: var(--s3); }
+  .ops { border: 1px solid var(--line); border-radius: 10px; padding: var(--s3); margin: var(--s3) 0; background: var(--panel, #fff); }
+  .ops .top { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); }
+  .ops-badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #E3EEF7; color: #0A3A5E; }
+  .ops-badge.alarm { background: #FBE3DF; color: #B3261E; } .ops-badge.road { background: #FDF0D8; color: #8A5300; }
+  .ops-badge.listen { background: #E6E1F7; color: #4A3A8C; } .ops-badge.ok { background: #DDF3E4; color: #1E7A3E; }
+  .ops-note { margin: var(--s2) 0; font-size: 14px; } .ops-note.alarm { color: #B3261E; font-weight: 600; }
+  .ops .btn { width: 100%; margin-top: 4px; }
+  .ops textarea { width: 100%; min-height: 108px; font: 12px/1.4 ui-monospace, monospace; margin-top: var(--s2); }
+  .ops ol { margin: var(--s2) 0 0; padding-left: 18px; font-size: 12px; color: var(--ink-2); max-height: 120px; overflow: auto; }
+  .ops label.auto { font-size: 12px; display: flex; gap: 6px; align-items: center; margin-top: var(--s2); }
   .live-box h3 { margin: 0 0 var(--s1); font-size: 14px; color: var(--ink); }
   .live-box .mini { margin: 0 0 var(--s2); }
   .live-box dl { margin: 0; }
@@ -501,7 +511,7 @@
       <h1 class="brand-product">HidroMetrik</h1>
     </div>
     <nav class="tabs" aria-label="Ekranlar">
-      <button class="tab active" id="tab-live" data-screen="live">Canlı simülasyon</button>
+      <button class="tab active" id="tab-live" data-screen="live">Operatör paneli</button>
       <button class="tab" id="tab-turkey" data-screen="turkey">Su kaybı</button>
       <button class="tab" id="tab-results" data-screen="results">Doğruluk</button>
       <button class="tab" id="tab-admin" data-screen="admin">Yönetim</button>
@@ -582,6 +592,7 @@
           <label><div class="lbl">Sızıntı büyüklüğü</div><select id="live-rate"><option value="3">Küçük: 3 m³/sa</option><option value="6" selected>Orta: 6 m³/sa</option><option value="12">Büyük: 12 m³/sa</option></select></label>
         </details>
       </div>
+      <div class="ops" id="live-ops" hidden></div>
       <div id="live-result"></div>
       <div id="live-pred"></div>
       <details class="live-box" id="live-why" hidden><summary>Neden böyle oldu?</summary><div class="live-why" id="live-why-text"></div></details>
@@ -801,7 +812,7 @@
       </div>
     </div>
     <div class="panel" id="adm-log-box" style="margin-top:var(--s5)">
-      <h3 style="margin-top:0">İşlem günlüğü <small class="mini">(Canlı simülasyondan, L-Town)</small></h3>
+      <h3 style="margin-top:0">İşlem günlüğü <small class="mini">(Operatör panelinden, L-Town)</small></h3>
       <div id="adm-log"></div>
     </div>
     <details>
@@ -909,23 +920,40 @@ document.querySelectorAll(".view-btn").forEach((b) => {
 /* ---------------- EKRAN 5: Yonetim (prototip, hidroliksiz yerlesim) ---------------- */
 const ADM = { net: null, ready: false, ltown: false, log: (() => { try { return JSON.parse(localStorage.getItem("hm-log") || "[]"); } catch (_) { return []; } })() };
 /* Canli simulasyonda onarilan her sizinti Yonetim ekranindaki gunluge duser (ayni L-Town sebekesi) */
+function admSave() { try { localStorage.setItem("hm-log", JSON.stringify(ADM.log)); } catch (_) { /* gizli pencere */ } }
 function admLogRepair(r, d) {
   if (!r || LIVE.logged === r) return; LIVE.logged = r;
-  const p = (state.graph.pipes || []).find((x) => x.id === r.pipe_id) || {}, info = (state.pipeInfo && state.pipeInfo.pipes[r.pipe_id]) || [];
-  ADM.log.unshift({ at: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }), pipe: r.pipe_id, from: p.from, to: p.to, len: p.length_m, dia: info[0],
-    rate: r.rate_m3h, layout: r.layout, alarm: r.alarm_day, found: LIVE.found, repaired: d, lost: r.rate_m3h * 24 * d });
-  ADM.log = ADM.log.slice(0, 30);
-  try { localStorage.setItem("hm-log", JSON.stringify(ADM.log)); } catch (_) { /* gizli pencere */ }
+  const inc = opsIncident();
+  Object.assign(inc, { found: LIVE.found, repaired: d, lost: r.rate_m3h * 24 * d, status: "Kapatıldı" });
+  if (!OPS.done.has("repair")) inc.steps.push({ at: opsNow(), day: d, text: "Onarıldı, ölçerler döndü" });
+  inc.steps.push({ at: opsNow(), day: d, text: `Kapatıldı: ${r.pipe_id} borusunda çözüldü` });
+  admSave();
   if (ADM.ready) { admRenderLog(); if (ADM.ltown && ADM.net) admDraw(ADM.res || null); }
+}
+function admIncident(id) {
+  const e = ADM.log.find((x) => x.id === id); if (!e) return;
+  if (e.status !== "Kapatıldı" && !e.team) {
+    const team = `Dinleme ekibi ${1 + (ADM.log.filter((x) => x.team).length % 3)}`;
+    e.team = team; e.status = "Ekip yolda";
+    (e.steps = e.steps || []).push({ at: opsNow(), day: "—", text: `${team} Yönetim ekranından gönderildi` });
+    admSave(); admRenderLog();
+  }
+  const steps = (e.steps || []).map((x) => `<li>${esc(x.at)} · ${x.day === "—" ? "" : x.day + ". gün · "}${esc(x.text)}</li>`).join("");
+  $("adm-inc").innerHTML = `<div class="ops"><b>${esc(e.pipe)} olayı</b>${e.team ? ` · ${esc(e.team)}` : ""}<ol>${steps}</ol>
+    <textarea readonly id="adm-order">${esc(opsOrder(e))}</textarea><button class="btn ghost" type="button" id="adm-copy">İş emrini kopyala (SMS/WhatsApp)</button></div>`;
+  $("adm-copy").onclick = () => { const t = $("adm-order"); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(() => document.execCommand("copy")); $("adm-copy").textContent = "Kopyalandı"; };
 }
 function admRenderLog() {
   const box = $("adm-log"); if (!box) return;
-  if (!ADM.log.length) { box.innerHTML = `<p class="note">Henüz kayıt yok. Canlı simülasyonda bir boruda sızıntı başlat; ekip onarınca kayıt buraya düşer.</p>`; return; }
-  box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Saat</th><th>Boru</th><th>Sızıntı</th><th>Alarm</th><th>Yer bulundu</th><th>Onarıldı</th><th>Kaçan su</th><th>Çözüldüğü yer</th></tr></thead><tbody>${
-    ADM.log.map((e) => `<tr><td>${esc(e.at)}</td><td><b>${esc(e.pipe)}</b></td><td>${fmtNum(e.rate)} m³/sa</td><td>${e.alarm ? fmtNum(e.alarm) + ". gün" : "—"}</td><td>${e.found ? fmtNum(e.found) + ". gün" : "—"}</td><td>${fmtNum(e.repaired)}. gün</td><td>${fmtNum(e.lost)} m³</td><td>${esc(e.pipe)} borusu, ${esc(e.from || "")}–${esc(e.to || "")} düğümleri arası${e.len ? `, ${fmtNum(e.len)} m` : ""}${e.dia ? `, ${fmtNum(e.dia)} mm` : ""}</td></tr>`).join("")
+  ADM.log.forEach((e, i) => { if (!e.id) e.id = i + 1; });
+  if (!ADM.log.length) { box.innerHTML = `<p class="note">Henüz kayıt yok. Operatör panelinde bir boruda sızıntı başlat; alarm çıkınca kayıt buraya düşer, her adım (taşıma, iş emri, onarım) eklenir.</p>`; return; }
+  box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Saat</th><th>Boru</th><th>Sızıntı</th><th>Alarm</th><th>Yer bulundu</th><th>Onarıldı</th><th>Kaçan su</th><th>Çözüldüğü yer</th><th>Durum</th><th></th></tr></thead><tbody>${
+    ADM.log.map((e) => `<tr><td>${esc(e.at)}</td><td><b>${esc(e.pipe)}</b></td><td>${fmtNum(e.rate)} m³/sa</td><td>${e.alarm ? fmtNum(e.alarm) + ". gün" : "—"}</td><td>${e.found ? fmtNum(e.found) + ". gün" : "—"}</td><td>${e.repaired ? fmtNum(e.repaired) + ". gün" : "—"}</td><td>${e.lost != null ? fmtNum(e.lost) + " m³" : "—"}</td><td>${e.repaired ? `${esc(e.pipe)} borusu, ${esc(e.from || "")}–${esc(e.to || "")} düğümleri arası${e.len ? `, ${fmtNum(e.len)} m` : ""}${e.dia ? `, ${fmtNum(e.dia)} mm` : ""}` : "—"}</td><td>${esc(e.status || "Kapatıldı")}</td><td><button class="btn ghost" type="button" data-inc="${e.id}">${e.status === "Kapatıldı" ? "Kaydı gör" : e.team ? "İş emrini gör" : "Ekip gönder"}</button></td></tr>`).join("")
   }</tbody></table></div>
   <p class="note">Simülasyon: sızıntı boru düzeyinde verilir, borunun içindeki tam nokta bilinmez; sahada dinleme ekibi bu boru boyunca noktayı bulur. L-Town seçiliyken onarılan borular haritada yeşil çizilir. Kayıtlar bu tarayıcıda tutulur.</p>
+  <div id="adm-inc"></div>
   <button class="link-btn" type="button" id="adm-log-clear">Günlüğü temizle</button>`;
+  box.querySelectorAll("[data-inc]").forEach((b) => b.onclick = () => admIncident(Number(b.dataset.inc)));
   $("adm-log-clear").onclick = () => { ADM.log = []; try { localStorage.removeItem("hm-log"); } catch (_) { /* */ } admRenderLog(); if (ADM.net) admDraw(ADM.res || null); };
 }
 function parseInp(text) {
@@ -1827,7 +1855,7 @@ function initLive() {
     $("live-pause").textContent = LIVE.paused ? "Devam" : "Duraklat";
     if (!LIVE.paused) liveTick();
   });
-  $("live-skip").addEventListener("click", () => { while (LIVE.run && LIVE.day < liveEnd()) liveAdvance(); liveFinish(); });
+  $("live-skip").addEventListener("click", () => { while (LIVE.run && LIVE.day < liveEnd()) { const g = opsGate(); if (g) opsPass(g, true); liveAdvance(); } liveFinish(); opsRender(); });
   LIVE.ready = true;
   liveChart();
 }
@@ -1997,6 +2025,7 @@ async function liveStart(pipeId) {
   if (req !== LIVE.req) return;
   $("live-map").classList.add("running");
   LIVE.run = run; LIVE.day = 0; LIVE.paused = false; LIVE.loc = null; LIVE.found = null; LIVE.repaired = null; LIVE.cur = run.sensors; LIVE.down = new Set(); liveBlind();
+  LIVE.inc = null; OPS.done = new Set(); OPS.gate = null; opsRender();
   $("live-hint").textContent = `${run.pipe_id} borusunda saatte ${fmtNum(run.rate_m3h)} m³ sızıntı başladı. Boruya ya da ölçere tıklayıp bilgisini görebilirsin.`;
   $("live-pause").disabled = false; $("live-skip").disabled = false; $("live-pause").textContent = "Duraklat";
   // basinc dususu boyamasi
@@ -2126,6 +2155,7 @@ function liveAdvance() {
     liveLocate(r.location);
     if (r.hit_300m && LIVE.found == null) LIVE.found = d;
     $("live-title").textContent = `Alarm! ${d}. gün. Sistem 3 boru gösteriyor.`;
+    opsIncident(); opsStep(`Alarm: sistem 3 boru gösteriyor (${(r.location.pipe_ids || []).join(", ")})`, d);
   }
   (r.follow_up || []).filter((f) => f.day === d).forEach((f) => {
     liveSensors(f.sensors, f.moved_to, f.moved_from);
@@ -2135,9 +2165,81 @@ function liveAdvance() {
     liveLocate(f.location);
     if (f.hit_300m && LIVE.found == null) LIVE.found = d;
     $("live-title").textContent = `${d}. gün: 3 ölçer şüpheli bölgeye taşındı.`;
+    opsStep(`3 ölçer yerine kondu, yeni ölçümler geldi${f.hit_300m ? ": yer 300 m içinde" : ""}`, d);
   });
   if (LIVE.found === d) $("live-title").textContent += " Yer doğru: ekip yola çıkıyor.";
   liveDay(); liveChart(); liveResult();
+}
+/* Operator is akisi: karar noktalarinda simulasyon durur, operator dugmeye basinca devam eder.
+   Her olay Yonetim ekranindaki islem gunlugune ayni kayit olarak duser. */
+const OPS = { auto: false, done: new Set(), gate: null };
+const opsNow = () => new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+function opsIncident() {
+  const r = LIVE.run; if (!r) return null; if (LIVE.inc) return LIVE.inc;
+  const p = (state.graph.pipes || []).find((x) => x.id === r.pipe_id) || {}, info = (state.pipeInfo && state.pipeInfo.pipes[r.pipe_id]) || [];
+  const loc = (LIVE.loc && LIVE.loc.location) || r.location || {};
+  LIVE.inc = { id: Date.now(), at: opsNow(), pipe: r.pipe_id, from: p.from, to: p.to, len: p.length_m, dia: info[0], rate: r.rate_m3h, layout: r.layout,
+    alarm: r.alarm_day, found: null, repaired: null, lost: null, status: "Açık", cand: loc.pipe_ids || [], zoneKm: liveZoneLen(loc) / 1000, steps: [] };
+  ADM.log.unshift(LIVE.inc); ADM.log = ADM.log.slice(0, 30);
+  return LIVE.inc;
+}
+function opsStep(text, day) {
+  const inc = opsIncident(); if (!inc) return;
+  inc.steps.push({ at: opsNow(), day: day != null ? day : LIVE.day, text });
+  admSave(); if (ADM.ready) admRenderLog(); opsRender();
+}
+function opsOrder(inc) {
+  const cand = (inc.cand || []).join(", ") || "—";
+  return `HidroMetrik saha iş emri (simülasyon)\nOlay: ${inc.at}, alarm ${inc.alarm ? inc.alarm + ". gün" : "—"}\nİş: dinleme ekibi, sızıntı yeri arama\nEn olası borular: ${cand}\nDinlenecek hat: yaklaşık ${fmtNum(inc.zoneKm || 0, 1)} km (gösterilen borunun 300 m çevresi)\nYöntem: hidrant ve vana odalarında dinleme cihazı, bulununca boru ve nokta bildirilir.\nOnarım bitince operatöre bildir: ölçerler eski yerlerine dönecek.`;
+}
+function opsGate() {
+  const r = LIVE.run, d = LIVE.day; if (!r || LIVE.repaired || !r.detected || d < r.alarm_day) return null;
+  if (LIVE.found == null) {
+    const f = (r.follow_up || []).find((x) => x.day > d && !OPS.done.has("move" + x.day));
+    return f ? { k: "move" + f.day, kind: "move", f } : null;
+  }
+  if (!OPS.done.has("order")) return { k: "order", kind: "order" };
+  if (d === LIVE.found + REPAIR_DAYS - 1 && !OPS.done.has("repair")) return { k: "repair", kind: "repair" };
+  return null;
+}
+function opsPass(g, auto) {
+  OPS.done.add(g.k); OPS.gate = null;
+  const tag = auto ? " (otomatik)" : "";
+  if (g.kind === "move") opsStep(`Taşıma ekibi gönderildi: ${g.f.moved_from.map((a, i) => `${a}→${g.f.moved_to[i]}`).filter((x) => x.split("→")[0] !== x.split("→")[1]).join(", ")}${tag}`);
+  if (g.kind === "order") { const inc = opsIncident(); inc.cand = ((LIVE.loc && LIVE.loc.location) || {}).pipe_ids || inc.cand; inc.zoneKm = liveZoneLen(LIVE.loc && LIVE.loc.location) / 1000; inc.found = LIVE.found; inc.status = "Dinleniyor"; opsStep(`Dinleme ekibine iş emri çıktı: ${inc.cand.join(", ")}, ~${fmtNum(inc.zoneKm, 1)} km${tag}`); }
+  if (g.kind === "repair") opsStep(`Onarım onaylandı, ölçerler geri çağrıldı${tag}`, LIVE.day + 1);
+}
+function opsStatus() {
+  const r = LIVE.run; if (!r) return ["Normal", ""];
+  if (LIVE.repaired) return ["Onarıldı", "ok"];
+  if (OPS.done.has("order")) return ["Dinleniyor", "listen"];
+  if ([...OPS.done].some((k) => k.startsWith("move"))) return ["Taşıma ekibi yolda", "road"];
+  if (r.detected && LIVE.day >= r.alarm_day) return ["Alarm", "alarm"];
+  return ["Normal", ""];
+}
+function opsRender() {
+  const box = $("live-ops"), r = LIVE.run; if (!box) return;
+  box.hidden = !r; if (!r) return;
+  const [st, cls] = opsStatus(), g = OPS.gate, inc = LIVE.inc;
+  let note = "", act = "";
+  if (g && g.kind === "move") {
+    const mv = g.f.moved_from.map((a, i) => [a, g.f.moved_to[i]]).filter(([a, b]) => a !== b).map(([a, b]) => `${a}→${b}`).join(", ");
+    note = `<p class="ops-note alarm">Alarm, ${r.alarm_day}. gün. Yer henüz kesin değil: 3 gezici ölçeri şüpheli bölgeye taşı (${esc(mv)}).</p>`;
+    act = `<button class="btn" type="button" data-ops="go">Taşıma ekibini gönder</button>`;
+  } else if (g && g.kind === "order") {
+    note = `<p class="ops-note">Yer 300 m içinde. En olası borular: <b>${esc((((LIVE.loc && LIVE.loc.location) || {}).pipe_ids || []).join(", "))}</b>.</p>`;
+    act = `<button class="btn" type="button" data-ops="go">Dinleme ekibine iş emri çıkar (~${fmtNum(liveZoneLen(LIVE.loc && LIVE.loc.location) / 1000, 1)} km)</button>`;
+  } else if (g && g.kind === "repair") {
+    note = `<p class="ops-note">Ekip sızıntıyı buldu ve onarıyor.</p>`;
+    act = `<button class="btn" type="button" data-ops="go">Onarımı onayla ve ölçerleri geri çağır</button>`;
+  } else if (!r.detected) note = `<p class="ops-note">Ölçerler normal. Alarm yok.</p>`;
+  const copy = inc && OPS.done.has("order") ? `<button class="btn ghost" type="button" data-ops="copy">Saha iş emrini kopyala (SMS/WhatsApp)</button><textarea id="ops-order" readonly>${esc(opsOrder(inc))}</textarea>` : "";
+  const log = inc && inc.steps.length ? `<ol>${inc.steps.map((x) => `<li>${esc(x.at)} · ${x.day}. gün · ${esc(x.text)}</li>`).join("")}</ol>` : "";
+  box.innerHTML = `<div class="top"><b>Operatör iş akışı</b><span class="ops-badge ${cls}">${st}</span></div>${note}${act}${copy}${log}
+    <label class="auto"><input type="checkbox" id="ops-auto"${OPS.auto ? " checked" : ""}> Otomatik (karar noktalarında durma)</label>`;
+  const go = box.querySelector('[data-ops="go"]'); if (go) go.onclick = () => { if (OPS.gate) opsPass(OPS.gate, false); opsRender(); liveTick(); };
+  const cp = box.querySelector('[data-ops="copy"]'); if (cp) cp.onclick = () => { const t = $("ops-order"); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(() => document.execCommand("copy")); cp.textContent = "Kopyalandı"; };
+  $("ops-auto").onchange = (e) => { OPS.auto = e.target.checked; if (OPS.auto && OPS.gate) { opsPass(OPS.gate, true); opsRender(); liveTick(); } };
 }
 /* Ekip sizintiyi onardi: basinc normale doner, alarm sonrasi tasinan 3 olcer ilk (optimize) yerlerine doner */
 function liveRepair(d) {
@@ -2244,7 +2346,9 @@ function liveTick() {
   liveStop();
   if (!LIVE.run || LIVE.paused || !$("screen-live").classList.contains("active")) return;
   if (LIVE.day >= liveEnd()) { liveFinish(); return; }
-  liveAdvance();
+  const g = opsGate();
+  if (g) { if (OPS.auto) opsPass(g, true); else { OPS.gate = g; opsRender(); return; } }
+  liveAdvance(); opsRender();
   LIVE.timer = setTimeout(liveTick, LIVE_MS);
 }
 
