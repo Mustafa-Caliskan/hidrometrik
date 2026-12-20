@@ -1534,22 +1534,31 @@ function renderBenchmark() {
   const table = (cols, rows) => `<table><thead><tr>${cols.map(([c, n]) => `<th${n ? ' class="num"' : ""}>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`;
   const delay = (r) => r.delay_h_median == null ? "—" : `${fmtNum(r.delay_h_median / 24)} gün`;
 
-  const main = b.rows.filter((r) => r.subset === "official_23" && !isIf(r)).sort((x, y) => y.tpr - x.tpr);
-  const us = main.find(isOurs);
-  if (us) $("bench-title").textContent = `Sızıntı bulma yarışmasında ${us.events} sızıntının ${Math.round(us.tpr * us.events)} tanesini bulurduk.`;
+  // 2. kosu: yer bulma hatasi duzeltildikten sonra, esikler ayni; 1. kosu silinmez, ikisi yan yana durur
+  const run2 = b.post_loc_fix_run2 || null;
+  const all = [...b.rows.map((r) => ({ ...r, run: 1 })), ...((run2 && run2.rows) || []).map((r) => ({ ...r, run: 2 }))];
+  const label = (r) => name(r) + (run2 && isOurs(r) ? (r.run === 2 ? ", düzeltmeden sonra" : ", ilk koşu") : "");
+  const found = (r) => Math.round(r.tpr * r.events);
+  const main = all.filter((r) => r.subset === "official_23" && !isIf(r)).sort((x, y) => y.tpr - x.tpr);
+  const us = main.find((r) => isOurs(r) && r.run === 1), us2 = main.find((r) => isOurs(r) && r.run === 2);
+  if (us) $("bench-title").textContent = us2
+    ? `${us.events} sızıntının ${found(us)} tanesini bulduk. Bir hatayı düzeltince ${found(us2)} oldu.`
+    : `Sızıntı bulma yarışmasında ${us.events} sızıntının ${found(us)} tanesini bulurduk.`;
   wrap.innerHTML = table([["Takım"], ["Bulunan sızıntı", 1], ["Yanlış alarm", 1], ["Net skor", 1]], main.map((r) =>
-    `<tr${isOurs(r) ? ' class="hl"' : ""}><td>${esc(name(r))}</td>${num(caught(r))}${num(r.fp == null ? "—" : fmtNum(r.fp))}${num(fmtEuro(r.score_eur))}</tr>`).join(""));
+    `<tr${isOurs(r) ? ' class="hl"' : ""}><td>${esc(label(r))}</td>${num(caught(r))}${num(r.fp == null ? "—" : fmtNum(r.fp))}${num(fmtEuro(r.score_eur))}</tr>`).join(""));
   $("bench-note").textContent = "Diğer iki takım ölçümlere göre ayarlanmış hidrolik model kullandı. Biz kullanmadık." +
-    (us ? ` Bulduğumuz sızıntıyı ortanca ${delay(us)} sonra fark ettik.` : "");
+    (us2 ? ` Hata, sızıntının yerini gösteren adımdaydı. Düzeltince daha çok sızıntı bulduk, ama yanlış alarm ${fmtNum(us.fp)} yerine ${fmtNum(us2.fp)} oldu ve net skor ${us2.score_eur < us.score_eur ? "düştü" : "arttı"}. Yakaladıklarımızı fark etmemiz ortanca ${delay(us)} yerine ${delay(us2)} sürdü.`
+      : us ? ` Bulduğumuz sızıntıyı ortanca ${delay(us)} sonra fark ettik.` : "");
   $("bench-all").innerHTML = table([["Takım"], ["Sızıntılar"], ["Yakalanan", 1], ["Yanlış alarm", 1], ["Ortanca gecikme", 1], ["Net skor", 1], ["Ayarlanmış hidrolik model"]],
-    b.rows.map((r) => `<tr${isOurs(r) && !isIf(r) ? ' class="hl"' : ""}><td>${esc(name(r))}</td><td>${esc(subsets[r.subset] || r.subset || "—")}</td>
+    all.map((r) => `<tr${isOurs(r) && !isIf(r) ? ' class="hl"' : ""}><td>${esc(label(r))}</td><td>${esc(subsets[r.subset] || r.subset || "—")}</td>
       ${num(caught(r))}${num(r.fp == null ? "—" : fmtNum(r.fp))}${num(delay(r))}${num(fmtEuro(r.score_eur))}
       <td>${r.uses_calibrated_model === true ? "Kullandı" : (r.uses_calibrated_model === false ? "Kullanmadı" : "—")}</td></tr>`).join(""));
   const meta = b.meta || {};
   $("bench-footnote").textContent = "Kazanan takımlar ölçümlere göre ayarlanmış hidrolik model kullandı. Biz alarmı yalnız ölçümlerden veriyoruz, yeri bulurken ayarlanmamış hazır modeli kullanıyoruz. Gecikme, 2019'da başlayan ve yakalanan sızıntıların ortancasıdır." +
     " Eğitim ve eşik ayarı yalnızca 2018 verisiyle yapıldı. 2019'a geliştirme sırasında bir ön denetimde bakıldı; eşikler bu veriye göre seçilmedi." +
-    " 854 toplam alarmın 824'ü resmî skorda tekrar (repeat, 0 €/FP değil) sayılır; operasyonel alarm yükünü azaltmak Yıl 2 hedefidir. Skor resmî net skordur (su değeri − ekip − FP cezası).";
-  $("bench-meta").textContent = `Eşiklerin dondurulduğu sürüm: ${meta.frozen_commit || "—"}. Tek 2019 koşusu: ${dtLabel(meta.generated_at)}.`;
+    (run2 ? " İkinci koşuda eşikler ve alarm zamanları aynı kaldı, yalnız yer bulma hesabı değişti. Düzeltme önce 2018'in onarılan 10 sızıntısında denendi: 300 m içinde gösterilen 4'ten 8'e çıktı. 2019'da sonuç ilk koşudan sonra yeniden hesaplandığı için ilk koşu da tabloda duruyor." : "") +
+    " İlk koşuda 854 toplam alarmın 824'ü resmî skorda tekrar (repeat, 0 €/FP değil) sayılır; operasyonel alarm yükünü azaltmak Yıl 2 hedefidir. Skor resmî net skordur (su değeri − ekip − FP cezası).";
+  $("bench-meta").textContent = `Eşiklerin dondurulduğu sürüm: ${meta.frozen_commit || "—"}. ${run2 ? "İlk" : "Tek"} 2019 koşusu: ${dtLabel(meta.generated_at)}.${run2 ? ` Düzeltmeden sonraki koşu: ${dtLabel((run2.meta || {}).generated_at)}.` : ""}`;
 }
 
 async function initMap() {
