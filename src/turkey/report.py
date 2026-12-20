@@ -270,12 +270,9 @@ def _ollama_prompt(inp: dict) -> str:
     return (
         "Bir belediye su idaresi için kısa, resmi ve sade Türkçe bir su kaybı durum raporu yaz. "
         "YALNIZCA aşağıdaki JSON'daki sayıları kullan; yeni sayı, tahmin ya da yüzde uydurma. "
-        "Sayıları Türkçe biçimde yaz (1.264.525; %46,3). Başlıklar: Su dengesi, "
-        f"{TARGET_YEAR} hedefi (%{int(TARGET_LOSS_PCT)}), Veri kalitesi, Saha iş emri (varsa), Not. "
-        "Not bölümünde: Su Verimliliği Yönetmeliği Ek-4'teki ilk Yeşil Belge kriteri "
-        f"büyükşehir ve il belediyeleri için kayıp oranının en fazla %{int(TARGET_LOSS_PCT)} "
-        "olmasıdır; ilçenin bunu karşılayıp karşılamadığını yaz. Raporun Bakanlığa giden "
-        "su kayıpları yıllık raporu ve envanter formlarının yerine geçmediğini belirt.\n\n"
+        "Sayıları Türkçe biçimde yaz (1.264.525; %46,3). Başlıklar: 1. Su dengesi, "
+        f"2. {TARGET_YEAR} hedefi (%{int(TARGET_LOSS_PCT)}) ve varsa 4. Saha iş emri. "
+        "3. Veri kalitesi ve Not bölümlerini YAZMA; onlar sistem tarafından deterministik olarak eklenecek.\n\n"
         + json.dumps(payload, ensure_ascii=False)
     )
 
@@ -291,12 +288,43 @@ def call_ollama(inp: dict, url: str | None = None, model: str | None = None) -> 
         return json.loads(resp.read().decode("utf-8"))["response"].strip()
 
 
+_DET_SECTION_RE = re.compile(
+    r"^\s*(?:#{1,6}\s*|\*\*\s*)?(?:3\s*[.)]\s*)?(?:veri\s+kalitesi|not)\b", re.IGNORECASE
+)
+
+
+def _deterministic_tail(inp: dict) -> str:
+    """'3. Veri kalitesi' + (varsa) '4. Saha iş emri' + 'Not': always from render_template."""
+    template = render_template(inp)
+    marker = "3. Veri kalitesi"
+    idx = template.find(marker)
+    return template[idx:].strip("\n") if idx >= 0 else ""
+
+
+def _strip_deterministic_sections(text: str) -> str:
+    """Drop any Veri kalitesi / Not (and later) sections written by the LLM."""
+    kept: list[str] = []
+    for line in text.splitlines():
+        if _DET_SECTION_RE.match(line):
+            break
+        kept.append(line)
+    return "\n".join(kept).rstrip()
+
+
 def generate(inp: dict, use_ollama: bool = False, llm=call_ollama) -> dict:
-    """Return {text, generator, numbers_checked, unverified_numbers, fallback_reason}."""
+    """Return {text, generator, numbers_checked, unverified_numbers, fallback_reason}.
+
+    The '3. Veri kalitesi' and 'Not' sections always come from the deterministic
+    template (even when the local LLM writes the rest of the report).
+    """
     fallback_reason = None
     if use_ollama:
         try:
-            text = llm(inp)
+            raw_text = llm(inp)
+            text = _strip_deterministic_sections(raw_text)
+            tail = _deterministic_tail(inp)
+            if tail:
+                text = (text + "\n\n" + tail).strip()
             ok, bad = check_numbers(text, inp)
             if ok:
                 return {"text": text, "generator": "ollama", "numbers_checked": True,
