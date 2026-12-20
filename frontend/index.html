@@ -198,7 +198,7 @@
   .map-zoom button.fit { padding: 0 var(--s3); font-size: 13px; font-weight: 600; }
   .map-zoom button:hover { background: var(--hover); }
   .map-zoom .hint { font-size: 12px; color: var(--ink-2); background: color-mix(in srgb, var(--page) 85%, transparent); padding: 2px 6px; border-radius: 4px; }
-  .pipe-card { position: absolute; top: calc(var(--bar-h) + 12px); left: 28px; width: 310px; max-height: calc(100% - var(--bar-h) - 24px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s4); box-shadow: 0 6px 24px rgba(0, 0, 0, .12); font-size: 13px; }
+  .pipe-card { position: absolute; top: calc(var(--bar-h) + 12px); left: 28px; width: 380px; max-height: calc(100% - var(--bar-h) - 24px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s4); box-shadow: 0 6px 24px rgba(0, 0, 0, .12); font-size: 13px; }
   .pipe-card[hidden] { display: none; }
   .pipe-card h3 { margin: 0 0 4px; font-size: 18px; }
   .pipe-card .status { margin: 0 0 var(--s3); color: var(--ink-2); }
@@ -208,6 +208,8 @@
   .pipe-card dt { color: var(--ink-2); }
   .pipe-card dd { margin: 0; text-align: right; font-weight: 600; }
   .pipe-card dd small { display: block; font-weight: 400; color: var(--ink-2); }
+  .pipe-card dl div { flex-wrap: wrap; }
+  .pipe-card .why { flex-basis: 100%; margin: 3px 0 0; font-size: 12px; line-height: 1.45; color: var(--ink-2); }
   .pipe-card .note { margin: var(--s3) 0 0; font-size: 12px; color: var(--ink-2); }
   .pipe-card .x { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 22px; color: var(--ink-2); cursor: pointer; line-height: 1; }
   .izmir-map { position: relative; margin: var(--s3) 0 var(--s2); }
@@ -930,17 +932,25 @@ function pipeCard(pid) {
   if (k >= 0) status = `<b>Sistemin ${k + 1}. olası borusu.</b>${k === 0 ? " Turuncu daire bunun ortasına çizilir." : ""}`;
   if (pid === leakId) status = "<b>Sızan boru.</b> Bu örnekte sızıntı burada başlatıldı (simülasyon)." + (k === 0 ? " Sistem de burayı 1. sırada gösteriyor." : "");
   const dc = dropCm([p.from, p.to]);
+  const cWord = c == null ? "" : (c >= 130 ? "Bu boru düzgün sayılır (yeni plastik boru gibi)." : (c >= 100 ? "Orta düzeyde." : "Pürüzlü sayılır (eski, paslı boru gibi)."));
   const rows = [
-    ["Uzunluk", `${fmtNum(p.length_m, 1)} m`],
-    ["Çap", dia != null ? `${fmtNum(dia)} mm` : "—"],
-    ["İç yüzey katsayısı", c != null ? `${fmtNum(c)}<small>Hazen-Williams C; yüksek = daha düzgün</small>` : "—"],
-    ["Uçların yüksekliği", `${fmtNum(a.elev, 1)} → ${fmtNum(b.elev, 1)} m`],
-    ["Sızan boruya uzaklık", pid === leakId ? "0 m" : (toLeak == null
-      ? "—<small>Arada vana ya da pompa var; boru yolu yok</small>" : `${fmtNum(toLeak)} m<small>boru boyunca</small>`)],
-    ["Sızıntının yarattığı basınç düşüşü", dc == null ? "—" : `${fmtNum(dc, 1)} cm`],
+    ["Uzunluk", `${fmtNum(p.length_m, 1)} m`,
+      "Sızıntı borunun herhangi bir yerinde olabilir; boru uzadıkça ekibin dinleyerek tarayacağı yol da uzar."],
+    ["Çap", dia != null ? `${fmtNum(dia)} mm` : "—",
+      "Borunun iç genişliği. Geniş borular çok su taşıyan ana hatlardır; haritada kalın çizilir."],
+    ["İç yüzey katsayısı", c != null ? `${fmtNum(c)}<small>Hazen-Williams C</small>` : "—",
+      `Borunun içi ne kadar pürüzsüz? Yüksek değer: su kolay akar, yol boyunca daha az basınç kaybolur. ${cWord}`],
+    ["Uçların yüksekliği", `${fmtNum(a.elev, 1)} → ${fmtNum(b.elev, 1)} m`,
+      "Deniz seviyesinden yükseklik. Alçak yerde basınç yüksektir (10 m aşağısı yaklaşık 1 bar fazla); basınç yüksekse aynı delikten daha çok su kaçar."],
+    ["Sızan boruya uzaklık", pid === leakId ? "0 m" : (toLeak == null ? "—" : `${fmtNum(toLeak)} m<small>boru boyunca</small>`),
+      toLeak == null && pid !== leakId
+        ? "Arada vana ya da pompa var. Yarışma kuralı mesafeyi bunların içinden saymıyor; ama su yine geçtiği için basınç düşüşü burada da görülebilir."
+        : "Boru hattını izleyerek ölçülür. Yarışma kuralı: gösterilen yer sızıntıya 300 m'den yakınsa sızıntı bulunmuş sayılır."],
+    ["Sızıntının yarattığı basınç düşüşü", dc == null ? "—" : `${fmtNum(dc, 1)} cm`,
+      "Bu örnekteki sızıntı yüzünden burada basıncın ne kadar azaldığı. Düşüş büyükse buraya konan ölçer sızıntıyı kolay fark eder; çok küçük düşüş, gün içindeki su kullanımının yarattığı doğal oynamanın içinde kaybolur."],
   ];
   return `<button class="x" type="button" aria-label="Kapat">×</button><h3>Boru ${esc(pid)}</h3><p class="status">${status}</p>
-    <dl>${rows.map(([t, v]) => `<div><dt>${esc(t)}</dt><dd>${v}</dd></div>`).join("")}</dl>
+    <dl>${rows.map(([t, v, w]) => `<div><dt>${esc(t)}</dt><dd>${v}</dd><p class="why">${esc(w)}</p></div>`).join("")}</dl>
     <p class="note">L-Town örnek şebekesi. Çap ve katsayı ayarlanmamış (nominal) modelden; gerçek bir borunun ölçümü değildir.</p>`;
 }
 function sensorCard(nid) {
@@ -950,14 +960,16 @@ function sensorCard(nid) {
   const dc = dropCm([nid]);
   const official = ((state.graph && state.graph.sensors) || []).includes(nid);
   const rows = [
-    ["Yer (düğüm)", esc(nid)],
-    ["Yükseklik", `${fmtNum(n.elev, 1)} m`],
-    ["Sızıntının buradaki basınç düşüşü", dc == null ? "—" : `${fmtNum(dc, 1)} cm`],
-    ["Yarışmanın 33 ölçer noktasından", official ? "Evet" : "Hayır"],
+    ["Yer (düğüm)", esc(nid), "Boruların birleştiği nokta; sahada ölçer hidrant ya da vana odasına takılabilir."],
+    ["Yükseklik", `${fmtNum(n.elev, 1)} m`, "Deniz seviyesinden yükseklik. Alçak noktada basınç daha yüksektir."],
+    ["Sızıntının buradaki basınç düşüşü", dc == null ? "—" : `${fmtNum(dc, 1)} cm`,
+      "Büyükse bu ölçer sızıntıyı kolay fark eder; çok küçükse gün içindeki doğal basınç oynamasının içinde kaybolur."],
+    ["Yarışmanın 33 ölçer noktasından", official ? "Evet" : "Hayır",
+      official ? "Yarışma verisinde bu noktada bir ölçer vardı." : (st.random_band ? "Bu yer rastgele seçildi; yarışmada burada ölçer yoktu." : "Bu yeri yerleşim yöntemimiz seçti; yarışmada burada ölçer yoktu.")],
   ];
   return `<button class="x" type="button" aria-label="Kapat">×</button><h3>Ölçer</h3>
     <p class="status">${moved ? "<b>Alarmdan sonra buraya taşındı.</b>" : `<b>${esc(st.title || "")}</b> düzeninde.`}</p>
-    <dl>${rows.map(([t, v]) => `<div><dt>${esc(t)}</dt><dd>${v}</dd></div>`).join("")}</dl>
+    <dl>${rows.map(([t, v, w]) => `<div><dt>${esc(t)}</dt><dd>${v}</dd><p class="why">${esc(w)}</p></div>`).join("")}</dl>
     <p class="note">Ölçer bulunduğu noktadaki basıncı ölçer. Sistem bütün ölçerlerdeki düşüş desenini, her borudaki olası sızıntının deseniyle karşılaştırıp en çok benzeyen boruyu gösterir.</p>`;
 }
 function showPick(pick) {
