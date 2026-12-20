@@ -223,7 +223,7 @@
   #adm-svg .am { fill: var(--meter); stroke: var(--page); stroke-width: 8px; }
   #adm-svg .alog { stroke: #27AE60; stroke-linecap: round; }
   #adm-svg .alog.open { stroke: #E8432F; } #adm-svg .alog-dot.open { fill: #E8432F; }
-  #adm-svg .ahl { fill: none; stroke: #0A3A5E; stroke-dasharray: 4 3; } #adm-svg .ahl-t { fill: #0A3A5E; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+  #adm-svg .ahl { fill: none; stroke: #0A3A5E; stroke-dasharray: 4 3; } #adm-svg .ahl-t { fill: #0A3A5E; font-weight: 700; } #adm-svg .ahl-bg { fill: #fff; stroke: #0A3A5E; opacity: .95; }
   #adm-svg .acand { stroke: #E8A33B; stroke-linecap: round; stroke-dasharray: 6 4; }
   .adm-ops { margin: 0 0 var(--s4); } .adm-ops .row { display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; }
   .adm-ops .btn { width: auto; }
@@ -1044,11 +1044,15 @@ function admDraw(res) {
   if (ADM.ltown) ADM.log.forEach((lg) => { const e = net.edges.find((x) => x.id === lg.pipe); if (!e) return; const a = net.nodes[e.from], b = net.nodes[e.to], open = lg.status !== "Kapatıldı" ? " open" : "";
     const ln = svgEl("line", { x1: a.x, y1: -a.y, x2: b.x, y2: -b.y, class: "alog" + open }); ln.style.strokeWidth = sw * 4; const t = svgEl("title"); t.textContent = open ? `${lg.pipe}: açık olay (${lg.status})` : `${lg.pipe}: ${lg.repaired}. günde onarıldı`; ln.appendChild(t); g.appendChild(ln);
     const c = svgEl("circle", { cx: (a.x + b.x) / 2, cy: -(a.y + b.y) / 2, r: sw * 4, class: "alog-dot" + open }); c.style.strokeWidth = sw; g.appendChild(c); });
-  if (ADM.ltown && ADM.hl) { const e = net.edges.find((x) => x.id === ADM.hl); if (e) { const a = net.nodes[e.from], b = net.nodes[e.to], cx = (a.x + b.x) / 2, cy = -(a.y + b.y) / 2;
-    const ring = svgEl("circle", { cx, cy, r: sw * 22, class: "ahl" }); ring.style.strokeWidth = sw * 2.5; g.appendChild(ring);
-    const tx = svgEl("text", { x: cx + sw * 26, y: cy - sw * 10, class: "ahl-t" }); tx.style.fontSize = (sw * 16) + "px"; tx.textContent = `${ADM.hl} · ${e.from}–${e.to}`; g.appendChild(tx); } }
   if (ADM.ltown && LIVE.track) LIVE.track.forEach((id) => { const n = net.nodes[id]; if (!n || !Number.isFinite(n.x)) return; const c = svgEl("circle", { cx: n.x, cy: -n.y, r: sw * 9, class: "atrack" }); c.style.strokeWidth = sw * 2; const t = svgEl("title"); t.textContent = `${id}: sızıntıyı izleyen ölçer`; c.appendChild(t); g.appendChild(c); });
   if (res) res.meters.forEach((id, i) => { const n = net.nodes[id]; if (!Number.isFinite(n.x)) return; const c = svgEl("circle", { cx: n.x, cy: -n.y, r: sw * 6, class: "am" }); c.style.strokeWidth = sw * 1.5; const t = svgEl("title"); t.textContent = `Ölçer ${i + 1}: ${id}`; c.appendChild(t); g.appendChild(c); });
+  /* vurgulanan boru: halka + etiket en ustte, olcerlerin ustune binmesin diye halkanin ustunde ve beyaz zeminli */
+  if (ADM.ltown && ADM.hl) { const e = net.edges.find((x) => x.id === ADM.hl); if (e) { const a = net.nodes[e.from], b = net.nodes[e.to], cx = (a.x + b.x) / 2, cy = -(a.y + b.y) / 2;
+    const ring = svgEl("circle", { cx, cy, r: sw * 18, class: "ahl" }); ring.style.strokeWidth = sw * 2; g.appendChild(ring);
+    const fs = sw * 10, label = `${ADM.hl} · ${e.from}–${e.to}`, w = label.length * fs * 0.58 + fs, h = fs * 1.5;
+    const lx = Math.min(Math.max(cx, x0 + w / 2), x1 - w / 2), ly = cy - sw * 18 - h * 0.9;
+    const bg = svgEl("rect", { x: lx - w / 2, y: ly - h / 2, width: w, height: h, rx: h / 4, class: "ahl-bg" }); bg.style.strokeWidth = sw; g.appendChild(bg);
+    const tx = svgEl("text", { x: lx, y: ly, class: "ahl-t", "text-anchor": "middle", "dominant-baseline": "central" }); tx.style.fontSize = fs + "px"; tx.textContent = label; g.appendChild(tx); } }
   svg.appendChild(g);
 }
 const ADM_LAYERS = {
