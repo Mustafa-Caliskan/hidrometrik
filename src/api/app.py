@@ -1,4 +1,4 @@
-"""HidroMetrik FastAPI backend (on-prem, read-only decision support).
+"""HydraMetric FastAPI backend (on-prem, read-only decision support).
 
 Serves the frozen artefacts in ``data/processed/`` (CONTRACTS.md v1.2) and the
 single-page, offline frontend from ``frontend/`` on the same port (no build, no
@@ -38,7 +38,7 @@ ALLOWED_METHODS = ("cusum", "iforest", "threshold")
 TARGET_LOSS_PCT = 25.0
 
 app = FastAPI(
-    title="HidroMetrik",
+    title="HydraMetric",
     version="1.0",
     description="Yeşil Rota — SKA 11: on-prem su kaybı tespit ve 2028 uyum karar destek paneli",
 )

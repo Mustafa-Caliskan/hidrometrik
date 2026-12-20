@@ -1,10 +1,10 @@
-# HidroMetrik — Akıllı ve Düşük Maliyetli Kentsel Su Kayıp Yönetim Sistemi
+# HydraMetric — Akıllı ve Düşük Maliyetli Kentsel Su Kayıp Yönetim Sistemi
 
 > **KodRota Ulusal Hackathon (19–20 Aralık 2026, Burdur MAKÜ) — Takım YokKota** (Mustafa Çalışkan, Nazire, Zeynep)
 > **BM SKA 11:** Sürdürülebilir Şehirler ve Topluluklar (`11.b` + `11.1`, ölçülebilir destek: `6.4 / 6.4.1`)
 > **Kod Teslimi:** 20 Aralık 2026, 12:00 | **Jüri Sunumu:** 20 Aralık 2026, 17:00
 
-## Tek Cümlede HidroMetrik
+## Tek Cümlede HydraMetric
 Burdur gibi SCADA projesi bekleyen veya bütçesi kısıtlı belediyeler için; **1. günden mevcut arıza/kayıp kayıtlarıyla öncelik çıkaran**, eldeki az sayıdaki **gezici/sabit basınç ölçeri en verimli noktalara yerleştiren**, sensör verisinden **gizli boru kaçağını asfalt patlamadan yakalayıp ekibi 300 m'lik arama bölgesine yönlendiren** kurum içi (on-prem Docker) yerli karar destek yazılımı.
 
 ## 3 Katmanlı Mimari
