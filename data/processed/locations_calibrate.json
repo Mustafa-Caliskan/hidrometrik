@@ -1,0 +1,13186 @@
+{
+ "meta": {
+  "schema": "location/v1",
+  "generated_at": "2026-12-20T04:28:45",
+  "git_commit": "ae14f41",
+  "data_kind": "benchmark",
+  "source": "BattLeDIM 2018 SCADA + nominal L-TOWN.inp signatures",
+  "stage": "calibrate",
+  "assumptions": [
+   "2018 kalibrasyon koşusu (bilgi amaçlı); FP=0 kuralı 1-7 Ocak temiz pencerede",
+   "Konum: 33 basınç ölçerinin artık deseni ile nominal tasarım sızıntı imzaları kosinüs benzerliği"
+  ]
+ },
+ "locations": [
+  {
+   "alarm_id": "A-001",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7684,
+    0.7498,
+    0.7287
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-002",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6823,
+    0.6695,
+    0.6547
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-003",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6611,
+    0.6452,
+    0.6272
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-004",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6434,
+    0.6269,
+    0.6082
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-005",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.719,
+    0.6997,
+    0.6779
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-006",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2519,
+    0.222,
+    0.217
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-007",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3232,
+    0.3148,
+    0.3052
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-008",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.243,
+    0.2067,
+    0.2016
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-009",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2229,
+    0.2184,
+    0.2132
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-010",
+   "pipe_ids": [
+    "p657",
+    "p227",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2206,
+    0.2176,
+    0.2151
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-011",
+   "pipe_ids": [
+    "p657",
+    "p253",
+    "p227"
+   ],
+   "pipe_scores": [
+    0.2163,
+    0.2153,
+    0.215
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-012",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2775,
+    0.2706,
+    0.2627
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-013",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2527,
+    0.2263,
+    0.2212
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-014",
+   "pipe_ids": [
+    "p657",
+    "p656",
+    "p655"
+   ],
+   "pipe_scores": [
+    0.2238,
+    0.2182,
+    0.213
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-015",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2542,
+    0.216,
+    0.2109
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-016",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2748,
+    0.267,
+    0.2583
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-017",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.248,
+    0.2213,
+    0.2162
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-018",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2469,
+    0.2399,
+    0.2319
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-019",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.75,
+    0.7321,
+    0.7117
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-020",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6966,
+    0.6785,
+    0.658
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-021",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7195,
+    0.7006,
+    0.6792
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-022",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7167,
+    0.7003,
+    0.6816
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-023",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7263,
+    0.7078,
+    0.6869
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-024",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6866,
+    0.6689,
+    0.6489
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-025",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6711,
+    0.6548,
+    0.6364
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-026",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7674,
+    0.7499,
+    0.73
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-027",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.8268,
+    0.8103,
+    0.7915
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-028",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.8126,
+    0.8,
+    0.7853
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-029",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7063,
+    0.6882,
+    0.6678
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-030",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7537,
+    0.7339,
+    0.7114
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-031",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6886,
+    0.6708,
+    0.6507
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-032",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7314,
+    0.7128,
+    0.6918
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-033",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7291,
+    0.7098,
+    0.6881
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-034",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6711,
+    0.6543,
+    0.6353
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-035",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6435,
+    0.6269,
+    0.6081
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-036",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7162,
+    0.6965,
+    0.6743
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-037",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.629,
+    0.6131,
+    0.5951
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-038",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7655,
+    0.7531,
+    0.7387
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-039",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6435,
+    0.6293,
+    0.613
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-040",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7604,
+    0.7401,
+    0.7172
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-041",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7679,
+    0.7484,
+    0.7262
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-042",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6215,
+    0.6064,
+    0.5892
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-043",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6247,
+    0.6105,
+    0.5944
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-044",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7199,
+    0.7026,
+    0.6831
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-045",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7594,
+    0.7421,
+    0.7224
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-046",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5855,
+    0.5707,
+    0.5541
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-047",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.766,
+    0.7474,
+    0.7262
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-048",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7047,
+    0.6972,
+    0.6883
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-049",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6304,
+    0.6151,
+    0.5977
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-050",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7415,
+    0.7221,
+    0.7002
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-051",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6464,
+    0.6306,
+    0.6127
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-052",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7035,
+    0.6847,
+    0.6635
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-053",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.637,
+    0.621,
+    0.6029
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-054",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7225,
+    0.7058,
+    0.6868
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-055",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6485,
+    0.6319,
+    0.613
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-056",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5666,
+    0.5524,
+    0.5362
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-057",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7489,
+    0.7349,
+    0.7187
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-058",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7489,
+    0.7334,
+    0.7157
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-059",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5964,
+    0.588,
+    0.5781
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-060",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5733,
+    0.5608,
+    0.5466
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-061",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.749,
+    0.7311,
+    0.7109
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-062",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5762,
+    0.5622,
+    0.5462
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-063",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6753,
+    0.6576,
+    0.6377
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-064",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6533,
+    0.6384,
+    0.6215
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-065",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5054,
+    0.4931,
+    0.4793
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-066",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5207,
+    0.508,
+    0.4935
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-067",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6511,
+    0.6337,
+    0.614
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-068",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4799,
+    0.4695,
+    0.4577
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-069",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6367,
+    0.6223,
+    0.6058
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-070",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4617,
+    0.4501,
+    0.4369
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-071",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5524,
+    0.5382,
+    0.5222
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-072",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4643,
+    0.4526,
+    0.4394
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-073",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6007,
+    0.5856,
+    0.5685
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-074",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5353,
+    0.5214,
+    0.5057
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-075",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6821,
+    0.6676,
+    0.6511
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-076",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7669,
+    0.7487,
+    0.7279
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-077",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6221,
+    0.6123,
+    0.6009
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-078",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3126,
+    0.3118,
+    0.3115
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-079",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3114,
+    0.3106,
+    0.3104
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-080",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2788,
+    0.2785,
+    0.2783
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-081",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2801,
+    0.2797,
+    0.2795
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-082",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3041,
+    0.3036,
+    0.3035
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-083",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3112,
+    0.3106,
+    0.3103
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-084",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3021,
+    0.3014,
+    0.3011
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-085",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.275,
+    0.2746,
+    0.2745
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-086",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3122,
+    0.3115,
+    0.3113
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-087",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3105,
+    0.3094,
+    0.309
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-088",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2795,
+    0.2791,
+    0.2789
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-089",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3038,
+    0.3034,
+    0.3033
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-090",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3097,
+    0.309,
+    0.3088
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-091",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3089,
+    0.3081,
+    0.3078
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-092",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2838,
+    0.2836,
+    0.2836
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-093",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2759,
+    0.2759,
+    0.2758
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-094",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3036,
+    0.3032,
+    0.303
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-095",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3071,
+    0.3063,
+    0.306
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-096",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2747,
+    0.2746,
+    0.2746
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-097",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3039,
+    0.3034,
+    0.3032
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-098",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3092,
+    0.3084,
+    0.3082
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-099",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3029,
+    0.3022,
+    0.302
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-100",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2782,
+    0.2778,
+    0.2776
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-101",
+   "pipe_ids": [
+    "p76",
+    "p157",
+    "p674"
+   ],
+   "pipe_scores": [
+    0.275,
+    0.275,
+    0.275
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-102",
+   "pipe_ids": [
+    "p160",
+    "p145",
+    "p679"
+   ],
+   "pipe_scores": [
+    0.2759,
+    0.2759,
+    0.2759
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-103",
+   "pipe_ids": [
+    "p74",
+    "p680",
+    "p159"
+   ],
+   "pipe_scores": [
+    0.279,
+    0.279,
+    0.279
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-104",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3078,
+    0.3068,
+    0.3065
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-105",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2741,
+    0.2737,
+    0.2736
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-106",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.279,
+    0.2785,
+    0.2783
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-107",
+   "pipe_ids": [
+    "p737",
+    "p78",
+    "p207"
+   ],
+   "pipe_scores": [
+    0.2811,
+    0.2811,
+    0.2811
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-108",
+   "pipe_ids": [
+    "p157",
+    "p75",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2938,
+    0.2938,
+    0.2938
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-109",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3032,
+    0.3029,
+    0.3028
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-110",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3092,
+    0.3084,
+    0.3081
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-111",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.271,
+    0.2706,
+    0.2705
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-112",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2736,
+    0.2733,
+    0.2732
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-113",
+   "pipe_ids": [
+    "p157",
+    "p75",
+    "p673"
+   ],
+   "pipe_scores": [
+    0.2728,
+    0.2728,
+    0.2728
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-114",
+   "pipe_ids": [
+    "p145",
+    "p680",
+    "p160"
+   ],
+   "pipe_scores": [
+    0.2755,
+    0.2755,
+    0.2755
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-115",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2976,
+    0.2972,
+    0.297
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-116",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3079,
+    0.3068,
+    0.3065
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-117",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2713,
+    0.2709,
+    0.2708
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-118",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2767,
+    0.2762,
+    0.276
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-119",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2796,
+    0.2796,
+    0.2795
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-120",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3075,
+    0.3068,
+    0.3065
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-121",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2732,
+    0.273,
+    0.2729
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-122",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2772,
+    0.2768,
+    0.2767
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-123",
+   "pipe_ids": [
+    "p157",
+    "p75",
+    "p673"
+   ],
+   "pipe_scores": [
+    0.2772,
+    0.2772,
+    0.2772
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-124",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2964,
+    0.2963,
+    0.2963
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-125",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2734,
+    0.2733,
+    0.2732
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-126",
+   "pipe_ids": [
+    "p159",
+    "p673",
+    "p75"
+   ],
+   "pipe_scores": [
+    0.279,
+    0.279,
+    0.2789
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-127",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2859,
+    0.2856,
+    0.2855
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-128",
+   "pipe_ids": [
+    "p76",
+    "p674",
+    "p157"
+   ],
+   "pipe_scores": [
+    0.2738,
+    0.2738,
+    0.2738
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-129",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2774,
+    0.2774,
+    0.2774
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-130",
+   "pipe_ids": [
+    "p674",
+    "p155",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2777,
+    0.2777,
+    0.2777
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-131",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p155"
+   ],
+   "pipe_scores": [
+    0.2709,
+    0.2638,
+    0.2636
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-132",
+   "pipe_ids": [
+    "p75",
+    "p157",
+    "p673"
+   ],
+   "pipe_scores": [
+    0.2682,
+    0.2682,
+    0.2682
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-133",
+   "pipe_ids": [
+    "p73",
+    "p146",
+    "p679"
+   ],
+   "pipe_scores": [
+    0.2727,
+    0.2727,
+    0.2727
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-134",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2951,
+    0.2947,
+    0.2945
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-135",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2768,
+    0.2763,
+    0.2762
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-136",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2748,
+    0.2747,
+    0.2747
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-137",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.3031,
+    0.3023,
+    0.302
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-138",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2741,
+    0.2737,
+    0.2735
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-139",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2763,
+    0.276,
+    0.2758
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-140",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2759,
+    0.2751,
+    0.2748
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-141",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.279,
+    0.2783,
+    0.2781
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-142",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2797,
+    0.2795,
+    0.2794
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-143",
+   "pipe_ids": [
+    "p74",
+    "p680",
+    "p145"
+   ],
+   "pipe_scores": [
+    0.2797,
+    0.2797,
+    0.2797
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-144",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2905,
+    0.2904,
+    0.2903
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-145",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2732,
+    0.2729,
+    0.2727
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-146",
+   "pipe_ids": [
+    "p674",
+    "p76",
+    "p155"
+   ],
+   "pipe_scores": [
+    0.2786,
+    0.2786,
+    0.2785
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-147",
+   "pipe_ids": [
+    "p155",
+    "p674",
+    "p76"
+   ],
+   "pipe_scores": [
+    0.2693,
+    0.2692,
+    0.2691
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-148",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p155"
+   ],
+   "pipe_scores": [
+    0.2332,
+    0.2285,
+    0.2237
+   ],
+   "radius_m": 300,
+   "center_node": "n229"
+  },
+  {
+   "alarm_id": "A-149",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3402,
+    0.3322,
+    0.3231
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-150",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2678,
+    0.2613,
+    0.254
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-151",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3075,
+    0.3006,
+    0.2926
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-152",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2917,
+    0.2847,
+    0.2768
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-153",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3168,
+    0.3092,
+    0.3006
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-154",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3184,
+    0.3103,
+    0.3011
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-155",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3185,
+    0.31,
+    0.3005
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-156",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2997,
+    0.2923,
+    0.284
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-157",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2943,
+    0.287,
+    0.2789
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-158",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.366,
+    0.3566,
+    0.346
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-159",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3728,
+    0.3627,
+    0.3512
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-160",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3002,
+    0.2924,
+    0.2835
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-161",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3232,
+    0.3146,
+    0.3048
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-162",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2895,
+    0.2818,
+    0.2731
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-163",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2484,
+    0.2423,
+    0.2354
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-164",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2587,
+    0.2541,
+    0.2487
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-165",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4389,
+    0.4286,
+    0.4169
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-166",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4659,
+    0.4549,
+    0.4423
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-167",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2747,
+    0.2701,
+    0.2647
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-168",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p102"
+   ],
+   "pipe_scores": [
+    0.2534,
+    0.248,
+    0.2456
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-169",
+   "pipe_ids": [
+    "p253",
+    "p438",
+    "p254"
+   ],
+   "pipe_scores": [
+    0.2437,
+    0.239,
+    0.2378
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-170",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p102"
+   ],
+   "pipe_scores": [
+    0.2478,
+    0.2422,
+    0.2376
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-171",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3201,
+    0.313,
+    0.3049
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-172",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.284,
+    0.2799,
+    0.275
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-173",
+   "pipe_ids": [
+    "p102",
+    "p108",
+    "p109"
+   ],
+   "pipe_scores": [
+    0.246,
+    0.2437,
+    0.2428
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-174",
+   "pipe_ids": [
+    "p102",
+    "p108",
+    "p109"
+   ],
+   "pipe_scores": [
+    0.242,
+    0.2398,
+    0.2387
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-175",
+   "pipe_ids": [
+    "p102",
+    "p108",
+    "p438"
+   ],
+   "pipe_scores": [
+    0.2377,
+    0.2357,
+    0.2351
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-176",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2595,
+    0.254,
+    0.2477
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-177",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3798,
+    0.3705,
+    0.36
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-178",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4281,
+    0.4177,
+    0.4059
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-179",
+   "pipe_ids": [
+    "p253",
+    "p102",
+    "p254"
+   ],
+   "pipe_scores": [
+    0.2458,
+    0.2422,
+    0.2406
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-180",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p102"
+   ],
+   "pipe_scores": [
+    0.2439,
+    0.2381,
+    0.238
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-181",
+   "pipe_ids": [
+    "p253",
+    "p102",
+    "p438"
+   ],
+   "pipe_scores": [
+    0.2358,
+    0.2343,
+    0.2338
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-182",
+   "pipe_ids": [
+    "p102",
+    "p109",
+    "p108"
+   ],
+   "pipe_scores": [
+    0.2396,
+    0.2389,
+    0.2326
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-183",
+   "pipe_ids": [
+    "p102",
+    "p109",
+    "p108"
+   ],
+   "pipe_scores": [
+    0.2315,
+    0.2305,
+    0.2252
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-184",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.231,
+    0.2289,
+    0.2263
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-185",
+   "pipe_ids": [
+    "p102",
+    "p108",
+    "p109"
+   ],
+   "pipe_scores": [
+    0.2409,
+    0.2389,
+    0.2375
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-186",
+   "pipe_ids": [
+    "p102",
+    "p108",
+    "p109"
+   ],
+   "pipe_scores": [
+    0.2406,
+    0.2387,
+    0.237
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-187",
+   "pipe_ids": [
+    "p102",
+    "p109",
+    "p108"
+   ],
+   "pipe_scores": [
+    0.243,
+    0.2422,
+    0.2361
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-188",
+   "pipe_ids": [
+    "p102",
+    "p109",
+    "p108"
+   ],
+   "pipe_scores": [
+    0.2287,
+    0.2278,
+    0.2222
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-189",
+   "pipe_ids": [
+    "p102",
+    "p109",
+    "p108"
+   ],
+   "pipe_scores": [
+    0.2306,
+    0.2285,
+    0.226
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-190",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p102"
+   ],
+   "pipe_scores": [
+    0.2339,
+    0.2284,
+    0.2272
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-191",
+   "pipe_ids": [
+    "p102",
+    "p253",
+    "p108"
+   ],
+   "pipe_scores": [
+    0.2392,
+    0.2372,
+    0.2371
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-192",
+   "pipe_ids": [
+    "p102",
+    "p109",
+    "p108"
+   ],
+   "pipe_scores": [
+    0.2574,
+    0.2547,
+    0.2539
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-193",
+   "pipe_ids": [
+    "p102",
+    "p109",
+    "p108"
+   ],
+   "pipe_scores": [
+    0.2676,
+    0.2657,
+    0.2626
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-194",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4691,
+    0.4569,
+    0.4431
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-195",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5284,
+    0.5145,
+    0.4987
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-196",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4763,
+    0.4648,
+    0.4517
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-197",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4,
+    0.3906,
+    0.3799
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-198",
+   "pipe_ids": [
+    "p253",
+    "p102",
+    "p254"
+   ],
+   "pipe_scores": [
+    0.2476,
+    0.2442,
+    0.2419
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-199",
+   "pipe_ids": [
+    "p102",
+    "p108",
+    "p109"
+   ],
+   "pipe_scores": [
+    0.2496,
+    0.2468,
+    0.2467
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-200",
+   "pipe_ids": [
+    "p102",
+    "p109",
+    "p108"
+   ],
+   "pipe_scores": [
+    0.2512,
+    0.2484,
+    0.2481
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-201",
+   "pipe_ids": [
+    "p253",
+    "p102",
+    "p109"
+   ],
+   "pipe_scores": [
+    0.2428,
+    0.2407,
+    0.2394
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-202",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3874,
+    0.3771,
+    0.3654
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-203",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3231,
+    0.3147,
+    0.3052
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-204",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2685,
+    0.2616,
+    0.2538
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-205",
+   "pipe_ids": [
+    "p253",
+    "p102",
+    "p109"
+   ],
+   "pipe_scores": [
+    0.2448,
+    0.2446,
+    0.2425
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-206",
+   "pipe_ids": [
+    "p102",
+    "p438",
+    "p108"
+   ],
+   "pipe_scores": [
+    0.2344,
+    0.2334,
+    0.2324
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-207",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2747,
+    0.269,
+    0.2625
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-208",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3029,
+    0.2972,
+    0.2906
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-209",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3822,
+    0.374,
+    0.3645
+   ],
+   "radius_m": 300,
+   "center_node": "n114"
+  },
+  {
+   "alarm_id": "A-210",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5672,
+    0.5572,
+    0.5456
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-211",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7731,
+    0.7549,
+    0.7342
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-212",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7254,
+    0.7061,
+    0.6843
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-213",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7647,
+    0.746,
+    0.7248
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-214",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7437,
+    0.7243,
+    0.7023
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-215",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7239,
+    0.707,
+    0.6879
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-216",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7417,
+    0.7233,
+    0.7025
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-217",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7704,
+    0.7504,
+    0.7277
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-218",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6915,
+    0.6782,
+    0.663
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-219",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7236,
+    0.7051,
+    0.6842
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-220",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6982,
+    0.6794,
+    0.6582
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-221",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7272,
+    0.7092,
+    0.6888
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-222",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7661,
+    0.7455,
+    0.7223
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-223",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7382,
+    0.7212,
+    0.7018
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-224",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7244,
+    0.7059,
+    0.6849
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-225",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6957,
+    0.6772,
+    0.6564
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-226",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7264,
+    0.7086,
+    0.6883
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-227",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7247,
+    0.7052,
+    0.6832
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-228",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7105,
+    0.6913,
+    0.6696
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-229",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7966,
+    0.7769,
+    0.7545
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-230",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7077,
+    0.6889,
+    0.6677
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-231",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6866,
+    0.6682,
+    0.6474
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-232",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7071,
+    0.6881,
+    0.6667
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-233",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7405,
+    0.7226,
+    0.7023
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-234",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7483,
+    0.73,
+    0.7094
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-235",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7239,
+    0.707,
+    0.6877
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-236",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7141,
+    0.6958,
+    0.6751
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-237",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7207,
+    0.7021,
+    0.681
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-238",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7275,
+    0.7094,
+    0.689
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-239",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.677,
+    0.6589,
+    0.6385
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-240",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6936,
+    0.6758,
+    0.6557
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-241",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6605,
+    0.645,
+    0.6275
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-242",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6987,
+    0.6804,
+    0.6597
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-243",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6904,
+    0.6733,
+    0.654
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-244",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6689,
+    0.6507,
+    0.6302
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-245",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6973,
+    0.6813,
+    0.663
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-246",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6771,
+    0.6602,
+    0.641
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-247",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.683,
+    0.6652,
+    0.6451
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-248",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6754,
+    0.6582,
+    0.6388
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-249",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6824,
+    0.6666,
+    0.6486
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-250",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7364,
+    0.7187,
+    0.6986
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-251",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6498,
+    0.6337,
+    0.6156
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-252",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6457,
+    0.6304,
+    0.6131
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-253",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6675,
+    0.6509,
+    0.6321
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-254",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6416,
+    0.6243,
+    0.6048
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-255",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6505,
+    0.6331,
+    0.6135
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-256",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.665,
+    0.6482,
+    0.6291
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-257",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6832,
+    0.6676,
+    0.6498
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-258",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6797,
+    0.6625,
+    0.6431
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-259",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6759,
+    0.6588,
+    0.6394
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-260",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6829,
+    0.6652,
+    0.6451
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-261",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6817,
+    0.6703,
+    0.6571
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-262",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6719,
+    0.6547,
+    0.6353
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-263",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5969,
+    0.5812,
+    0.5634
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-264",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7304,
+    0.7107,
+    0.6885
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-265",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.646,
+    0.6289,
+    0.6095
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-266",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5698,
+    0.5547,
+    0.5376
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-267",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6339,
+    0.6224,
+    0.6091
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-268",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4796,
+    0.4668,
+    0.4523
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-269",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5818,
+    0.5671,
+    0.5505
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-270",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5119,
+    0.4997,
+    0.486
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-271",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3645,
+    0.3544,
+    0.3431
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-272",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7139,
+    0.6945,
+    0.6726
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-273",
+   "pipe_ids": [
+    "p227",
+    "p253",
+    "p254"
+   ],
+   "pipe_scores": [
+    0.3137,
+    0.2688,
+    0.2618
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-274",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.449,
+    0.4399,
+    0.4294
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-275",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.3196,
+    0.2349,
+    0.23
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-276",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.377,
+    0.3671,
+    0.3559
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-277",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.3182,
+    0.2278,
+    0.2228
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-278",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3294,
+    0.32,
+    0.3094
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-279",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.3225,
+    0.2354,
+    0.2304
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-280",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.3149,
+    0.225,
+    0.2198
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-281",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2784,
+    0.2121,
+    0.2066
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-282",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.3253,
+    0.2325,
+    0.2274
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-283",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.3182,
+    0.2329,
+    0.2279
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-284",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.283,
+    0.2152,
+    0.2095
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-285",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2954,
+    0.2139,
+    0.2082
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-286",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.3121,
+    0.2355,
+    0.2302
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-287",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.3121,
+    0.2323,
+    0.227
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-288",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.3209,
+    0.2315,
+    0.2263
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-289",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.277,
+    0.2178,
+    0.2122
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-290",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.3077,
+    0.2293,
+    0.2239
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-291",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2669,
+    0.2148,
+    0.2089
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-292",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.3115,
+    0.2275,
+    0.222
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-293",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2918,
+    0.2247,
+    0.219
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-294",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2643,
+    0.2146,
+    0.2086
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-295",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2927,
+    0.2187,
+    0.213
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-296",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.3037,
+    0.2281,
+    0.2225
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-297",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2906,
+    0.2205,
+    0.2148
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-298",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2713,
+    0.2161,
+    0.2102
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-299",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2118,
+    0.1626,
+    0.1574
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-300",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2053,
+    0.1526,
+    0.1477
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-301",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.242,
+    0.1644,
+    0.16
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-302",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2097,
+    0.1746,
+    0.1695
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-303",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1958,
+    0.1675,
+    0.1625
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-304",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1995,
+    0.1528,
+    0.1479
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-305",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1993,
+    0.155,
+    0.1501
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-306",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2367,
+    0.1689,
+    0.1643
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-307",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2283,
+    0.1743,
+    0.1695
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-308",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1955,
+    0.1604,
+    0.1553
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-309",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1942,
+    0.1491,
+    0.1441
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-310",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1957,
+    0.1491,
+    0.1441
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-311",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2448,
+    0.1683,
+    0.1638
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-312",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2311,
+    0.1742,
+    0.1694
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-313",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1924,
+    0.1602,
+    0.1551
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-314",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1912,
+    0.151,
+    0.146
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-315",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2331,
+    0.1681,
+    0.1636
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-316",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2396,
+    0.1725,
+    0.1679
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-317",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2127,
+    0.2065,
+    0.1995
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-318",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1998,
+    0.1479,
+    0.1431
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-319",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2393,
+    0.1679,
+    0.1634
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-320",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2188,
+    0.1762,
+    0.1713
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-321",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1948,
+    0.17,
+    0.1649
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-322",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1917,
+    0.1492,
+    0.1443
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-323",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2268,
+    0.1609,
+    0.1563
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-324",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2364,
+    0.1674,
+    0.163
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-325",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2277,
+    0.1751,
+    0.1703
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-326",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1986,
+    0.1577,
+    0.1527
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-327",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1953,
+    0.1505,
+    0.1455
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-328",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2111,
+    0.1573,
+    0.1525
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-329",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.241,
+    0.1689,
+    0.1645
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-330",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2174,
+    0.1733,
+    0.1684
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-331",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1973,
+    0.1576,
+    0.1526
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-332",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2428,
+    0.1687,
+    0.1643
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-333",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2262,
+    0.1717,
+    0.1669
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-334",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2002,
+    0.1553,
+    0.1503
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-335",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2391,
+    0.1699,
+    0.1654
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-336",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2382,
+    0.1717,
+    0.1669
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-337",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1965,
+    0.1494,
+    0.1444
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-338",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1987,
+    0.1499,
+    0.145
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-339",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2366,
+    0.1681,
+    0.1636
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-340",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2269,
+    0.1756,
+    0.1707
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-341",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1938,
+    0.1496,
+    0.1447
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-342",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2151,
+    0.1578,
+    0.1531
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-343",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2374,
+    0.1675,
+    0.1631
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-344",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.2332,
+    0.1742,
+    0.1694
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-345",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.196,
+    0.1508,
+    0.1457
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-346",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.1992,
+    0.1458,
+    0.141
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-347",
+   "pipe_ids": [
+    "p227",
+    "p657",
+    "p656"
+   ],
+   "pipe_scores": [
+    0.231,
+    0.1671,
+    0.1626
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-348",
+   "pipe_ids": [
+    "p497",
+    "p498",
+    "p253"
+   ],
+   "pipe_scores": [
+    0.1498,
+    0.1388,
+    0.1363
+   ],
+   "radius_m": 300,
+   "center_node": "n506"
+  },
+  {
+   "alarm_id": "A-349",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p497"
+   ],
+   "pipe_scores": [
+    0.1585,
+    0.1542,
+    0.1501
+   ],
+   "radius_m": 300,
+   "center_node": "n506"
+  },
+  {
+   "alarm_id": "A-350",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.1893,
+    0.1842,
+    0.1784
+   ],
+   "radius_m": 300,
+   "center_node": "n506"
+  },
+  {
+   "alarm_id": "A-351",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3073,
+    0.2991,
+    0.2898
+   ],
+   "radius_m": 300,
+   "center_node": "n506"
+  },
+  {
+   "alarm_id": "A-352",
+   "pipe_ids": [
+    "p497",
+    "p498",
+    "p476"
+   ],
+   "pipe_scores": [
+    0.1473,
+    0.1361,
+    0.1272
+   ],
+   "radius_m": 300,
+   "center_node": "n506"
+  },
+  {
+   "alarm_id": "A-353",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.1957,
+    0.1904,
+    0.1844
+   ],
+   "radius_m": 300,
+   "center_node": "n506"
+  },
+  {
+   "alarm_id": "A-354",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.1639,
+    0.1608,
+    0.1571
+   ],
+   "radius_m": 300,
+   "center_node": "n506"
+  },
+  {
+   "alarm_id": "A-355",
+   "pipe_ids": [
+    "p497",
+    "p498",
+    "p476"
+   ],
+   "pipe_scores": [
+    0.1542,
+    0.1429,
+    0.1338
+   ],
+   "radius_m": 300,
+   "center_node": "n506"
+  },
+  {
+   "alarm_id": "A-356",
+   "pipe_ids": [
+    "p497",
+    "p498",
+    "p476"
+   ],
+   "pipe_scores": [
+    0.1481,
+    0.1368,
+    0.1278
+   ],
+   "radius_m": 300,
+   "center_node": "n506"
+  },
+  {
+   "alarm_id": "A-357",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2015,
+    0.1964,
+    0.1907
+   ],
+   "radius_m": 300,
+   "center_node": "n506"
+  },
+  {
+   "alarm_id": "A-358",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.2603,
+    0.2559,
+    0.2393
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-359",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.273,
+    0.2685,
+    0.2517
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-360",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.2727,
+    0.2682,
+    0.2514
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-361",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3402,
+    0.3353,
+    0.3167
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-362",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3418,
+    0.3369,
+    0.3183
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-363",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3419,
+    0.3369,
+    0.3185
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-364",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3443,
+    0.3395,
+    0.3214
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-365",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3411,
+    0.3363,
+    0.318
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-366",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3429,
+    0.3379,
+    0.3195
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-367",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3443,
+    0.3395,
+    0.3213
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-368",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3396,
+    0.3348,
+    0.3166
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-369",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3301,
+    0.3253,
+    0.3073
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-370",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3428,
+    0.338,
+    0.3199
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-371",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3415,
+    0.3366,
+    0.3184
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-372",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3377,
+    0.3328,
+    0.3144
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-373",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3425,
+    0.3377,
+    0.3196
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-374",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3369,
+    0.3321,
+    0.314
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-375",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3394,
+    0.3345,
+    0.3162
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-376",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3442,
+    0.3393,
+    0.3212
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-377",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3395,
+    0.3346,
+    0.3163
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-378",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3423,
+    0.3373,
+    0.3188
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-379",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3432,
+    0.3384,
+    0.3204
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-380",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.336,
+    0.3312,
+    0.3129
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-381",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3414,
+    0.3365,
+    0.318
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-382",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3435,
+    0.3388,
+    0.3207
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-383",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3369,
+    0.3321,
+    0.314
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-384",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3415,
+    0.3366,
+    0.3181
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-385",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3446,
+    0.3398,
+    0.3218
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-386",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3403,
+    0.3355,
+    0.3173
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-387",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3374,
+    0.3325,
+    0.3141
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-388",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3435,
+    0.3387,
+    0.3206
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-389",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3408,
+    0.3359,
+    0.3175
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-390",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3425,
+    0.3375,
+    0.319
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-391",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.344,
+    0.3392,
+    0.3211
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-392",
+   "pipe_ids": [
+    "p837",
+    "p181",
+    "p838"
+   ],
+   "pipe_scores": [
+    0.3285,
+    0.3239,
+    0.3064
+   ],
+   "radius_m": 300,
+   "center_node": "n296"
+  },
+  {
+   "alarm_id": "A-393",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.612,
+    0.5981,
+    0.5823
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-394",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7832,
+    0.7648,
+    0.744
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-395",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6014,
+    0.5859,
+    0.5684
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-396",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6059,
+    0.59,
+    0.572
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-397",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6081,
+    0.592,
+    0.5737
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-398",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5942,
+    0.5797,
+    0.5632
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-399",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5864,
+    0.5724,
+    0.5566
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-400",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5836,
+    0.5685,
+    0.5514
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-401",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.609,
+    0.5938,
+    0.5766
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-402",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5831,
+    0.5706,
+    0.5562
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-403",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5951,
+    0.581,
+    0.565
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-404",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6049,
+    0.589,
+    0.571
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-405",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7513,
+    0.7297,
+    0.7053
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-406",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7516,
+    0.7301,
+    0.706
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-407",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6389,
+    0.6222,
+    0.6034
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-408",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5961,
+    0.5835,
+    0.569
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-409",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6887,
+    0.6724,
+    0.6538
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-410",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6393,
+    0.6223,
+    0.6031
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-411",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.645,
+    0.6285,
+    0.6099
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-412",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6146,
+    0.5982,
+    0.5797
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-413",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6326,
+    0.6178,
+    0.601
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-414",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6046,
+    0.5882,
+    0.5697
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-415",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7202,
+    0.6988,
+    0.6747
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-416",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6391,
+    0.622,
+    0.6028
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-417",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6167,
+    0.6005,
+    0.5822
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-418",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7986,
+    0.7793,
+    0.7574
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-419",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6235,
+    0.6099,
+    0.5944
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-420",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5906,
+    0.5763,
+    0.5602
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-421",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.613,
+    0.5983,
+    0.5817
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-422",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6178,
+    0.6035,
+    0.5872
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-423",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5863,
+    0.5717,
+    0.555
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-424",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6076,
+    0.5927,
+    0.5757
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-425",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5845,
+    0.5702,
+    0.5541
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-426",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5652,
+    0.5502,
+    0.5333
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-427",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7536,
+    0.732,
+    0.7076
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-428",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5714,
+    0.5569,
+    0.5405
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-429",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7457,
+    0.7243,
+    0.7002
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-430",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5773,
+    0.562,
+    0.5447
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-431",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6012,
+    0.5847,
+    0.566
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-432",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7842,
+    0.7697,
+    0.753
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-433",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.611,
+    0.5975,
+    0.582
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-434",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6468,
+    0.6299,
+    0.6108
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-435",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6192,
+    0.6045,
+    0.5879
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-436",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6076,
+    0.5934,
+    0.5774
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-437",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7103,
+    0.699,
+    0.6858
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-438",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7303,
+    0.7105,
+    0.6883
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-439",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6113,
+    0.5962,
+    0.579
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-440",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5881,
+    0.5741,
+    0.5582
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-441",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6576,
+    0.6423,
+    0.625
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-442",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6469,
+    0.6351,
+    0.6215
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-443",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6007,
+    0.5911,
+    0.58
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-444",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5245,
+    0.5115,
+    0.4968
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-445",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5735,
+    0.5596,
+    0.5439
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-446",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5711,
+    0.5572,
+    0.5415
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-447",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5501,
+    0.5363,
+    0.5206
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-448",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5715,
+    0.5585,
+    0.5437
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-449",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5555,
+    0.5431,
+    0.5289
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-450",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5676,
+    0.556,
+    0.5427
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-451",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7928,
+    0.7779,
+    0.7608
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-452",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6203,
+    0.6057,
+    0.5891
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-453",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.641,
+    0.626,
+    0.6088
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-454",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.612,
+    0.5999,
+    0.586
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-455",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4755,
+    0.4642,
+    0.4513
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-456",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6602,
+    0.6436,
+    0.6249
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-457",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5355,
+    0.5221,
+    0.5069
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-458",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5474,
+    0.5328,
+    0.5164
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-459",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7697,
+    0.7533,
+    0.7345
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-460",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.716,
+    0.7041,
+    0.6904
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-461",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5715,
+    0.5595,
+    0.5459
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-462",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5342,
+    0.5282,
+    0.521
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-463",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5354,
+    0.5259,
+    0.5149
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-464",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.556,
+    0.5455,
+    0.5334
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-465",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5708,
+    0.5604,
+    0.5483
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-466",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5367,
+    0.5248,
+    0.5113
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-467",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5755,
+    0.564,
+    0.5509
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-468",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5435,
+    0.5333,
+    0.5215
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-469",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5989,
+    0.5898,
+    0.5792
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-470",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.594,
+    0.584,
+    0.5725
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-471",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.7052,
+    0.6918,
+    0.6763
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-472",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6224,
+    0.6119,
+    0.5997
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-473",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5215,
+    0.5139,
+    0.5051
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-474",
+   "pipe_ids": [
+    "p256",
+    "p255",
+    "p257"
+   ],
+   "pipe_scores": [
+    0.5425,
+    0.5417,
+    0.5414
+   ],
+   "radius_m": 300,
+   "center_node": "n429"
+  },
+  {
+   "alarm_id": "A-475",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6467,
+    0.6322,
+    0.6156
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-476",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2294,
+    0.2171,
+    0.2101
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-477",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.255,
+    0.2511,
+    0.2437
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-478",
+   "pipe_ids": [
+    "p858",
+    "p857",
+    "p859"
+   ],
+   "pipe_scores": [
+    0.2503,
+    0.2431,
+    0.2367
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-479",
+   "pipe_ids": [
+    "p858",
+    "p857",
+    "p859"
+   ],
+   "pipe_scores": [
+    0.2506,
+    0.2437,
+    0.2374
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-480",
+   "pipe_ids": [
+    "p858",
+    "p857",
+    "p227"
+   ],
+   "pipe_scores": [
+    0.2506,
+    0.2436,
+    0.2434
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-481",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2621,
+    0.243,
+    0.2353
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-482",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4624,
+    0.4518,
+    0.4398
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-483",
+   "pipe_ids": [
+    "p858",
+    "p857",
+    "p227"
+   ],
+   "pipe_scores": [
+    0.2451,
+    0.2382,
+    0.2345
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-484",
+   "pipe_ids": [
+    "p858",
+    "p857",
+    "p227"
+   ],
+   "pipe_scores": [
+    0.2495,
+    0.2425,
+    0.2401
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-485",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2524,
+    0.2453,
+    0.2379
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-486",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2461,
+    0.2325,
+    0.225
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-487",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2546,
+    0.2524,
+    0.2497
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-488",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2709,
+    0.2669,
+    0.2622
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-489",
+   "pipe_ids": [
+    "p858",
+    "p857",
+    "p227"
+   ],
+   "pipe_scores": [
+    0.2493,
+    0.2423,
+    0.2417
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-490",
+   "pipe_ids": [
+    "p227",
+    "p253",
+    "p254"
+   ],
+   "pipe_scores": [
+    0.2528,
+    0.2474,
+    0.2433
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-491",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2936,
+    0.2886,
+    0.2827
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-492",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2643,
+    0.2614,
+    0.2579
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-493",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2251,
+    0.2227,
+    0.2198
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-494",
+   "pipe_ids": [
+    "p858",
+    "p227",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.231,
+    0.225,
+    0.224
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-495",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2348,
+    0.2139,
+    0.207
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-496",
+   "pipe_ids": [
+    "p227",
+    "p253",
+    "p254"
+   ],
+   "pipe_scores": [
+    0.2335,
+    0.2205,
+    0.218
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-497",
+   "pipe_ids": [
+    "p858",
+    "p857",
+    "p859"
+   ],
+   "pipe_scores": [
+    0.2506,
+    0.2437,
+    0.2373
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-498",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2555,
+    0.2393,
+    0.2318
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-499",
+   "pipe_ids": [
+    "p858",
+    "p857",
+    "p859"
+   ],
+   "pipe_scores": [
+    0.2434,
+    0.2366,
+    0.2304
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-500",
+   "pipe_ids": [
+    "p858",
+    "p227",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2439,
+    0.237,
+    0.237
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-501",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2729,
+    0.2467,
+    0.2387
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-502",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2768,
+    0.2424,
+    0.2344
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-503",
+   "pipe_ids": [
+    "p858",
+    "p227",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2582,
+    0.2512,
+    0.2508
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-504",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2525,
+    0.2517,
+    0.2442
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-505",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2729,
+    0.2455,
+    0.2376
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-506",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2946,
+    0.2862,
+    0.2767
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-507",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2743,
+    0.2459,
+    0.2379
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-508",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2668,
+    0.2417,
+    0.2338
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-509",
+   "pipe_ids": [
+    "p858",
+    "p857",
+    "p859"
+   ],
+   "pipe_scores": [
+    0.2602,
+    0.2531,
+    0.2467
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-510",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2754,
+    0.2446,
+    0.2365
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-511",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3502,
+    0.3418,
+    0.3323
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-512",
+   "pipe_ids": [
+    "p858",
+    "p227",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2661,
+    0.2643,
+    0.2588
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-513",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2674,
+    0.2536,
+    0.2463
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-514",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2744,
+    0.2466,
+    0.2389
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-515",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2854,
+    0.2402,
+    0.2321
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-516",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2737,
+    0.2318,
+    0.2242
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-517",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2718,
+    0.2417,
+    0.234
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-518",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2914,
+    0.2371,
+    0.2291
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-519",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2871,
+    0.2489,
+    0.2411
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-520",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2793,
+    0.2456,
+    0.2377
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-521",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.276,
+    0.2512,
+    0.2433
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-522",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2971,
+    0.2443,
+    0.2364
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-523",
+   "pipe_ids": [
+    "p858",
+    "p227",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2582,
+    0.2555,
+    0.2508
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-524",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2742,
+    0.2509,
+    0.2431
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-525",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4479,
+    0.4367,
+    0.4239
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-526",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2741,
+    0.2422,
+    0.2344
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-527",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2854,
+    0.2433,
+    0.2353
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-528",
+   "pipe_ids": [
+    "p227",
+    "p253",
+    "p254"
+   ],
+   "pipe_scores": [
+    0.2854,
+    0.2815,
+    0.2736
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-529",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2578,
+    0.2508,
+    0.2433
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-530",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2789,
+    0.2385,
+    0.2305
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-531",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2776,
+    0.2719,
+    0.2654
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-532",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2628,
+    0.2476,
+    0.2404
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-533",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2852,
+    0.2335,
+    0.2255
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-534",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2878,
+    0.2348,
+    0.2269
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-535",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2827,
+    0.2392,
+    0.2317
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-536",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2926,
+    0.2371,
+    0.2291
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-537",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.28,
+    0.2442,
+    0.2365
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-538",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2912,
+    0.238,
+    0.2302
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-539",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2787,
+    0.2456,
+    0.2378
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-540",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2726,
+    0.233,
+    0.2251
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-541",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2937,
+    0.2856,
+    0.2766
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-542",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2927,
+    0.2419,
+    0.2338
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-543",
+   "pipe_ids": [
+    "p227",
+    "p253",
+    "p254"
+   ],
+   "pipe_scores": [
+    0.2858,
+    0.2414,
+    0.235
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-544",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2703,
+    0.2379,
+    0.23
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-545",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2761,
+    0.2449,
+    0.2372
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-546",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2798,
+    0.2425,
+    0.2345
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-547",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3389,
+    0.3293,
+    0.3186
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-548",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3271,
+    0.3181,
+    0.3079
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-549",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2779,
+    0.2408,
+    0.2327
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-550",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.274,
+    0.2367,
+    0.2289
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-551",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2623,
+    0.2523,
+    0.2451
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-552",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2874,
+    0.2325,
+    0.2245
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-553",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2881,
+    0.2359,
+    0.2282
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-554",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2985,
+    0.2367,
+    0.2288
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-555",
+   "pipe_ids": [
+    "p227",
+    "p858",
+    "p857"
+   ],
+   "pipe_scores": [
+    0.2794,
+    0.2381,
+    0.2305
+   ],
+   "radius_m": 300,
+   "center_node": "n752"
+  },
+  {
+   "alarm_id": "A-556",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4355,
+    0.4235,
+    0.4099
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-557",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5859,
+    0.5686,
+    0.5492
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-558",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5107,
+    0.496,
+    0.4795
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-559",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4541,
+    0.4415,
+    0.4273
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-560",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4455,
+    0.435,
+    0.4231
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-561",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4283,
+    0.4182,
+    0.4068
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-562",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6757,
+    0.6586,
+    0.6393
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-563",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4895,
+    0.4762,
+    0.4613
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-564",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4914,
+    0.4784,
+    0.4637
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-565",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4207,
+    0.4089,
+    0.3957
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-566",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4198,
+    0.4089,
+    0.3966
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-567",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4057,
+    0.3944,
+    0.3816
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-568",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4239,
+    0.4119,
+    0.3985
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-569",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4426,
+    0.4314,
+    0.4188
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-570",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4409,
+    0.4293,
+    0.4162
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-571",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4449,
+    0.4335,
+    0.4206
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-572",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3607,
+    0.3519,
+    0.342
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-573",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3629,
+    0.3538,
+    0.3436
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-574",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3526,
+    0.3433,
+    0.3327
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-575",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3516,
+    0.3422,
+    0.3315
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-576",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3183,
+    0.3094,
+    0.2994
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-577",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.343,
+    0.3335,
+    0.3229
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-578",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3384,
+    0.3295,
+    0.3194
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-579",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3307,
+    0.322,
+    0.3122
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-580",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6912,
+    0.6711,
+    0.6485
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-581",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3172,
+    0.3082,
+    0.2979
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-582",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3208,
+    0.3119,
+    0.3019
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-583",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3098,
+    0.3007,
+    0.2905
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-584",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3184,
+    0.3093,
+    0.299
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-585",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3937,
+    0.3833,
+    0.3716
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-586",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3578,
+    0.3484,
+    0.3378
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-587",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3889,
+    0.3783,
+    0.3663
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-588",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3286,
+    0.3197,
+    0.3097
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-589",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5453,
+    0.5309,
+    0.5147
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-590",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3329,
+    0.324,
+    0.3139
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-591",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3479,
+    0.3385,
+    0.3279
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-592",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4834,
+    0.4717,
+    0.4585
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-593",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3566,
+    0.3471,
+    0.3364
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-594",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3589,
+    0.349,
+    0.338
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-595",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3393,
+    0.3296,
+    0.3186
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-596",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3245,
+    0.315,
+    0.3044
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-597",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3145,
+    0.3059,
+    0.2963
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-598",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5734,
+    0.56,
+    0.5447
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-599",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.317,
+    0.3088,
+    0.2994
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-600",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5363,
+    0.5219,
+    0.5056
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-601",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3185,
+    0.3098,
+    0.2999
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-602",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3196,
+    0.3107,
+    0.3006
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-603",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4305,
+    0.4251,
+    0.4187
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-604",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4213,
+    0.4137,
+    0.4051
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-605",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3097,
+    0.3013,
+    0.2918
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-606",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4618,
+    0.4508,
+    0.4383
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-607",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3006,
+    0.2925,
+    0.2833
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-608",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2873,
+    0.2796,
+    0.2709
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-609",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3443,
+    0.3348,
+    0.3241
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-610",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3108,
+    0.302,
+    0.292
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-611",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4696,
+    0.4563,
+    0.4414
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-612",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3186,
+    0.3096,
+    0.2994
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-613",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5806,
+    0.566,
+    0.5494
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-614",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3712,
+    0.3606,
+    0.3487
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-615",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.6183,
+    0.6016,
+    0.5828
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-616",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3555,
+    0.3463,
+    0.3359
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-617",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5901,
+    0.5762,
+    0.5603
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-618",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4766,
+    0.4649,
+    0.4517
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-619",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3415,
+    0.3319,
+    0.3211
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-620",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5989,
+    0.5899,
+    0.5794
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-621",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3688,
+    0.3594,
+    0.3487
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-622",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4111,
+    0.4028,
+    0.3933
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-623",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3296,
+    0.3207,
+    0.3107
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-624",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2887,
+    0.2745,
+    0.2562
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-625",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2934,
+    0.2777,
+    0.2594
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-626",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.292,
+    0.2759,
+    0.2589
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-627",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2979,
+    0.2821,
+    0.2645
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-628",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3021,
+    0.2868,
+    0.2688
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-629",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3014,
+    0.286,
+    0.268
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-630",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3008,
+    0.2853,
+    0.2674
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-631",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2927,
+    0.277,
+    0.2587
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-632",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2848,
+    0.269,
+    0.252
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-633",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3028,
+    0.2872,
+    0.2695
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-634",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2992,
+    0.2838,
+    0.2659
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-635",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2935,
+    0.2776,
+    0.2594
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-636",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2914,
+    0.2753,
+    0.2585
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-637",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3031,
+    0.2876,
+    0.2699
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-638",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3032,
+    0.2877,
+    0.2699
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-639",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3029,
+    0.2875,
+    0.2697
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-640",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2926,
+    0.2766,
+    0.2584
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-641",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2868,
+    0.2709,
+    0.2541
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-642",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3037,
+    0.2882,
+    0.2705
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-643",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3032,
+    0.2878,
+    0.27
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-644",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3054,
+    0.2898,
+    0.2722
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-645",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2928,
+    0.2769,
+    0.2587
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-646",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2932,
+    0.2769,
+    0.2602
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-647",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3032,
+    0.2877,
+    0.27
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-648",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3028,
+    0.2874,
+    0.2696
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-649",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3028,
+    0.2874,
+    0.2696
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-650",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2936,
+    0.2778,
+    0.2596
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-651",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2978,
+    0.2815,
+    0.2648
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-652",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.307,
+    0.2917,
+    0.2738
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-653",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3062,
+    0.2908,
+    0.2731
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-654",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2926,
+    0.2771,
+    0.2588
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-655",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2861,
+    0.2702,
+    0.2535
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-656",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3033,
+    0.2878,
+    0.2702
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-657",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3025,
+    0.2871,
+    0.2693
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-658",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2935,
+    0.2775,
+    0.2595
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-659",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2907,
+    0.2747,
+    0.2577
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-660",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3028,
+    0.2873,
+    0.2695
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-661",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3025,
+    0.2871,
+    0.2693
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-662",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2936,
+    0.2779,
+    0.2597
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-663",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2922,
+    0.276,
+    0.2595
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-664",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3047,
+    0.2892,
+    0.2716
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-665",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3038,
+    0.2884,
+    0.2707
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-666",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3051,
+    0.2896,
+    0.2721
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-667",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2938,
+    0.2779,
+    0.2599
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-668",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2956,
+    0.2794,
+    0.2627
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-669",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3049,
+    0.2894,
+    0.2716
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-670",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3019,
+    0.2864,
+    0.2686
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-671",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3025,
+    0.2871,
+    0.2693
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-672",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2941,
+    0.2787,
+    0.2606
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-673",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2954,
+    0.279,
+    0.2628
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-674",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.304,
+    0.2886,
+    0.2709
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-675",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3054,
+    0.2898,
+    0.2723
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-676",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2933,
+    0.2773,
+    0.2593
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-677",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2944,
+    0.278,
+    0.2615
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-678",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3032,
+    0.2877,
+    0.27
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-679",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3039,
+    0.2884,
+    0.2708
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-680",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3039,
+    0.2882,
+    0.2707
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-681",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.293,
+    0.2769,
+    0.259
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-682",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.295,
+    0.2788,
+    0.2623
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-683",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3052,
+    0.2896,
+    0.2721
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-684",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3039,
+    0.2884,
+    0.2708
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-685",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3032,
+    0.2877,
+    0.2701
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-686",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2956,
+    0.2796,
+    0.2616
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-687",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2968,
+    0.2804,
+    0.2639
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-688",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3044,
+    0.2889,
+    0.2714
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-689",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3041,
+    0.2885,
+    0.2709
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-690",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2946,
+    0.2784,
+    0.2606
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-691",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2944,
+    0.2782,
+    0.2616
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-692",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3054,
+    0.2899,
+    0.2724
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-693",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3045,
+    0.289,
+    0.2714
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-694",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2939,
+    0.278,
+    0.2601
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-695",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2963,
+    0.2799,
+    0.2635
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-696",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3061,
+    0.2906,
+    0.2731
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-697",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3068,
+    0.2914,
+    0.2739
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-698",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.306,
+    0.2904,
+    0.2731
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-699",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2955,
+    0.2795,
+    0.2617
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-700",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2939,
+    0.2778,
+    0.2613
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-701",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3073,
+    0.2918,
+    0.2742
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-702",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.3062,
+    0.2906,
+    0.2732
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-703",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2959,
+    0.2802,
+    0.2623
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-704",
+   "pipe_ids": [
+    "p705",
+    "p704",
+    "p158"
+   ],
+   "pipe_scores": [
+    0.2958,
+    0.2793,
+    0.2631
+   ],
+   "radius_m": 300,
+   "center_node": "n644"
+  },
+  {
+   "alarm_id": "A-705",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2921,
+    0.2838,
+    0.2745
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-706",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2939,
+    0.2861,
+    0.2773
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-707",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.285,
+    0.277,
+    0.2679
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-708",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4412,
+    0.4296,
+    0.4164
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-709",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2874,
+    0.279,
+    0.2696
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-710",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4603,
+    0.4492,
+    0.4366
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-711",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2717,
+    0.2642,
+    0.2556
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-712",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2765,
+    0.2686,
+    0.2597
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-713",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3413,
+    0.3404,
+    0.332
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-714",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3461,
+    0.345,
+    0.3333
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-715",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3703,
+    0.3695,
+    0.3612
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-716",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3642,
+    0.3635,
+    0.3555
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-717",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3232,
+    0.3221,
+    0.3109
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-718",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.36,
+    0.359,
+    0.3486
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-719",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3705,
+    0.3697,
+    0.3615
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-720",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3543,
+    0.3535,
+    0.3458
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-721",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3243,
+    0.3232,
+    0.3116
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-722",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3391,
+    0.338,
+    0.327
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-723",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3675,
+    0.3667,
+    0.3587
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-724",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3319,
+    0.3307,
+    0.3188
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-725",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3733,
+    0.3725,
+    0.3642
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-726",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3765,
+    0.3757,
+    0.3674
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-727",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3342,
+    0.3331,
+    0.3212
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-728",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3701,
+    0.3693,
+    0.361
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-729",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3647,
+    0.3639,
+    0.356
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-730",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3674,
+    0.3666,
+    0.3584
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-731",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3505,
+    0.3497,
+    0.342
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-732",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3337,
+    0.3325,
+    0.321
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-733",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.369,
+    0.3682,
+    0.3603
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-734",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3674,
+    0.3666,
+    0.3587
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-735",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3744,
+    0.3736,
+    0.3652
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-736",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3374,
+    0.3363,
+    0.3249
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-737",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3684,
+    0.3675,
+    0.358
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-738",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.37,
+    0.3692,
+    0.361
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-739",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.372,
+    0.3712,
+    0.3631
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-740",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3453,
+    0.3445,
+    0.337
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-741",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3252,
+    0.3241,
+    0.313
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-742",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3703,
+    0.3695,
+    0.3614
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-743",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3503,
+    0.3496,
+    0.342
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-744",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3671,
+    0.3663,
+    0.3584
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-745",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3583,
+    0.3575,
+    0.3496
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-746",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3265,
+    0.3253,
+    0.3137
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-747",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3635,
+    0.3628,
+    0.3549
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-748",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3684,
+    0.3676,
+    0.3595
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-749",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3469,
+    0.3458,
+    0.3339
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-750",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.368,
+    0.3673,
+    0.3593
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-751",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3677,
+    0.3669,
+    0.3589
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-752",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3395,
+    0.3383,
+    0.3264
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-753",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.374,
+    0.3732,
+    0.3651
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-754",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3763,
+    0.3755,
+    0.3671
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-755",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3472,
+    0.3465,
+    0.3389
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-756",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3644,
+    0.3546,
+    0.3435
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-757",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3695,
+    0.3687,
+    0.3605
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-758",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3738,
+    0.373,
+    0.3646
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-759",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3457,
+    0.3446,
+    0.3329
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-760",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3663,
+    0.3655,
+    0.3576
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-761",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3676,
+    0.3668,
+    0.3588
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-762",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.3703,
+    0.3695,
+    0.3613
+   ],
+   "radius_m": 300,
+   "center_node": "n410"
+  },
+  {
+   "alarm_id": "A-763",
+   "pipe_ids": [
+    "p351",
+    "p350",
+    "p348"
+   ],
+   "pipe_scores": [
+    0.2477,
+    0.2473,
+    0.2439
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-764",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2549,
+    0.2472,
+    0.2385
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-765",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5026,
+    0.4889,
+    0.4734
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-766",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3359,
+    0.3261,
+    0.315
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-767",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3436,
+    0.334,
+    0.3232
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-768",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3994,
+    0.3889,
+    0.377
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-769",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3291,
+    0.3194,
+    0.3086
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-770",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4035,
+    0.3919,
+    0.3789
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-771",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2795,
+    0.2709,
+    0.2612
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-772",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3398,
+    0.33,
+    0.3189
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-773",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3992,
+    0.3903,
+    0.3801
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-774",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.34,
+    0.3303,
+    0.3194
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-775",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4162,
+    0.4054,
+    0.3933
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-776",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3513,
+    0.3438,
+    0.3353
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-777",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3245,
+    0.3149,
+    0.3041
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-778",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4176,
+    0.406,
+    0.3929
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-779",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4423,
+    0.4322,
+    0.4207
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-780",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2654,
+    0.2576,
+    0.2487
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-781",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3648,
+    0.3547,
+    0.3432
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-782",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4166,
+    0.4074,
+    0.397
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-783",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2751,
+    0.2667,
+    0.2573
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-784",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2714,
+    0.263,
+    0.2536
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-785",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4485,
+    0.4383,
+    0.4267
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-786",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2798,
+    0.2722,
+    0.2636
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-787",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2802,
+    0.2716,
+    0.262
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-788",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4507,
+    0.4384,
+    0.4245
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-789",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2961,
+    0.2878,
+    0.2784
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-790",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2709,
+    0.263,
+    0.254
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-791",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4304,
+    0.4198,
+    0.4078
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-792",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2848,
+    0.2762,
+    0.2666
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-793",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2798,
+    0.2713,
+    0.2616
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-794",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2815,
+    0.2737,
+    0.265
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-795",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.494,
+    0.4808,
+    0.4658
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-796",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2858,
+    0.2777,
+    0.2686
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-797",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3322,
+    0.3226,
+    0.3119
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-798",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2781,
+    0.2697,
+    0.2603
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-799",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4214,
+    0.41,
+    0.3971
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-800",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3104,
+    0.3013,
+    0.291
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-801",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4326,
+    0.4209,
+    0.4076
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-802",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3377,
+    0.328,
+    0.3172
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-803",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3975,
+    0.388,
+    0.3773
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-804",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3157,
+    0.3062,
+    0.2956
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-805",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3946,
+    0.3855,
+    0.3751
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-806",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3804,
+    0.3714,
+    0.3613
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-807",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3142,
+    0.3053,
+    0.2952
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-808",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4308,
+    0.4206,
+    0.409
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-809",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3318,
+    0.3228,
+    0.3127
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-810",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4022,
+    0.3917,
+    0.3799
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-811",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.271,
+    0.2627,
+    0.2535
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-812",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3949,
+    0.3866,
+    0.3771
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-813",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.288,
+    0.2797,
+    0.2704
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-814",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2689,
+    0.2609,
+    0.252
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-815",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2856,
+    0.2771,
+    0.2675
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-816",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4652,
+    0.4524,
+    0.4381
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-817",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.281,
+    0.2727,
+    0.2633
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-818",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3878,
+    0.3765,
+    0.3637
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-819",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3776,
+    0.3679,
+    0.3569
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-820",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.281,
+    0.2725,
+    0.263
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-821",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2891,
+    0.2806,
+    0.271
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-822",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3754,
+    0.3668,
+    0.357
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-823",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3042,
+    0.296,
+    0.2867
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-824",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2864,
+    0.2777,
+    0.268
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-825",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4019,
+    0.3909,
+    0.3784
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-826",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.5374,
+    0.5217,
+    0.504
+   ],
+   "radius_m": 300,
+   "center_node": "n1"
+  },
+  {
+   "alarm_id": "A-827",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2882,
+    0.2805,
+    0.2719
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-828",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4338,
+    0.4226,
+    0.4099
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-829",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3356,
+    0.3258,
+    0.3148
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-830",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3711,
+    0.363,
+    0.3537
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-831",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2844,
+    0.2763,
+    0.2672
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-832",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.435,
+    0.4228,
+    0.409
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-833",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3166,
+    0.3074,
+    0.2971
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-834",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4063,
+    0.3959,
+    0.3842
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-835",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3018,
+    0.2929,
+    0.2829
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-836",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3584,
+    0.3485,
+    0.3375
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-837",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3156,
+    0.3064,
+    0.296
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-838",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4519,
+    0.4449,
+    0.4367
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-839",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3303,
+    0.3215,
+    0.3116
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-840",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3242,
+    0.3145,
+    0.3035
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-841",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4375,
+    0.4252,
+    0.4113
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-842",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2924,
+    0.2837,
+    0.274
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-843",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.446,
+    0.4335,
+    0.4194
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-844",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2963,
+    0.2878,
+    0.2781
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-845",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2846,
+    0.2766,
+    0.2675
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-846",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4489,
+    0.4375,
+    0.4246
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-847",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2863,
+    0.2782,
+    0.2691
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-848",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4579,
+    0.4455,
+    0.4315
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-849",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2851,
+    0.277,
+    0.2679
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-850",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2763,
+    0.2688,
+    0.2603
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-851",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3845,
+    0.3734,
+    0.361
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-852",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.296,
+    0.2875,
+    0.278
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-853",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3651,
+    0.3554,
+    0.3444
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-854",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4449,
+    0.4371,
+    0.4281
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-855",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2959,
+    0.2877,
+    0.2784
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-856",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4514,
+    0.4387,
+    0.4243
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-857",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4534,
+    0.4413,
+    0.4277
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-858",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2925,
+    0.2839,
+    0.2742
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-859",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4186,
+    0.4072,
+    0.3942
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-860",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4542,
+    0.4446,
+    0.4338
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-861",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3553,
+    0.345,
+    0.3334
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-862",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4959,
+    0.4813,
+    0.4648
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-863",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3897,
+    0.3786,
+    0.366
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-864",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3067,
+    0.2978,
+    0.2878
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-865",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3931,
+    0.3844,
+    0.3746
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-866",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2959,
+    0.2875,
+    0.2781
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-867",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4642,
+    0.4512,
+    0.4365
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-868",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3022,
+    0.2944,
+    0.2856
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-869",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4357,
+    0.4236,
+    0.4099
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-870",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2829,
+    0.2746,
+    0.2651
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-871",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4409,
+    0.4291,
+    0.4157
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-872",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.2701,
+    0.2621,
+    0.2532
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-873",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4078,
+    0.3993,
+    0.3897
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-874",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4256,
+    0.4131,
+    0.3991
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-875",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.414,
+    0.4028,
+    0.3902
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-876",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.293,
+    0.2847,
+    0.2752
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-877",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.4029,
+    0.3934,
+    0.3826
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  },
+  {
+   "alarm_id": "A-878",
+   "pipe_ids": [
+    "p253",
+    "p254",
+    "p255"
+   ],
+   "pipe_scores": [
+    0.3208,
+    0.313,
+    0.3043
+   ],
+   "radius_m": 300,
+   "center_node": "n613"
+  }
+ ]
+}
