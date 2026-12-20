@@ -347,6 +347,33 @@
   #screen-live.active { display: grid; position: fixed; inset: 0; grid-template-columns: minmax(0, 1fr) var(--side-w); grid-template-rows: minmax(0, 1fr) 112px; }
   .live-map { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
   #live-svg { position: absolute; left: 0; top: calc(var(--bar-h) + 52px); width: 100%; height: calc(100% - var(--bar-h) - 60px); }
+  /* canli harita: sehir gorunumu (gercek boru yerleri ayni; evler ve agaclar suslemedir) */
+  .live-map.city { --grass: #9DC77A; --grass-2: #8BB96A; --road-edge: #7C838C; --road: #CDD1D6; --wall: #F3E7D3; --tree: #3E8A3B; --tree-2: #2C6A2A; --water: #5AAAE6; --glow: #2F8DF0; --meter: var(--glow); background: var(--grass); }
+  [data-theme="dark"] .live-map.city { --grass: #26412A; --grass-2: #2E4C31; --road-edge: #3E454E; --road: #59606A; --wall: #C9BDA9; --tree: #1F5A27; --tree-2: #163F1C; --water: #2F6FA3; --glow: #5DB2FF; --meter: var(--glow); }
+  #live-svg .cityg { display: none; }
+  .live-map.city #live-svg .cityg { display: inline; }
+  .live-map.city .legend { --accent: #8E5BE8; }
+  #live-svg .c-edge { stroke: var(--road-edge); stroke-width: 36px; stroke-linecap: round; }
+  #live-svg .c-road { stroke: var(--road); stroke-width: 27px; stroke-linecap: round; }
+  #live-svg .c-roof { stroke: rgba(0,0,0,.25); stroke-width: 2px; shape-rendering: crispEdges; }
+  #live-svg .c-wall { fill: var(--wall); shape-rendering: crispEdges; }
+  #live-svg .c-tree { fill: var(--tree); stroke: var(--tree-2); stroke-width: 4px; }
+  #live-svg .c-water { fill: var(--water); stroke: color-mix(in srgb, var(--water) 70%, #000); stroke-width: 4px; }
+  #live-svg .c-tower { fill: #E8ECEF; stroke: #6B7680; stroke-width: 4px; }
+  .live-map.city #live-svg .lp { stroke: var(--glow); stroke-width: calc(2px * var(--dw, 1) + 3px); filter: drop-shadow(0 0 4px var(--glow)); }
+  .live-map.city #live-svg .lp.cand { stroke: var(--candidate); filter: drop-shadow(0 0 7px var(--candidate)); }
+  .live-map.city #live-svg .src { display: none; }
+  .live-map.city #live-svg .lsens circle { fill: var(--glow); stroke: #fff; stroke-width: 7px; }
+  .live-map.city #live-svg .lsens { filter: drop-shadow(0 0 12px var(--glow)); }
+  .live-map.city #live-svg .lsens.moved circle { fill: #8E5BE8; }
+  .live-map.city #live-svg .lleak { filter: drop-shadow(0 0 10px var(--leak)); }
+  .live-map.city #live-svg .lzone { fill: color-mix(in srgb, var(--candidate) 18%, transparent); }
+  .live-map.city #live-svg .llabel { fill: #fff; stroke: var(--leak); stroke-width: 14px; }
+  #live-svg .lwarn { display: none; }
+  .live-map.city #live-svg .lwarn { display: inline; animation: lwarn 1.2s ease-in-out infinite alternate; }
+  @keyframes lwarn { to { transform: translateY(-10px); } }
+  .live-map.city .legend .ramp { display: none; }
+  .live-view { position: absolute; right: 28px; top: calc(var(--bar-h) + 12px); font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
   #live-svg .lp { stroke: color-mix(in srgb, var(--pipe-hi) var(--drop, 0%), var(--pipe)); stroke-width: calc(6px * var(--dw, 1)); stroke-linecap: round; fill: none; }
   #live-svg .lp.cand { stroke: var(--candidate); stroke-width: max(14px, calc(6px * var(--dw, 1) + 4px)); }
   #live-svg .lhit { stroke: transparent; stroke-width: 26px; cursor: pointer; }
@@ -518,7 +545,8 @@
 
   <!-- ================= EKRAN 4: CANLI SIMULASYON ================= -->
   <section id="screen-live" class="screen" aria-label="Canlı simülasyon">
-    <div class="live-map">
+    <div class="live-map city" id="live-map">
+      <button type="button" class="live-view" id="live-view" aria-pressed="true">Sade görünüm</button>
       <svg id="live-svg" viewBox="-200 -90 3120 1840" role="img" aria-label="Canlı simülasyon haritası: boruya tıklayınca orada sızıntı başlar"></svg>
       <div class="live-hint" id="live-hint">Bir boruya tıkla, orada sızıntı başlasın. Ya da sağdan rastgele bir boru seç.</div>
       <div class="legend">
@@ -1704,7 +1732,12 @@ function initLive() {
   state.graph.nodes.filter((n) => n.kind === "reservoir" || n.kind === "tank").forEach((n) =>
     gSrc.appendChild(svgEl("rect", { x: n.x - 11, y: n.y - 11, width: 22, height: 22, rx: 3, class: "src" })));
   LIVE.gMark = svgEl("g"); LIVE.gSens = svgEl("g");
-  svg.append(gP, gSrc, LIVE.gMark, gHit, LIVE.gSens);
+  svg.append(liveCity(), gP, gSrc, LIVE.gMark, gHit, LIVE.gSens);
+  $("live-view").addEventListener("click", () => {
+    const on = $("live-map").classList.toggle("city");
+    $("live-view").textContent = on ? "Sade görünüm" : "Şehir görünümü";
+    $("live-view").setAttribute("aria-pressed", on);
+  });
   gHit.addEventListener("click", (e) => { const pid = e.target.dataset && e.target.dataset.pid; if (pid) liveStart(pid); });
   document.querySelectorAll("#screen-live .seg button").forEach((b) => b.addEventListener("click", () => {
     LIVE.layout = b.dataset.layout;
@@ -1721,6 +1754,52 @@ function initLive() {
   $("live-skip").addEventListener("click", () => { while (LIVE.run && LIVE.day < LIVE.run.days) liveAdvance(); liveFinish(); });
   LIVE.ready = true;
   liveChart();
+}
+/* Sehir gorunumu: borular yolun altinda; evler boruya yakin, agaclar uzak bos alanlara (suslemedir, veri degildir) */
+function liveCity() {
+  const g = svgEl("g", { class: "cityg", "aria-hidden": "true" });
+  const segs = [], cell = 120, grid = new Map();
+  state.graph.pipes.forEach((p) => {
+    const a = state.nodePos[p.from], b = state.nodePos[p.to]; if (!a || !b) return;
+    const s = [a.x, a.y, b.x, b.y]; segs.push(s);
+    for (let gx = Math.floor(Math.min(a.x, b.x) / cell); gx <= Math.floor(Math.max(a.x, b.x) / cell); gx++)
+      for (let gy = Math.floor(Math.min(a.y, b.y) / cell); gy <= Math.floor(Math.max(a.y, b.y) / cell); gy++) {
+        const k = gx + "," + gy; if (!grid.has(k)) grid.set(k, []); grid.get(k).push(s);
+      }
+  });
+  const near = (x, y) => {
+    let best = Infinity;
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+      (grid.get((Math.floor(x / cell) + dx) + "," + (Math.floor(y / cell) + dy)) || []).forEach(([x1, y1, x2, y2]) => {
+        const vx = x2 - x1, vy = y2 - y1, L = vx * vx + vy * vy || 1, t = Math.max(0, Math.min(1, ((x - x1) * vx + (y - y1) * vy) / L));
+        best = Math.min(best, Math.hypot(x - x1 - t * vx, y - y1 - t * vy));
+      });
+    }
+    return best;
+  };
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const edge = svgEl("g"), road = svgEl("g"), deco = svgEl("g");
+  segs.forEach(([x1, y1, x2, y2]) => {
+    edge.appendChild(svgEl("line", { x1, y1, x2, y2, class: "c-edge" }));
+    road.appendChild(svgEl("line", { x1, y1, x2, y2, class: "c-road" }));
+  });
+  const roofs = ["#C8553D", "#D98A3A", "#8B5A3C", "#4F7CAC", "#B5463A"];
+  for (let y = -80; y < 1740; y += 46) for (let x = -190; x < 2910; x += 46) {
+    const px = x + (rnd() - 0.5) * 10, py = y + (rnd() - 0.5) * 10, d = near(px, py), r = rnd();
+    if (d > 34 && d < 110 && r < 0.85) {
+      const w = 32 + Math.round(rnd() * 6), h = 28 + Math.round(rnd() * 6);
+      deco.appendChild(svgEl("rect", { x: px - w / 2, y: py - h / 2, width: w, height: h, class: "c-wall" }));
+      deco.appendChild(svgEl("rect", { x: px - w / 2, y: py - h / 2, width: w, height: h * 0.6, fill: roofs[Math.floor(rnd() * roofs.length)], class: "c-roof" }));
+    } else if (d >= 110 && r < 0.6) {
+      deco.appendChild(svgEl("circle", { cx: px, cy: py, r: 11 + rnd() * 9, class: "c-tree" }));
+    }
+  }
+  state.graph.nodes.forEach((n) => {
+    if (n.kind === "reservoir") deco.appendChild(svgEl("ellipse", { cx: n.x, cy: n.y, rx: 90, ry: 60, class: "c-water" }));
+    if (n.kind === "tank") deco.append(svgEl("circle", { cx: n.x, cy: n.y, r: 30, class: "c-tower" }), svgEl("circle", { cx: n.x, cy: n.y, r: 17, class: "c-water" }));
+  });
+  g.append(deco, edge, road);
+  return g;
 }
 function liveStop() { clearTimeout(LIVE.timer); LIVE.timer = 0; }
 async function liveStart(pipeId) {
@@ -1757,7 +1836,10 @@ async function liveStart(pipeId) {
   const lp = state.graph.pipes.find((p) => p.id === run.pipe_id), a = state.nodePos[lp.from], b = state.nodePos[lp.to];
   const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
   const lab = svgEl("text", { x: cx > 2200 ? cx - 40 : cx + 40, y: cy - 30, class: "llabel", "text-anchor": cx > 2200 ? "end" : "start" }); lab.textContent = `Sızan boru ${run.pipe_id}`;
-  LIVE.gMark.append(svgEl("circle", { cx, cy, r: 24, class: "lwave" }), svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "lleak" }), lab);
+  const warn = svgEl("g", { class: "lwarn" }), wy = cy - 70;
+  warn.append(svgEl("path", { d: `M${cx} ${wy - 46} L${cx + 40} ${wy + 22} L${cx - 40} ${wy + 22} Z`, fill: "#E8432F", stroke: "#fff", "stroke-width": 6, "stroke-linejoin": "round" }));
+  const ex = svgEl("text", { x: cx, y: wy + 14, "text-anchor": "middle", fill: "#fff", "font-size": 48, "font-weight": 700 }); ex.textContent = "!"; warn.append(ex);
+  LIVE.gMark.append(svgEl("circle", { cx, cy, r: 24, class: "lwave" }), svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "lleak" }), warn, lab);
   liveSensors(run.sensors, [], []);
   $("live-title").textContent = run.layout === "fixed8" ? "Sızıntı başladı. 8 ölçer bizim yerleşimde bekliyor." : "Sızıntı başladı. 8 ölçer rastgele yerlerde bekliyor.";
   livePred(); liveAvg();
