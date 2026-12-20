@@ -43,6 +43,8 @@ def test_static_frontend_is_served_offline():
     assert "hit_300m" in html and "distance_to_leak_m" in html
     assert "locate_delay_h" in html
     assert 'id="avg-card"' in html and "average_over_all_pipes" in html and "renderAverage" in html
+    # canli simulasyon sekmesi (#218 ucunu kullanir)
+    assert 'id="screen-live"' in html and "/api/scada/simulate-leak" in html and "expected" in html
     # #171 cross-review: cusum note, HYDRA logo, ETKB 2022 CO2 factor, Incheon + KASKI DY labelling
     assert 'id="cusum-note"' in html
     assert "/assets/hydra-amblem-acik-zemin.svg" in html and "/assets/hydra-amblem-koyu-zemin.svg" in html
