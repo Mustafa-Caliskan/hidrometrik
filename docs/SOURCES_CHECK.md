@@ -154,3 +154,14 @@ Kod: `src/turkey/` (PR #4). Ham veri: İzmir Açık Veri ve İBB Açık Veri, `H
 | Ekran 2 kWh/m³ satırı | §8.1 | "İncheon (Kore) 2021 içme suyu örneği" |
 | İSKİ panelinin kaynak etiketi | 80 karakterde kesildiği için "…su arıza sayısı 2020" görünüyor; gerçek kaynak 2020–2023, hedef 2023. | Kesmeyi kaldır ya da "hedef: 2023" ekle. |
 
+### 8.5 Rakip tablosu (Slayt 5)
+
+| İddia | Etiket | Kaynak | Not |
+|---|---|---|---|
+| Siemens SIWA Leak Finder SCADA debi/basınç verisiyle yapay zekâ ile kaçak bulur, kurum içi seçeneği var | D | https://www.siemens.com/tr-tr/industries/water/non-revenue-water/ | `docs/research/COMPETITOR_FEATURE_SYNTHESIS.md` bunu "doğrulanmadı" diyordu (o oturumda 404); 19.12 red-team taramasında TR sayfası açıldı. |
+| TaKaDu: DMA hiyerarşisi, shapefile GIS, ~1 yıllık geçmiş veri ister | D | https://www.takadu.com/wp-content/uploads/2023/04/TaKaDu-deployment-preparation.pdf | "Ağ modeli ister" deme; istemiyor. |
+| Qatium 16.000 aboneye kadar ücretsiz paket | D | https://qatium.com/pricing/ | Fiyat sayfası değişebilir; sahneden önce bak. |
+| Badger Meter PIPEMINDER hidrant üstü basınç izleme donanımı + yazılım | D | https://www.badgermeter.com/products/pressure-and-leak-monitoring/pipeminder/ | Syrinix'i 2023'te Badger Meter aldı (D, badgermeter.com/newsroom/syrinix-acquisition/). |
+| "İSKİ Siemens Spectrum Power 5 kullanıyor" | DY | — | Spectrum Power enerji SCADA'sı olabilir; slayta girmez. |
+| "FIDO donanıma kilitli" | YANLIŞ | https://corporate.unitedutilities.com/corporate/newsroom/latest-news/meet-fido---the-ai-weapon-in-the-battle-to-beat-water-leaks | United Utilities "hardware-neutral" diyor. |
+
