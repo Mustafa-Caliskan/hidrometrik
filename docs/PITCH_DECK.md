@@ -87,7 +87,7 @@ Bir satır: "Üç kişi, üç katman, tek kural: doğrulanmamış hiçbir sayı 
 
 **Başlık:** Kalibre model olmadan, kilitli eşikle ölçülmüş tespit
 
-- **Kalibre model şartı yok:** 2020 yarışmasının birincileri ölçümlere göre ayarlanmış (kalibre) hidrolik model kullandı (Tongji %56,5, Under Pressure %65,2). Biz alarmı yalnız ölçümlerden veriyoruz; yeri bulmak için şebekenin boru planından kurulan **ayarlanmamış** modeli kullanıyoruz ve **%52,2**'ye ulaştık. Küçük belediyede kalibre model yok, boru planı var.
+- **Kalibre model şartı yok:** 2020 yarışmasının birincileri ölçümlere göre ayarlanmış (kalibre) hidrolik model kullandı (Tongji %56,5, Under Pressure %65,2). Biz alarmı yalnız ölçümlerden veriyoruz; yeri bulmak için şebekenin boru planından kurulan **ayarlanmamış** modeli kullanıyoruz ve **%52,2**'ye ulaştık. Küçük belediyede kalibre model yok; gereken, şebekenin boru planı.
 - **Kilitli eşikle değerlendirme:** Alarm eşikleri yalnız 2018 verisiyle seçildi ve 2019 koşusundan **önce** commit edildi (`0457745`, 2019 koşusu 2 dakika sonra). 2019'un cevap dosyaları kodda yasak; okumaya çalışan kod durur.
 - **Ölçer yerleşimi 300 metreyi hedefliyor:** Yalnız "sızıntıyı duy" değil, "300 m içinde yerini ayırt et" diye seçiliyor.
 - **Alarmdan sonra ölçer taşıma:** 4 haftalık simülasyonda 300 m isabeti 8 sabit ölçerde **%32**; alarm sonrası 3 ölçeri taşıyınca **%40**.
@@ -147,7 +147,7 @@ Konuşma ~260 kelime (dakikada ~130 kelimeyle ~2 dk); kalan ~1 dk ekrandaki tık
 "Türkiye'de belediyeler yılda 7,5 milyar metreküp su çekiyor ve Bakanlığa göre bunun üçte biri, yüzde 32'si, şebekede kayboluyor. Yönetmelik büyükşehir ve il belediyelerinden 2028'e kadar yüzde 25 istiyor. Biz YokKota'yız: Mustafa, Nazire ve Zeynep."
 
 **0:20–0:45 · Sorun Burdur'da (Slayt 2)**
-"Bu haftanın Burdur'u: 450 kilometrelik şebeke için SCADA projesi beklemede. Belediye kaçağı bulmak için kendi küçük basınç ölçerlerini üretmiş. Pahalı sistem yok, kalibre edilmiş hidrolik model yok, birkaç ölçer ve boru planı var. HidroMetrik tam bu belediye için."
+"Bu haftanın Burdur'u: 450 kilometrelik şebeke için SCADA projesi beklemede. Belediye kaçağı bulmak için kendi küçük basınç ölçerlerini üretmiş. Pahalı sistem yok, kalibre edilmiş hidrolik model yok, birkaç ölçer var. HidroMetrik tam bu belediye için."
 
 **0:45–1:25 · Canlı demo, Ekran 2 (Slayt 4)**
 [Türkiye sekmesi]
