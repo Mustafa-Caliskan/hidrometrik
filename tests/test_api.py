@@ -42,6 +42,7 @@ def test_static_frontend_is_served_offline():
     # meter health / LoRa link view (simulation, grounded on lorawan.json)
     # Yonetim (admin) prototype: own network file, placement without hydraulics, said on screen
     assert 'id="tab-admin"' in html and 'id="screen-admin"' in html and "parseInp" in html and "hidrolik hesap yok" in html
+    assert 'id="adm-sample"' in html and 'id="adm-layer"' in html and "admLogRepair" in html and 'id="adm-log"' in html
     assert "liveHealthBox" in html and "/api/lorawan" in html and "data-down" in html and "(simülasyon)" in html
     assert 'viewBox="-200 -90 3120 1840"' in html
     assert "ltown-svg" in html

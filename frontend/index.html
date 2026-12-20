@@ -221,6 +221,8 @@
   #adm-svg .ap { stroke: var(--pipe); stroke-width: 5px; stroke-linecap: round; }
   #adm-svg .ap.far { stroke: #E8A33B; }
   #adm-svg .am { fill: var(--meter); stroke: var(--page); stroke-width: 8px; }
+  #adm-svg .alog { stroke: #27AE60; stroke-linecap: round; }
+  #adm-svg .alog-dot { fill: #27AE60; stroke: #fff; }
   .adm-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: #FFF1D6; color: #7A4B00; margin-bottom: var(--s2); }
   @media (max-width: 1000px) { .adm-grid { grid-template-columns: 1fr; } }
   .view-btn.active { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
@@ -772,22 +774,41 @@
     <div class="controls">
       <input type="file" id="adm-file" class="sr-only" accept=".inp,.txt">
       <label class="file-pick" for="adm-file"><span id="adm-name" aria-live="polite">Şebeke dosyası seç (.inp)</span></label>
-      <button class="btn" type="button" id="adm-demo">Örnek şebekeyi kullan (L-Town)</button>
+      <label class="field">Örnek şebeke <select id="adm-sample">
+        <option value="">Seç…</option>
+        <option value="ltown">L-Town (yarışma şebekesi, 43 km)</option>
+        <option value="mahalle">Örnek mahalle, ızgara (uydurma, 21 km)</option>
+        <option value="kasaba">Örnek kasaba, yamaçta (uydurma, 10 km)</option>
+      </select></label>
       <label class="field">Ölçer sayısı <input id="adm-k" type="number" min="1" max="40" value="8" style="width:70px"></label>
       <button class="btn" type="button" id="adm-run" disabled>Ölçerleri yerleştir</button>
+      <label class="field">Harita katmanı <select id="adm-layer">
+        <option value="">Ölçere uzaklık</option>
+        <option value="elev">Yükselti (m)</option>
+        <option value="slope">Eğim (‰)</option>
+        <option value="dia">Boru çapı (mm)</option>
+        <option value="rough">İç yüzey katsayısı (C)</option>
+        <option value="year">Döşeme yılı</option>
+        <option value="fault">Arıza sayısı (son 5 yıl)</option>
+      </select></label>
     </div>
     <div id="adm-msg" class="msg" role="status"></div>
     <div class="adm-grid">
-      <div class="adm-map"><svg id="adm-svg" role="img" aria-label="Yüklenen şebeke ve önerilen ölçer yerleri"></svg></div>
+      <div class="adm-map"><svg id="adm-svg" role="img" aria-label="Yüklenen şebeke ve önerilen ölçer yerleri"></svg><p class="note" id="adm-legend"></p></div>
       <div class="panel" id="adm-side">
         <p class="note">Önce bir şebeke dosyası seç ya da örnek şebekeyi kullan.</p>
       </div>
+    </div>
+    <div class="panel" id="adm-log-box" style="margin-top:var(--s5)">
+      <h3 style="margin-top:0">İşlem günlüğü <small class="mini">(Canlı simülasyondan, L-Town)</small></h3>
+      <div id="adm-log"></div>
     </div>
     <details>
       <summary>Bu prototip ne yapıyor, ne yapmıyor?</summary>
       <p class="note">Yapıyor: dosyadaki boruları ve düğümleri okur; ölçerleri sırayla, mevcut ölçerlere boru boyunca en uzak kalan düğüme koyar (en uzak nokta yöntemi). Böylece hiçbir boru ölçerlerden çok uzakta kalmaz.</p>
       <p class="note">Yapmıyor: hidrolik hesap. Canlı simülasyondaki yerleşim, her boruda sızıntının ölçerlerde bıraktığı basınç izini hidrolik modelle hesaplayıp 300 m içinde ayırt etmeyi hedefler. Yeni bir şebeke için bu hesap pilotta, belediyenin modeliyle yapılır. Buradaki yerleşim yalnız boru ağının şekline bakar; tespit ya da 300 m isabeti iddia etmez.</p>
-      <p class="note">Okunan bölümler: [JUNCTIONS], [RESERVOIRS], [TANKS], [PIPES], [PUMPS], [VALVES], [COORDINATES]. Pompa ve vanalar bağlantı olarak sayılır, boyları 0 alınır.</p>
+      <p class="note">Okunan bölümler: [JUNCTIONS], [RESERVOIRS], [TANKS], [PIPES], [PUMPS], [VALVES], [COORDINATES], [TAGS]. Pompa ve vanalar bağlantı olarak sayılır, boyları 0 alınır.</p>
+      <p class="note">Katmanlar: yükselti düğümlerden, çap ve iç yüzey katsayısı [PIPES]'tan gelir; eğim = iki uç arasındaki yükseklik farkı / boru boyu. Döşeme yılı ve arıza sayısı EPANET dosyasında standart değildir; [TAGS] bölümünde <code>LINK P1 Y1985-A2</code> biçiminde verilirse gösterilir. L-Town'da bu ikisi yok. Örnek mahalle ve kasaba dosyalarındaki yıl ve arızalar <b>uydurmadır</b>: eski borunun iç yüzey katsayısı düşük, arızası daha sık olacak şekilde üretildi.</p>
     </details>
   </section>
 </main>
@@ -885,7 +906,27 @@ document.querySelectorAll(".view-btn").forEach((b) => {
 });
 
 /* ---------------- EKRAN 5: Yonetim (prototip, hidroliksiz yerlesim) ---------------- */
-const ADM = { net: null, ready: false };
+const ADM = { net: null, ready: false, ltown: false, log: (() => { try { return JSON.parse(localStorage.getItem("hm-log") || "[]"); } catch (_) { return []; } })() };
+/* Canli simulasyonda onarilan her sizinti Yonetim ekranindaki gunluge duser (ayni L-Town sebekesi) */
+function admLogRepair(r, d) {
+  if (!r || LIVE.logged === r) return; LIVE.logged = r;
+  const p = (state.graph.pipes || []).find((x) => x.id === r.pipe_id) || {}, info = (state.pipeInfo && state.pipeInfo.pipes[r.pipe_id]) || [];
+  ADM.log.unshift({ at: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }), pipe: r.pipe_id, from: p.from, to: p.to, len: p.length_m, dia: info[0],
+    rate: r.rate_m3h, layout: r.layout, alarm: r.alarm_day, found: LIVE.found, repaired: d, lost: r.rate_m3h * 24 * d });
+  ADM.log = ADM.log.slice(0, 30);
+  try { localStorage.setItem("hm-log", JSON.stringify(ADM.log)); } catch (_) { /* gizli pencere */ }
+  if (ADM.ready) { admRenderLog(); if (ADM.ltown && ADM.net) admDraw(ADM.res || null); }
+}
+function admRenderLog() {
+  const box = $("adm-log"); if (!box) return;
+  if (!ADM.log.length) { box.innerHTML = `<p class="note">Henüz kayıt yok. Canlı simülasyonda bir boruda sızıntı başlat; ekip onarınca kayıt buraya düşer.</p>`; return; }
+  box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Saat</th><th>Boru</th><th>Sızıntı</th><th>Alarm</th><th>Yer bulundu</th><th>Onarıldı</th><th>Kaçan su</th><th>Çözüldüğü yer</th></tr></thead><tbody>${
+    ADM.log.map((e) => `<tr><td>${esc(e.at)}</td><td><b>${esc(e.pipe)}</b></td><td>${fmtNum(e.rate)} m³/sa</td><td>${e.alarm ? fmtNum(e.alarm) + ". gün" : "—"}</td><td>${e.found ? fmtNum(e.found) + ". gün" : "—"}</td><td>${fmtNum(e.repaired)}. gün</td><td>${fmtNum(e.lost)} m³</td><td>${esc(e.pipe)} borusu, ${esc(e.from || "")}–${esc(e.to || "")} düğümleri arası${e.len ? `, ${fmtNum(e.len)} m` : ""}${e.dia ? `, ${fmtNum(e.dia)} mm` : ""}</td></tr>`).join("")
+  }</tbody></table></div>
+  <p class="note">Simülasyon: sızıntı boru düzeyinde verilir, borunun içindeki tam nokta bilinmez; sahada dinleme ekibi bu boru boyunca noktayı bulur. L-Town seçiliyken onarılan borular haritada yeşil çizilir. Kayıtlar bu tarayıcıda tutulur.</p>
+  <button class="link-btn" type="button" id="adm-log-clear">Günlüğü temizle</button>`;
+  $("adm-log-clear").onclick = () => { ADM.log = []; try { localStorage.removeItem("hm-log"); } catch (_) { /* */ } admRenderLog(); if (ADM.net) admDraw(ADM.res || null); };
+}
 function parseInp(text) {
   const sec = {}; let cur = null;
   text.split(/\r?\n/).forEach((raw) => {
@@ -894,9 +935,10 @@ function parseInp(text) {
     if (cur) sec[cur].push(line.split(/\s+/));
   });
   const nodes = {}, edges = [];
-  [["JUNCTIONS", "junction"], ["RESERVOIRS", "reservoir"], ["TANKS", "tank"]].forEach(([k, kind]) => (sec[k] || []).forEach((r) => { nodes[r[0]] = { id: r[0], kind }; }));
+  [["JUNCTIONS", "junction"], ["RESERVOIRS", "reservoir"], ["TANKS", "tank"]].forEach(([k, kind]) => (sec[k] || []).forEach((r) => { nodes[r[0]] = { id: r[0], kind, elev: Number(r[1]) }; }));
   (sec.COORDINATES || []).forEach((r) => { if (nodes[r[0]]) { nodes[r[0]].x = Number(r[1]); nodes[r[0]].y = Number(r[2]); } });
-  (sec.PIPES || []).forEach((r) => edges.push({ id: r[0], from: r[1], to: r[2], len: Number(r[3]) || 0, pipe: true }));
+  const tag = {}; (sec.TAGS || []).forEach((r) => { if ((r[0] || "").toUpperCase() === "LINK") { const m = /Y(\d{4})(?:-A(\d+))?/i.exec(r[2] || ""); if (m) tag[r[1]] = { year: Number(m[1]), fault: m[2] != null ? Number(m[2]) : null }; } });
+  (sec.PIPES || []).forEach((r) => edges.push({ id: r[0], from: r[1], to: r[2], len: Number(r[3]) || 0, pipe: true, dia: Number(r[4]), rough: Number(r[5]), ...(tag[r[0]] || {}) }));
   ["PUMPS", "VALVES"].forEach((k) => (sec[k] || []).forEach((r) => edges.push({ id: r[0], from: r[1], to: r[2], len: 0, pipe: false })));
   const ok = edges.filter((e) => nodes[e.from] && nodes[e.to]);
   if (!Object.keys(nodes).length || !ok.some((e) => e.pipe)) throw new Error("Dosyada [JUNCTIONS] ve [PIPES] bölümü bulunamadı.");
@@ -928,7 +970,7 @@ function admPlace(net, k) {
   return { meters, best };
 }
 function admLoad(net, label) {
-  ADM.net = net; $("adm-run").disabled = false;
+  ADM.net = net; ADM.res = null; $("adm-run").disabled = false;
   const pipes = net.edges.filter((e) => e.pipe), total = pipes.reduce((a, e) => a + e.len, 0);
   $("adm-msg").textContent = `${label}: ${fmtNum(Object.keys(net.nodes).length)} düğüm, ${fmtNum(pipes.length)} boru, ${fmtNum(total / 1000, 1)} km hat okundu.`;
   admDraw(null);
@@ -940,18 +982,50 @@ function admDraw(res) {
   const xs = pts.map((n) => n.x), ys = pts.map((n) => n.y);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), pad = 0.04 * Math.max(x1 - x0, y1 - y0, 1);
   svg.setAttribute("viewBox", `${x0 - pad} ${-(y1 + pad)} ${x1 - x0 + 2 * pad} ${y1 - y0 + 2 * pad}`);
-  const sw = (x1 - x0) / 400 || 1, g = svgEl("g");
+  const sw = (x1 - x0) / 400 || 1, g = svgEl("g"), lay = admLayer();
   net.edges.forEach((e) => {
     const a = net.nodes[e.from], b = net.nodes[e.to]; if (!Number.isFinite(a.x) || !Number.isFinite(b.x)) return;
-    const far = res && Math.max(res.best[e.from], res.best[e.to]) > 600;
-    const ln = svgEl("line", { x1: a.x, y1: -a.y, x2: b.x, y2: -b.y, class: "ap" + (far ? " far" : "") }); ln.style.strokeWidth = sw * 1.2; g.appendChild(ln);
+    const far = !lay && res && Math.max(res.best[e.from], res.best[e.to]) > 600;
+    const ln = svgEl("line", { x1: a.x, y1: -a.y, x2: b.x, y2: -b.y, class: "ap" + (far ? " far" : "") }); ln.style.strokeWidth = sw * 1.2;
+    if (lay && e.pipe) { const v = lay.val(e); if (Number.isFinite(v)) { ln.style.stroke = admColor((v - lay.lo) / (lay.hi - lay.lo || 1), lay.rev); ln.style.strokeWidth = sw * 1.8; } }
+    const t = svgEl("title"); t.textContent = admTip(e); ln.appendChild(t); g.appendChild(ln);
   });
+  if (ADM.ltown) ADM.log.forEach((lg) => { const e = net.edges.find((x) => x.id === lg.pipe); if (!e) return; const a = net.nodes[e.from], b = net.nodes[e.to];
+    const ln = svgEl("line", { x1: a.x, y1: -a.y, x2: b.x, y2: -b.y, class: "alog" }); ln.style.strokeWidth = sw * 4; const t = svgEl("title"); t.textContent = `${lg.pipe}: ${lg.repaired}. günde onarıldı`; ln.appendChild(t); g.appendChild(ln);
+    const c = svgEl("circle", { cx: (a.x + b.x) / 2, cy: -(a.y + b.y) / 2, r: sw * 4, class: "alog-dot" }); c.style.strokeWidth = sw; g.appendChild(c); });
   if (res) res.meters.forEach((id, i) => { const n = net.nodes[id]; if (!Number.isFinite(n.x)) return; const c = svgEl("circle", { cx: n.x, cy: -n.y, r: sw * 6, class: "am" }); c.style.strokeWidth = sw * 1.5; const t = svgEl("title"); t.textContent = `Ölçer ${i + 1}: ${id}`; c.appendChild(t); g.appendChild(c); });
   svg.appendChild(g);
 }
+const ADM_LAYERS = {
+  elev: { name: "Yükselti", unit: "m", val: (e) => (ADM.net.nodes[e.from].elev + ADM.net.nodes[e.to].elev) / 2, hint: "Alçak yerde basınç yüksek; aynı delikten daha çok su kaçar." },
+  slope: { name: "Eğim", unit: "‰", val: (e) => e.len > 0 ? 1000 * Math.abs(ADM.net.nodes[e.from].elev - ADM.net.nodes[e.to].elev) / e.len : NaN, hint: "Yükseklik farkı / boru boyu. Dik borularda basınç hızla değişir." },
+  dia: { name: "Boru çapı", unit: "mm", val: (e) => e.dia, hint: "Geniş borular ana hatlardır." },
+  rough: { name: "İç yüzey katsayısı (Hazen-Williams C)", unit: "", rev: true, val: (e) => e.rough, hint: "Düşük değer: pürüzlü, çoğunlukla eski boru. Koyu = düşük C." },
+  year: { name: "Döşeme yılı", unit: "", rev: true, val: (e) => e.year, hint: "Koyu = eski boru." },
+  fault: { name: "Arıza sayısı (son 5 yıl)", unit: "", val: (e) => e.fault, hint: "Koyu = sık arıza." },
+};
+function admLayer() {
+  const k = $("adm-layer").value, L = ADM_LAYERS[k]; if (!k || !ADM.net) { $("adm-legend").textContent = ""; return null; }
+  const vs = ADM.net.edges.filter((e) => e.pipe).map(L.val).filter(Number.isFinite);
+  if (!vs.length) { $("adm-legend").textContent = `${L.name}: bu şebekenin dosyasında bu bilgi yok.`; return null; }
+  const lo = Math.min(...vs), hi = Math.max(...vs);
+  $("adm-legend").innerHTML = `<b>${esc(L.name)}</b>: açık ${fmtNum(L.rev ? hi : lo, 0)} → koyu ${fmtNum(L.rev ? lo : hi, 0)}${L.unit ? " " + L.unit : ""}. ${esc(L.hint)}${ADM.fake && (k === "year" || k === "fault") ? " <b>Bu örnekte uydurma.</b>" : ""}`;
+  return { ...L, lo, hi };
+}
+function admColor(t, rev) { t = Math.max(0, Math.min(1, rev ? 1 - t : t)); return `color-mix(in srgb, #0A3A5E ${(15 + 85 * t).toFixed(0)}%, #CFE3F2)`; }
+function admTip(e) {
+  if (!e.pipe) return `${e.id}: pompa/vana`;
+  const n = ADM.net.nodes, parts = [`${e.id}`, `${fmtNum(e.len)} m`];
+  if (Number.isFinite(e.dia)) parts.push(`${fmtNum(e.dia)} mm`);
+  if (Number.isFinite(e.rough)) parts.push(`C ${fmtNum(e.rough)}`);
+  if (Number.isFinite(n[e.from].elev) && Number.isFinite(n[e.to].elev)) parts.push(`yükselti ${fmtNum(n[e.from].elev, 1)} → ${fmtNum(n[e.to].elev, 1)} m`);
+  if (e.year) parts.push(`döşeme ${e.year}`);
+  if (e.fault != null) parts.push(`${e.fault} arıza`);
+  return parts.join(" · ");
+}
 function admRun() {
   const k = Math.max(1, Math.min(40, Math.round(Number($("adm-k").value) || 8)));
-  const res = admPlace(ADM.net, k); admDraw(res);
+  const res = ADM.res = admPlace(ADM.net, k); admDraw(res);
   const pipes = ADM.net.edges.filter((e) => e.pipe), total = pipes.reduce((a, e) => a + e.len, 0);
   const mid = (e) => Math.min(res.best[e.from], res.best[e.to]) + e.len / 2;
   const within = (m) => pipes.filter((e) => mid(e) <= m).reduce((a, e) => a + e.len, 0) / (total || 1);
@@ -967,19 +1041,29 @@ function admRun() {
     <p class="note">Sahada ölçer hidrant ya da vana odasına takılır; son yer ekiple seçilir.</p>`;
 }
 function initAdmin() {
+  admRenderLog();
   if (ADM.ready) return; ADM.ready = true;
-  $("adm-demo").addEventListener("click", () => {
-    if (!state.graph) { $("adm-msg").textContent = "Örnek şebeke yüklenemedi."; return; }
-    const nodes = {}; state.graph.nodes.forEach((n) => { nodes[n.id] = { id: n.id, kind: n.kind, x: n.x, y: -n.y }; });
-    const edges = state.graph.pipes.map((p) => ({ id: p.id, from: p.from, to: p.to, len: Number(p.length_m) || 0, pipe: true }))
-      .concat([...(state.graph.valves || []), ...(state.graph.pumps || [])].filter((v) => v.from && v.to).map((v) => ({ id: v.id, from: v.from, to: v.to, len: 0, pipe: false })));
+  $("adm-layer").addEventListener("change", () => { if (ADM.net) admDraw(ADM.res || null); });
+  $("adm-sample").addEventListener("change", async () => {
+    const v = $("adm-sample").value; if (!v) return;
     $("adm-name").textContent = "Şebeke dosyası seç (.inp)";
-    admLoad({ nodes, edges }, "L-Town örnek şebekesi");
+    if (v !== "ltown") {
+      try { const t = await (await fetch(`/assets/ornek_${v}.inp`)).text(); ADM.fake = true; ADM.ltown = false; admLoad(parseInp(t), $("adm-sample").selectedOptions[0].textContent); admRun(); }
+      catch (err) { $("adm-msg").textContent = "Örnek yüklenemedi: " + err.message; }
+      return;
+    }
+    if (!state.graph) { $("adm-msg").textContent = "Örnek şebeke yüklenemedi."; return; }
+    const info = (state.pipeInfo && state.pipeInfo.pipes) || {};
+    const nodes = {}; state.graph.nodes.forEach((n) => { nodes[n.id] = { id: n.id, kind: n.kind, x: n.x, y: -n.y, elev: n.elev }; });
+    const edges = state.graph.pipes.map((p) => ({ id: p.id, from: p.from, to: p.to, len: Number(p.length_m) || 0, pipe: true, dia: (info[p.id] || [])[0], rough: (info[p.id] || [])[1] }))
+      .concat([...(state.graph.valves || []), ...(state.graph.pumps || [])].filter((v) => v.from && v.to).map((v) => ({ id: v.id, from: v.from, to: v.to, len: 0, pipe: false })));
+    ADM.fake = false; ADM.ltown = true; admLoad({ nodes, edges }, "L-Town örnek şebekesi"); admRun();
   });
   $("adm-file").addEventListener("change", (e) => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     $("adm-name").textContent = f.name;
-    f.text().then((t) => { try { admLoad(parseInp(t), f.name); } catch (err) { $("adm-msg").textContent = "Okunamadı: " + err.message; ADM.net = null; $("adm-run").disabled = true; } });
+    $("adm-sample").value = "";
+    f.text().then((t) => { try { ADM.fake = false; ADM.ltown = false; admLoad(parseInp(t), f.name); } catch (err) { $("adm-msg").textContent = "Okunamadı: " + err.message; ADM.net = null; $("adm-run").disabled = true; } });
   });
   $("adm-run").addEventListener("click", () => { if (ADM.net) admRun(); });
 }
@@ -2058,6 +2142,7 @@ function liveAdvance() {
 function liveRepair(d) {
   const r = LIVE.run;
   LIVE.repaired = d;
+  admLogRepair(r, d);
   state.graph.pipes.forEach((p) => { const el = LIVE.pipeEls[p.id]; if (el) el.style.setProperty("--drop", "0%"); });
   liveLocate(null);
   LIVE.gMark.querySelectorAll(".lwave, .lwarn").forEach((e) => e.remove());
