@@ -113,11 +113,45 @@ def pick_separating(S, far, C, k, banned=()):
     return chosen
 
 
+def suspects(score):
+    """En olasi borudan ayirt edilemeyen borular, olasilik sirasiyla."""
+    order = np.argsort(-score)[:MAX_SUSPECTS]
+    return order[(score[order[0]] ** 2 - np.maximum(score[order], 0) ** 2) / 2 < SUSPECT_LL]
+
+
+def follow_up(d, base, x, week_days, fixed_off, alarm, mobile_bias, sd, dist, day_cov, S_new, r):
+    """Alarmdan sonra her hafta: suphelileri en iyi ayiran 3 yeni yere tasi, yeniden eslestir."""
+    m, D = len(base), d["design"]
+    weekly, biases = [base] * (alarm + 1), [[FIXED_BIAS] * m] * (alarm + 1)
+    obs, rounds = list(x[: m * (alarm + 1)]), []
+
+    def infer():
+        W, sig = whitener(plan_cov(day_cov, sd, weekly, biases)), D[:, np.concatenate(weekly)]
+        return match(np.array(obs)[None], sig, W)[0], sig, W
+
+    score, sig, W = infer()
+    for w in range(alarm + 1, WEEKS):
+        sus = suspects(score)
+        far = dist[np.ix_(sus, sus)] > 300
+        if not far.any():  # supheliler zaten tek bolgede, tasimaya gerek yok
+            break
+        T = sig[sus] @ W.T
+        new = pick_separating(S_new[sus], far, T @ T.T, N_MOBILE, np.concatenate(weekly).tolist())  # yalniz yeni yerler
+        obs += list(week_days[w][:, base[:N_FIXED]].mean(0) + fixed_off[base[:N_FIXED]])
+        obs += list(week_days[w][1:, new].mean(0) + r.normal(0, mobile_bias, N_MOBILE))
+        weekly = weekly + [base[:N_FIXED] + new]
+        biases = biases + [[FIXED_BIAS] * N_FIXED + [mobile_bias] * N_MOBILE]
+        score, sig, W = infer()
+        rounds.append({"week": w, "mobile": new, "score": score})
+    return rounds
+
+
 def evaluate_follow_up(d, sensors, mobile_bias, sd, dist, seed):
     """Alarma kadar 8 sabit; alarmdan sonra 3 olcer her hafta supheli bolgeye tasinir.
 
     Alarm aninda iki kol ayni gozlemden ayrilir: yerinde kalan 8 olcer ve tasinan 3 olcer. Yalniz konum bulma kiyaslanir.
-    Donus: debi basina [yakalanan, 300 m isabet (yerinde), 300 m isabet (tasinan), ortalama tasima sayisi]
+    Donus: debi basina [yakalanan, 300 m isabet (yerinde), 300 m isabet (tasinan), ortalama tasima sayisi,
+            300 m isabet (alarm aninda), 300 m isabet (ilk tasimadan bir hafta sonra)]
     """
     r, n, base = np.random.default_rng(seed), len(d["design"]), list(sensors)
     stay, stay_b = [base] * WEEKS, [[FIXED_BIAS] * len(base)] * WEEKS
@@ -128,7 +162,7 @@ def evaluate_follow_up(d, sensors, mobile_bias, sd, dist, seed):
     all_scores = lambda x: [match(x[:, : m * (i + 1)], tile[:, : m * (i + 1)], Ws[i]) for i in range(WEEKS)]
     thr = np.quantile(np.stack([p.max(1) for p in all_scores(observe(r, d["days"][0], sd, stay, stay_b, N_HEALTHY))], 1).max(1),
                       1 - FALSE_ALARM)
-    S_new, res = D / np.sqrt(var / (DAYS - 1) + mobile_bias**2), np.zeros((d["test"].shape[1], 4))
+    S_new, res = D / np.sqrt(var / (DAYS - 1) + mobile_bias**2), np.zeros((d["test"].shape[1], 6))
     for k in range(d["test"].shape[0]):
         bank = d["days"][d.get("model", k) + 1]
         for q in range(d["test"].shape[1]):
@@ -142,25 +176,11 @@ def evaluate_follow_up(d, sensors, mobile_bias, sd, dist, seed):
                     continue
                 res[q, 0] += 1
                 res[q, 1] += dist[i, P[-1].argmax()] <= 300
-                weekly, biases, obs = stay[: alarm + 1], stay_b[: alarm + 1], list(x[: m * (alarm + 1)])
-                score, W, sig = P[alarm], Ws[alarm], tile[:, : m * (alarm + 1)]
-                for w in range(alarm + 1, WEEKS):
-                    order = np.argsort(-score)[:MAX_SUSPECTS]
-                    sus = order[(score[order[0]] ** 2 - np.maximum(score[order], 0) ** 2) / 2 < SUSPECT_LL]
-                    far = dist[np.ix_(sus, sus)] > 300
-                    if not far.any():  # supheliler zaten tek bolgede, tasimaya gerek yok
-                        if w == alarm + 1:
-                            score = P[-1]
-                        break
-                    T = sig[sus] @ W.T
-                    new = pick_separating(S_new[sus], far, T @ T.T, N_MOBILE, np.concatenate(weekly).tolist())  # yalniz yeni yerler
-                    off = r.normal(0, mobile_bias, N_MOBILE)
-                    obs += list(week_days[w][:, base[:N_FIXED]].mean(0) + fixed_off[base[:N_FIXED]])
-                    obs += list(week_days[w][1:, new].mean(0) + off)
-                    weekly, biases = weekly + [base[:N_FIXED] + new], biases + [[FIXED_BIAS] * N_FIXED + [mobile_bias] * N_MOBILE]
-                    W, sig = whitener(plan_cov(day_cov, sd, weekly, biases)), D[:, np.concatenate(weekly)]
-                    score = match(np.array(obs)[None], sig, W)[0]
-                    res[q, 3] += N_MOBILE
+                rounds = follow_up(d, base, x, week_days, fixed_off, alarm, mobile_bias, sd, dist, day_cov, S_new, r)
+                res[q, 3] += N_MOBILE * len(rounds)
+                score = rounds[-1]["score"] if rounds else P[-1]
+                res[q, 4] += dist[i, P[alarm].argmax()] <= 300
+                res[q, 5] += dist[i, (rounds[0]["score"] if rounds else P[alarm]).argmax()] <= 300
                 res[q, 2] += dist[i, score.argmax()] <= 300
     out = res / (n * d["test"].shape[0])
     out[:, 3] = res[:, 3] / np.maximum(res[:, 0], 1)
@@ -207,10 +227,11 @@ def main():
         F = list(ex.map(_follow, [(plans[MAIN_BIAS][0], x, k, q) for x in MOBILE_BIAS for q in range(len(RATES)) for k in range(3)]))
     follow = []
     for j, x in enumerate(MOBILE_BIAS):
-        M = np.reshape(F[9 * j: 9 * j + 9], (len(RATES), 3, 4)).mean(1)
+        M = np.reshape(F[9 * j: 9 * j + 9], (len(RATES), 3, 6)).mean(1)
         follow += [{"mode": "follow_up_mobile3", "rate_m3h": q, "mobile_bias_m": x, "detect_rate": round(float(v[0]), 3),
                     "isolate_300m_stay": round(float(v[1]), 3), "isolate_300m_rate": round(float(v[2]), 3),
-                    "moves_per_alarm": round(float(v[3]), 1)} for q, v in zip(RATES, M)]
+                    "moves_per_alarm": round(float(v[3]), 1),
+                    "isolate_300m_at_alarm": round(float(v[4]), 3), "isolate_300m_after_first_move": round(float(v[5]), 3)} for q, v in zip(RATES, M)]
     groups = [(m, b, w, R[i * N_REP: (i + 1) * N_REP]) for i, (m, b, w, _) in enumerate(cases)]
     groups.append(("random", None, None, R[len(cases) * N_REP:]))
     runs = []

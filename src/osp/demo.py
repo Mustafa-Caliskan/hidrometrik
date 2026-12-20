@@ -1,6 +1,7 @@
 """Harita ekraninin 4 adimi -> demo_steps.json.
 
-Tek bir sizinti 28 gun boyunca WNTR'de 5 dk adimla yeniden kosulur; uc yerlesim AYNI olcumleri gorur ve her gun karar verir.
+Tek bir sizinti 28 gun boyunca WNTR'de 5 dk adimla yeniden kosulur; yerlesimler ayni gunleri gorur, alarm karari gunde bir verilir.
+4. adimda 3 olcer alarm haftasinin sonunda supheli bolgeye tasinir ve bir hafta sonra yeniden bakilir.
 Ornek temsili degil, anlatim icin kuralla secilir; kural, boyle borularin orani ve kacirilan bir sizinti dosyaya yazilir.
 """
 from __future__ import annotations
@@ -17,7 +18,7 @@ import numpy as np
 
 from src.osp.common import DRIFT, OUT, RATES, meta, topo_distance, write_json
 from src.osp.exp_a import noise_sd
-from src.osp.exp_b import DAYS, FALSE_ALARM, FIXED_BIAS, MAIN_BIAS, N_FIXED, N_MOBILE, NOISE, WEEKS, load
+from src.osp.exp_b import DAYS, FALSE_ALARM, FIXED_BIAS, MAIN_BIAS, N_FIXED, NOISE, WEEKS, follow_up, load, suspects
 from src.osp.placement import match, whitener
 from src.osp.simulate import N_TEST, add_leak, build, init_worker, perturb_day, run_series
 
@@ -86,23 +87,34 @@ def main():
     b = json.loads((OUT / "osp_exp_b.json").read_text(encoding="utf-8"))
     ix = nodes.index
     fixed8 = [ix(n) for n in next(x for x in b["runs"] if x["mode"] == "fixed8")["sensors"]]
-    tour = [[ix(n) for n in w["fixed"] + w["mobile"]] for w in b["roving"]]
     rand = r.choice(len(nodes), 8, False).tolist()
-    layouts = {"random": ([rand] * WEEKS, [[FIXED_BIAS] * 8] * WEEKS),
-               "fixed8": ([fixed8] * WEEKS, [[FIXED_BIAS] * 8] * WEEKS),
-               "mobile": (tour, [[FIXED_BIAS] * N_FIXED + [MAIN_BIAS] * N_MOBILE] * WEEKS)}
+    layouts = {"random": ([rand] * WEEKS, [[FIXED_BIAS] * 8] * WEEKS), "fixed8": ([fixed8] * WEEKS, [[FIXED_BIAS] * 8] * WEEKS)}
     plans = {k: Plan(d, *v, sd, r) for k, v in layouts.items()}
+
+    day_cov = np.cov(d["days"][0], rowvar=False)
+    S_new = d["design"] / np.sqrt((d["days"][0].var(0) + sd**2) / (DAYS - 1) + MAIN_BIAS**2)
+
+    def move_after(days, alarm_day):
+        """Alarm haftasinin sonunda 3 olceri tasi; ilk turun sonucunu dondur (gunluk gercek sapmalar: 28 x dugum)."""
+        wd = (days + r.normal(0, sd, days.shape)).reshape(WEEKS, DAYS, -1)
+        off = r.normal(0, FIXED_BIAS, len(nodes))
+        x = np.concatenate([w[:, fixed8].mean(0) + off[fixed8] for w in wd])
+        rounds = follow_up(d, fixed8, x, wd, off, int(alarm_day) // DAYS, MAIN_BIAS, sd, dist, day_cov, S_new, r)
+        return rounds[0] if rounds else None
 
     # Ornek secimi: hizli benzetim (gunluk ortalamalar)
     q, n = RATES.index(RATE), len(pipes)
     bank = d["days"][MODEL]
     quick = bank[r.integers(0, len(bank), (n, HORIZON))] + d["test"][MODEL - 1, q][:, None]
     res = {k: p.decide(quick, r) for k, p in plans.items()}
-    near = {k: (v[0] >= 0) & (dist[np.arange(n), v[1].argmax(1)] <= 300) for k, v in res.items()}
-    wanted = (res["random"][0] >= 0) & ~near["random"] & near["fixed8"] & near["mobile"]
-    missed = (res["random"][0] < 0) & (res["fixed8"][0] < 0) & (res["mobile"][0] < 0)
-    print("ornek kuralina uyan", wanted.mean(), "hicbirinin yakalayamadigi", missed.mean())
-    print({k: (round(float((v[0] >= 0).mean()), 3), round(float(near[k].mean()), 3)) for k, v in res.items()})
+    far_off = {k: dist[np.arange(n), v[1].argmax(1)] for k, v in res.items()}
+    alarmed = {k: v[0] >= 0 for k, v in res.items()}
+    wanted = alarmed["random"] & alarmed["fixed8"] & (far_off["fixed8"] > 300) & (far_off["fixed8"] < far_off["random"]) & np.isfinite(far_off["random"])
+    for i in np.flatnonzero(wanted):
+        m = move_after(quick[i], res["fixed8"][0][i])
+        wanted[i] = m is not None and dist[i, m["score"].argmax()] <= 300
+    missed = ~alarmed["random"] & ~alarmed["fixed8"]
+    print("ornek kuralina uyan", wanted.mean(), "ikisinin de yakalayamadigi", missed.mean())
     at = np.random.default_rng(7).uniform(0.05, 0.95, (N_TEST, n))[MODEL - 1]
 
     with ProcessPoolExecutor(16, initializer=init_worker) as ex:
@@ -114,15 +126,25 @@ def main():
                 continue
             daily = (base.mean(0) - leak.mean(1))[None]
             out = {k: p.decide(daily, r) for k, p in plans.items()}
-            ok = {k: v[0][0] >= 0 and dist[i, v[1][0].argmax()] <= 300 for k, v in out.items()}
-            if out["random"][0][0] >= 0 and not ok["random"] and ok["fixed8"] and ok["mobile"]:
+            day, off = {k: v[0][0] for k, v in out.items()}, {k: dist[i, v[1][0].argmax()] for k, v in out.items()}
+            if min(day.values()) < 0 or not 300 < off["fixed8"] < off["random"] < np.inf:
+                continue
+            moved = move_after(daily[0], day["fixed8"])
+            if moved and dist[i, moved["score"].argmax()] <= 300:
                 break
         else:
             raise SystemExit("kurala uyan ornek dogrulanamadi")
     i = int(i)
-    print("secilen", pipes[i], {k: (int(v[0][0]), round(float(dist[i, v[1][0].argmax()]))) for k, v in out.items()})
+    print("secilen", pipes[i], {k: (int(v[0][0]), round(float(dist[i, v[1][0].argmax()]))) for k, v in out.items()}, "tasinan", round(float(dist[i, moved["score"].argmax()])))
 
-    length = [p.length for _, p in build(0).pipes()]
+    length = np.array([p.length for _, p in build(0).pipes()])
+
+    def where(P):
+        best, sus = int(P.argmax()), suspects(P)
+        return {"location": {"pipe_ids": [pipes[x] for x in np.argsort(-P)[:3]], "radius_m": 300},
+                "distance_to_leak_m": round(float(dist[i, best])), "hit_300m": bool(dist[i, best] <= 300),
+                "search_pipe_length_m": round(float(length[dist[best] <= 300].sum())),
+                "suspect_pipes": [pipes[x] for x in sus]}
 
     def step(no, title, key, sensors):
         day, P = int(out[key][0][0]), out[key][1][0]
@@ -131,25 +153,28 @@ def main():
         s = {"step": no, "title": title, "sensors": [nodes[x] for x in sensors], "detected": found,
              "detect_delay_h": hours if found else None, "search_area_m": 300 if found else None, "lost_m3": RATE * hours}
         if found:
-            best = int(P.argmax())
-            s["location"] = {"pipe_ids": [pipes[x] for x in np.argsort(-P)[:3]], "radius_m": 300}
-            s["distance_to_leak_m"] = round(float(dist[i, best]))
-            s["hit_300m"] = bool(dist[i, best] <= 300)
-            s["search_pipe_length_m"] = round(float(np.sum(np.array(length)[dist[best] <= 300])))
+            s.update(where(P))
         return s
 
-    week = max(int(out["mobile"][0][0]), 0) // DAYS
+    week, hours = int(moved["week"]), (int(moved["week"]) + 1) * DAYS * 24
+    alarm_hours = (int(out["fixed8"][0][0]) + 1) * 24
+    stay = [nodes[x] for x in fixed8[:N_FIXED]]
+    step4 = {"step": 4, "title": "Alarm sonrası 3 ölçer taşınır", "sensors": stay + [nodes[x] for x in moved["mobile"]],
+             "moved_from": [nodes[x] for x in fixed8[N_FIXED:]], "moved_to": [nodes[x] for x in moved["mobile"]],
+             "detected": True, "detect_delay_h": alarm_hours, "locate_delay_h": hours, "search_area_m": 300,
+             "lost_m3": RATE * hours, "week": week + 1, **where(moved["score"])}
     band = {x["rate_m3h"]: x for x in b["runs"] if x["mode"] == "random"}[RATE]["random_band"]
     drop = (healthy - leak).mean((0, 1))
     steps = [{"step": 1, "title": "Sızıntı başlar", "sensors": [], "detected": None, "search_area_m": None, "lost_m3": 0,
               "pressure_drop_m": {nodes[x]: round(float(drop[x]), 3) for x in range(len(nodes))}},
              {**step(2, "8 ölçer, rastgele", "random", rand), "random_band": band},
              step(3, "8 ölçer, bizim yerleşim", "fixed8", fixed8),
-             {**step(4, "5 sabit + 3 gezici ölçer", "mobile", tour[week]), "week": week + 1, "roving": b["roving"]}]
+             step4]
 
     # Ornek tek bir sizinti; ekranda ortalama sonuc da gorunsun diye Deney B ozeti eklenir
     average = [{k: x[k] for k in ("mode", "mobile_bias_m", "detect_rate", "isolate_300m_rate", "mean_detect_week")}
                for x in b["runs"] if x["rate_m3h"] == RATE]
+    average += [x for x in b["follow_up"] if x["rate_m3h"] == RATE]
 
     # Grafikler: bizim yerlesimde izi en guclu olcer. CUSUM yalniz gosterim; alarm karari yukaridaki eslestirmeden gelir.
     show = max(fixed8, key=lambda x: drop[x] / np.sqrt(d["days"][0][:, x].var() + sd**2))
@@ -166,7 +191,8 @@ def main():
     part = raw[pre - 1: pre + 2].ravel()  # sizintidan 1 gun once, 2 gun sonra
     write_json("demo_steps.json", {
         "meta": meta("demo/v1", [f"5 dk ölçüm gürültüsü {NOISE} m, gezici kurulum hatası {MAIN_BIAS} m std (varsayım)",
-                                 "karar günde bir verilir; tamir süresi hesaba katılmadı"]),
+                                 "karar günde bir verilir; tamir süresi hesaba katılmadı",
+                                 "lost_m3: o adımdaki bilgi gelene kadar akan su"]),
         "leak": {"pipe_id": pipes[i], "rate_m3h": RATE, "injected": True, "start": START.isoformat()},
         "steps": steps,
         "average_over_all_pipes": average,
@@ -176,9 +202,9 @@ def main():
                             "timestamps": [(START + timedelta(days=-1, minutes=5 * x)).isoformat() for x in range(len(part))],
                             "values": [round(float(x), 3) for x in part],
                             "expected": [round(float(x), 3) for x in np.tile(base[:, show], 3)]},
-        "example_selection": {"rule": "rastgele yerleşim yakalar ama yanlış yeri gösterir; bizim yerleşim ve gezici plan 300 m içinde bulur",
+        "example_selection": {"rule": "iki yerleşim de yakalar ama 300 m dışını gösterir, bizimki daha yakındır; taşımadan bir hafta sonra 300 m içi bulunur",
                               "share_of_pipes": round(float(wanted.mean()), 3), "representative": False},
-        "failure_example": {"pipe_id": pipes[int(np.flatnonzero(missed)[0])], "why": "sinyal gürültü altında: üç yerleşim de 4 haftada yakalayamadı",
+        "failure_example": {"pipe_id": pipes[int(np.flatnonzero(missed)[0])], "why": "sinyal gürültü altında: iki yerleşim de 4 haftada yakalayamadı",
                             "share_of_pipes": round(float(missed.mean()), 3)}})
 
 

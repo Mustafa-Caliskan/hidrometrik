@@ -8,9 +8,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
-import networkx as nx
 import numpy as np
-import wntr
 
 from src.ml.guards import assert_allowed_path
 
@@ -47,24 +45,11 @@ def official_sensors() -> list[str]:
 
 
 def topo_distance(pipes) -> np.ndarray:
-    """Boru merkezleri arasi en kisa boru yolu (m); vana ve pompa 0 m sayilir."""
-    wn = wntr.network.WaterNetworkModel(str(inp_path()))
-    g = nx.Graph()
-    for _, l in wn.links():
-        w = l.length if l.link_type == "Pipe" else 0.0
-        a, b = l.start_node_name, l.end_node_name
-        if not g.has_edge(a, b) or g[a][b]["weight"] > w:
-            g.add_edge(a, b, weight=w)
-    ix = {n: i for i, n in enumerate(g)}
-    D = np.full((len(ix), len(ix)), np.inf)
-    for s, row in nx.all_pairs_dijkstra_path_length(g):
-        for t, v in row.items():
-            D[ix[s], ix[t]] = v
-    L = np.array([wn.get_link(p).length for p in pipes])
-    ends = [np.array([ix[getattr(wn.get_link(p), e)] for p in pipes]) for e in ("start_node_name", "end_node_name")]
-    r = np.min([D[np.ix_(u, v)] for u in ends for v in ends], axis=0) + L[:, None] / 2 + L[None] / 2
-    np.fill_diagonal(r, 0)
-    return r
+    """Ekibin ortak boru merkezi mesafesi (x_topo, m); vana ve pompanin otesi erisilemez (inf) sayilir."""
+    z = np.load(OUT / "ltown_topo_dist.npz")
+    ix = {p: i for i, p in enumerate(z["pipe_ids"])}
+    order = [ix[p] for p in pipes]
+    return z["dist"][np.ix_(order, order)]
 
 
 def meta(schema: str, extra: list[str] = ()) -> dict:
