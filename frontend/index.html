@@ -362,6 +362,11 @@
   .live-map.city .legend .ramp { display: none; }
   .live-reach { position: absolute; right: 150px; top: calc(var(--bar-h) + 12px); font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
   .live-view, .live-reach { z-index: 3; }
+  #live-svg .lsens.track circle { animation: hm-blink .8s steps(2, jump-none) infinite; }
+  #live-svg .lsens.track { filter: drop-shadow(0 0 14px #E8432F); }
+  @keyframes hm-blink { 0% { fill: #E8432F; stroke: #fff; } 100% { fill: var(--meter); } }
+  #adm-svg .atrack { fill: #E8432F; stroke: #fff; animation: hm-blink2 .8s steps(2, jump-none) infinite; }
+  @keyframes hm-blink2 { 0% { opacity: 1; } 100% { opacity: .15; } }
   #live-svg .lsens.down circle { fill: #D64545 !important; stroke: #fff; stroke-dasharray: 6 4; }
   #live-svg .lp.blind { stroke: #4A5560 !important; stroke-width: 14px !important; stroke-dasharray: 14 10; opacity: .9; }
   .pipe-card .health { margin-top: var(--s3); padding-top: var(--s2); border-top: 2px solid var(--line); }
@@ -932,7 +937,7 @@ function admLogRepair(r, d) {
   if (!r || LIVE.logged === r) return; LIVE.logged = r;
   const inc = opsIncident();
   Object.assign(inc, { found: LIVE.found, repaired: d, lost: r.rate_m3h * 24 * d, status: "Kapatıldı", closedAt: opsDate() });
-  if (!OPS.done.has("repair")) inc.steps.push({ at: opsNow(), day: d, text: "Onarıldı, ölçerler döndü" });
+  if (!OPS.done.has("approve")) inc.steps.push({ at: opsNow(), day: d, text: "Onarıldı, ölçerler döndü" });
   inc.steps.push({ at: opsNow(), day: d, text: `Kapatıldı: ${r.pipe_id} borusunda çözüldü` });
   admSave();
   if (ADM.ready) { admRenderLog(); if (ADM.ltown && ADM.net) admDraw(ADM.res || null); }
@@ -943,6 +948,7 @@ function admNext(e) {
   if (e === LIVE.inc && LIVE.run && !LIVE.repaired) return null; // canli olay: dugme simulasyonla birlikte
   if (e.status === "Açık" || e.status === "Alarm") return ["Taşıma ekibini gönder", () => { e.status = "Taşıma ekibi yolda"; return "Taşıma ekibi gönderildi (Yönetim)"; }];
   if (e.status === "Taşıma ekibi yolda") return ["Dinleme ekibine iş emri çıkar", () => { e.team = `Dinleme ekibi ${1 + (ADM.log.filter((x) => x.team).length % 3)}`; e.status = "Dinleniyor"; return `${e.team} gönderildi, iş emri çıktı (Yönetim)`; }];
+  if (e.status !== "Onay bekliyor") return ["Onarım bitti: onaya gönder", () => { e.status = "Onay bekliyor"; return "Saha ekibi onarımı bildirdi; onay bekleniyor (Yönetim)"; }];
   return ["Onarımı onayla ve ölçerleri geri çağır", () => { e.status = "Kapatıldı"; e.closedAt = opsDate(); return `Onarım onaylandı, ölçerler geri çağrıldı; kapatıldı (Yönetim)`; }];
 }
 function admIncident(id) {
@@ -1041,6 +1047,7 @@ function admDraw(res) {
   if (ADM.ltown && ADM.hl) { const e = net.edges.find((x) => x.id === ADM.hl); if (e) { const a = net.nodes[e.from], b = net.nodes[e.to], cx = (a.x + b.x) / 2, cy = -(a.y + b.y) / 2;
     const ring = svgEl("circle", { cx, cy, r: sw * 22, class: "ahl" }); ring.style.strokeWidth = sw * 2.5; g.appendChild(ring);
     const tx = svgEl("text", { x: cx + sw * 26, y: cy - sw * 10, class: "ahl-t" }); tx.style.fontSize = (sw * 16) + "px"; tx.textContent = `${ADM.hl} · ${e.from}–${e.to}`; g.appendChild(tx); } }
+  if (ADM.ltown && LIVE.track) LIVE.track.forEach((id) => { const n = net.nodes[id]; if (!n || !Number.isFinite(n.x)) return; const c = svgEl("circle", { cx: n.x, cy: -n.y, r: sw * 9, class: "atrack" }); c.style.strokeWidth = sw * 2; const t = svgEl("title"); t.textContent = `${id}: sızıntıyı izleyen ölçer`; c.appendChild(t); g.appendChild(c); });
   if (res) res.meters.forEach((id, i) => { const n = net.nodes[id]; if (!Number.isFinite(n.x)) return; const c = svgEl("circle", { cx: n.x, cy: -n.y, r: sw * 6, class: "am" }); c.style.strokeWidth = sw * 1.5; const t = svgEl("title"); t.textContent = `Ölçer ${i + 1}: ${id}`; c.appendChild(t); g.appendChild(c); });
   svg.appendChild(g);
 }
@@ -2045,7 +2052,7 @@ async function liveStart(pipeId) {
   if (req !== LIVE.req) return;
   $("live-map").classList.add("running");
   LIVE.run = run; LIVE.day = 0; LIVE.paused = false; LIVE.loc = null; LIVE.found = null; LIVE.repaired = null; LIVE.cur = run.sensors; LIVE.down = new Set(); liveBlind();
-  LIVE.inc = null; OPS.done = new Set(); OPS.gate = null; opsRender();
+  LIVE.inc = null; OPS.done = new Set(); OPS.gate = null; LIVE.track = []; opsRender();
   $("live-hint").textContent = `${run.pipe_id} borusunda saatte ${fmtNum(run.rate_m3h)} m³ sızıntı başladı. Boruya ya da ölçere tıklayıp bilgisini görebilirsin.`;
   $("live-pause").disabled = false; $("live-skip").disabled = false; $("live-pause").textContent = "Duraklat";
   // basinc dususu boyamasi
@@ -2187,7 +2194,8 @@ function liveAdvance() {
     $("live-title").textContent = `${d}. gün: 3 ölçer şüpheli bölgeye taşındı.`;
     opsStep(`3 ölçer yerine kondu, yeni ölçümler geldi${f.hit_300m ? ": yer 300 m içinde" : ""}`, d);
   });
-  if (LIVE.found === d) $("live-title").textContent += " Yer doğru: ekip yola çıkıyor.";
+  liveTrack();
+  if (LIVE.found === d) $("live-title").textContent += OPS.auto ? " Yer doğru: ekip yola çıkıyor." : " Yer 300 m içinde: iş emri bekleniyor.";
   liveDay(); liveChart(); liveResult();
 }
 /* Operator is akisi: karar noktalarinda simulasyon durur, operator dugmeye basinca devam eder.
@@ -2221,6 +2229,7 @@ function opsGate() {
   }
   if (!OPS.done.has("order")) return { k: "order", kind: "order" };
   if (d === LIVE.found + REPAIR_DAYS - 1 && !OPS.done.has("repair")) return { k: "repair", kind: "repair" };
+  if (d === LIVE.found + REPAIR_DAYS - 1 && !OPS.done.has("approve")) return { k: "approve", kind: "approve" };
   return null;
 }
 function opsPass(g, auto) {
@@ -2228,11 +2237,13 @@ function opsPass(g, auto) {
   const tag = auto ? " (otomatik)" : "";
   if (g.kind === "move") { opsIncident().status = "Taşıma ekibi yolda"; } if (g.kind === "move") opsStep(`Taşıma ekibi gönderildi: ${g.f.moved_from.map((a, i) => `${a}→${g.f.moved_to[i]}`).filter((x) => x.split("→")[0] !== x.split("→")[1]).join(", ")}${tag}`);
   if (g.kind === "order") { const inc = opsIncident(); inc.cand = ((LIVE.loc && LIVE.loc.location) || {}).pipe_ids || inc.cand; inc.zoneKm = liveZoneLen(LIVE.loc && LIVE.loc.location) / 1000; inc.found = LIVE.found; inc.status = "Dinleniyor"; opsStep(`Dinleme ekibine iş emri çıktı: ${inc.cand.join(", ")}, ~${fmtNum(inc.zoneKm, 1)} km${tag}`); }
-  if (g.kind === "repair") opsStep(`Onarım onaylandı, ölçerler geri çağrıldı${tag}`, LIVE.day + 1);
+  if (g.kind === "repair") { opsIncident().status = "Onay bekliyor"; opsStep(`Saha ekibi onarımı bildirdi; Yönetim onayına gönderildi${tag}`); }
+  if (g.kind === "approve") opsStep(`Yönetim onayladı: kapatılıyor, ölçerler geri çağrılıyor${tag}`, LIVE.day + 1);
 }
 function opsStatus() {
   const r = LIVE.run; if (!r) return ["Normal", ""];
   if (LIVE.repaired) return ["Onarıldı", "ok"];
+  if (OPS.done.has("repair")) return ["Onay bekliyor", "road"];
   if (OPS.done.has("order")) return ["Dinleniyor", "listen"];
   if ([...OPS.done].some((k) => k.startsWith("move"))) return ["Taşıma ekibi yolda", "road"];
   if (r.detected && LIVE.day >= r.alarm_day) return ["Alarm", "alarm"];
@@ -2249,8 +2260,13 @@ function opsHtml(where) {
     note = `<p class="ops-note">Yer 300 m içinde. En olası borular: <b>${esc((((LIVE.loc && LIVE.loc.location) || {}).pipe_ids || []).join(", "))}</b>.</p>`;
     act = `<button class="btn" type="button" data-ops="go">Dinleme ekibine iş emri çıkar (~${fmtNum(liveZoneLen(LIVE.loc && LIVE.loc.location) / 1000, 1)} km)</button>`;
   } else if (g && g.kind === "repair") {
-    note = `<p class="ops-note">Ekip sızıntıyı buldu ve onarıyor.</p>`;
-    act = `<button class="btn" type="button" data-ops="go">Onarımı onayla ve ölçerleri geri çağır</button>`;
+    note = `<p class="ops-note">Saha ekibi sızıntıyı bulup onardığını bildiriyor. Onaylanana kadar olay açık, sızıntı sürüyor sayılır.</p>`;
+    act = `<button class="btn" type="button" data-ops="go">Onarım bitti: Yönetim onayına gönder</button>`;
+  } else if (g && g.kind === "approve") {
+    note = `<p class="ops-note alarm">Yönetim onayı bekleniyor. Onaylanana kadar olay açık, sızıntı sürüyor sayılır.</p>`;
+    act = where === "adm"
+      ? `<button class="btn" type="button" data-ops="go">Onarımı onayla ve ölçerleri geri çağır</button><button class="btn ghost" type="button" data-ops="reject">Reddet: ekip yeniden baksın</button>`
+      : `<button class="btn ghost" type="button" data-ops="jump-adm">Yönetim'e git (onay orada)</button>`;
   } else if (!r.detected || LIVE.day < r.alarm_day) note = `<p class="ops-note">Ölçerler normal. Alarm yok.</p>`;
   else if (!LIVE.repaired) note = `<p class="ops-note">Simülasyon sürüyor: ${LIVE.day}. gün.</p>`;
   const copy = inc && OPS.done.has("order") ? `<button class="btn ghost" type="button" data-ops="copy">Saha iş emrini kopyala (SMS/WhatsApp)</button><textarea class="ops-order" readonly>${esc(opsOrder(inc))}</textarea>` : "";
@@ -2268,8 +2284,20 @@ function opsRender() {
     const go = box.querySelector('[data-ops="go"]'); if (go) go.onclick = () => { if (OPS.gate) opsPass(OPS.gate, false); opsRender(); liveTick(); };
     const cp = box.querySelector('[data-ops="copy"]'); if (cp) cp.onclick = () => { const t = box.querySelector(".ops-order"); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(() => document.execCommand("copy")); cp.textContent = "Kopyalandı"; };
     const jp = box.querySelector('[data-ops="jump"]'); if (jp) jp.onclick = () => $("tab-live").click();
+    const ja = box.querySelector('[data-ops="jump-adm"]'); if (ja) ja.onclick = () => $("tab-admin").click();
+    const rj = box.querySelector('[data-ops="reject"]'); if (rj) rj.onclick = () => { OPS.done.delete("repair"); OPS.gate = null; opsIncident().status = "Dinleniyor"; opsStep("Yönetim reddetti: ekip yeniden dinleyecek"); liveTick(); };
     box.querySelector(".ops-auto").onchange = (e) => { OPS.auto = e.target.checked; if (OPS.auto && OPS.gate) { opsPass(OPS.gate, true); } opsRender(); liveTick(); };
   });
+}
+/* Sizintiyi izleyen olcer: alarmdan onaya kadar yanip soner (sizan boruyu en guclu goren olcer; yoksa tasinan 3 olcer) */
+function liveTrack() {
+  const r = LIVE.run; LIVE.gSens.querySelectorAll(".lsens.track").forEach((e) => e.classList.remove("track"));
+  LIVE.track = [];
+  if (!r || LIVE.repaired || !r.detected || LIVE.day < r.alarm_day) { if (ADM.ltown && ADM.net) admDraw(ADM.res || null); return; }
+  const seen = liveSeenBy(r.pipe_id);
+  LIVE.track = seen && seen.level > 0 && seen.meter ? [seen.meter] : (LIVE.cur || []).slice(5).filter((id) => !(r.sensors || []).includes(id));
+  LIVE.track.forEach((id) => { const el = LIVE.gSens.querySelector(`.lsens[data-id="${id}"]`); if (el) el.classList.add("track"); });
+  if (ADM.ltown && ADM.net) admDraw(ADM.res || null);
 }
 /* Ekip sizintiyi onardi: basinc normale doner, alarm sonrasi tasinan 3 olcer ilk (optimize) yerlerine doner */
 function liveRepair(d) {
@@ -2293,7 +2321,7 @@ function liveRepair(d) {
   const moved = from.some((id, k) => id !== to[k]);
   if (moved) liveSensors(home, to, from, true);
   LIVE.cur = home;
-  liveReach(r.reach);
+  liveReach(r.reach); liveTrack();
   $("live-title").textContent = moved
     ? `${d}. gün: sızıntı onarıldı. Taşınan 3 ölçer ilk yerlerine döndü, yeni sızıntılar için nöbette.`
     : `${d}. gün: sızıntı onarıldı. 8 ölçer yerinde, nöbete devam.`;
