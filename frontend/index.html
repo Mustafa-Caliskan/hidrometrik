@@ -347,6 +347,13 @@
   .live-map.city .legend .ramp { display: none; }
   .live-reach { position: absolute; right: 150px; top: calc(var(--bar-h) + 12px); font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
   .live-view, .live-reach { z-index: 3; }
+  #live-svg .lsens.down circle { fill: #D64545 !important; stroke: #fff; stroke-dasharray: 6 4; }
+  #live-svg .lp.blind { stroke: #4A5560 !important; stroke-width: 14px !important; stroke-dasharray: 14 10; opacity: .9; }
+  .pipe-card .health { margin-top: var(--s3); padding-top: var(--s2); border-top: 2px solid var(--line); }
+  .pipe-card .health h4 { margin: 0 0 4px; font-size: 13px; }
+  .pipe-card .health .ok { color: var(--ok); font-weight: 600; }
+  .pipe-card .health .bad { color: #D64545; font-weight: 600; }
+  .pipe-card .btn.ghost { background: none; color: var(--ink); border: 1px solid var(--line-strong); }
   .live-map .pipe-card { z-index: 4; }
   .live-map .pipe-card.right { left: auto; right: 28px; top: calc(var(--bar-h) + 60px); }
   .live-map.picking .live-hint { display: none; }
@@ -1545,10 +1552,11 @@ function renderBenchmark() {
 /* =====================================================================
    EKRAN 4 — Canli simulasyon (POST /api/scada/simulate-leak, Nazire #218)
    ===================================================================== */
-const LIVE = { ready: false, layout: "fixed8", run: null, day: 0, timer: 0, paused: false, pipeEls: {} };
+const LIVE = { ready: false, layout: "fixed8", run: null, day: 0, timer: 0, paused: false, pipeEls: {}, down: new Set() };
 const LIVE_MS = 320;   // bir gun ekranda ~0,3 sn
 function initLive() {
   if (LIVE.ready || !state.graph || !state.nodePos) return;
+  if (!state.lora) getJSON("/api/lorawan").then((d) => { state.lora = d; }).catch(() => { state.lora = null; });
   const svg = $("live-svg");
   const gP = svgEl("g"), gHit = svgEl("g");
   state.graph.pipes.forEach((p) => {
@@ -1678,7 +1686,49 @@ function liveMeterCard(nid) {
   ];
   return `<button class="x" type="button" aria-label="Kapat">×</button><h3><span class="mdot" style="background:${REACH_COLORS[Math.max(0, k) % REACH_COLORS.length]}"></span>Ölçer ${esc(nid)}</h3>
     <p class="status">${moved ? "<b>Alarmdan sonra buraya taşındı.</b> Burada yalnız 1 hafta ölçtüğü için doğal oynaması 4 hafta ölçen sabit ölçerlerden büyük; bu yüzden çoğu boruyu en güçlü gören o olmaz. Görevi, şüpheli borular arasındaki farkı ayırmak." : (k >= 5 ? "<b>Taşınabilir ölçer</b>, şu an asıl yerinde." : "<b>Sabit ölçer.</b>")}</p>${liveRows(rows)}
+    ${liveHealthBox(nid, k, len)}
     <p class="note">Ölçer iki nokta arasını değil, yalnız bulunduğu noktadaki basıncı ölçer. Sistem 8 ölçerdeki düşüş desenini her borudaki olası sızıntının deseniyle karşılaştırıp en çok benzeyen boruyu gösterir. Alanları haritada görmek için "Ölçer alanları" düğmesine bas.</p>`;
+}
+/* ---------- olcer sagligi ve LoRa baglantisi (simulasyon; dayanak: data/processed/lorawan.json) ---------- */
+const HEALTH = { interval: 15, silentAfter: 3 }; // 15 dk raporlama (#224: 30 dk bile yeterli); 3 rapor gelmezse "sessiz" (varsayim)
+function loraRows() {
+  const L = state.lora; if (!L) return null;
+  const rb = (L.radio_budget || []).find((r) => r.interval_min === HEALTH.interval && r.packing === "single" && r.sf === 7);
+  const at = (m, x) => (L.rows || []).find((r) => r.interval_min === HEALTH.interval && r.packing === "single" && r.loss_model === m && Math.abs(r.loss_rate - x) < 1e-9);
+  return { rb, none: at("none", 0), rnd: at("random", 0.05), burst: at("burst", 0.05) };
+}
+function liveBlind() {
+  Object.values(LIVE.pipeEls || {}).forEach((el) => el.classList.remove("blind"));
+  (LIVE.gSens ? LIVE.gSens.querySelectorAll(".lsens") : []).forEach((e) => e.classList.toggle("down", !!(LIVE.down && LIVE.down.has(e.dataset.id))));
+  const R = LIVE.reachNow, ids = (LIVE.run && LIVE.run.reach && LIVE.run.reach.pipe_ids) || [];
+  if (!R || !R.meter || !LIVE.down || !LIVE.down.size) return;
+  const ks = new Set([...LIVE.down].map((id) => (LIVE.cur || []).indexOf(id)).filter((k) => k >= 0));
+  ids.forEach((pid, i) => { if (ks.has(R.meter[i]) && R.level[i] > 0 && LIVE.pipeEls[pid]) LIVE.pipeEls[pid].classList.add("blind"); });
+}
+function liveHealthBox(nid, k, len) {
+  if (!LIVE.run || k < 0) return "";
+  const down = LIVE.down && LIVE.down.has(nid), x = loraRows(), R = LIVE.reachNow, ids = LIVE.run.reach.pipe_ids || [];
+  let blind = 0, nBlind = 0;
+  if (R && R.meter) ids.forEach((pid, i) => { if (R.meter[i] === k && R.level[i] > 0) { blind += len[pid] || 0; nBlind += 1; } });
+  const perDay = 24 * 60 / HEALTH.interval;
+  const rows = down ? [
+    ["Durum", `<span class="bad">Sessiz</span><small>${HEALTH.silentAfter} rapor (${HEALTH.silentAfter * HEALTH.interval} dk) gelmedi</small>`],
+    ["Son 24 saatte gelen veri", `— / ${fmtNum(perDay)}`],
+    ["Kör kalan hat", `${fmtNum(blind / 1000, 1)} km<small>${fmtNum(nBlind)} boru, haritada gri kesikli</small>`],
+  ] : [
+    ["Durum", `<span class="ok">Çalışıyor</span><small>veri düzenli geliyor</small>`],
+    ["Son veri", `${HEALTH.interval} dk içinde<small>${HEALTH.interval} dakikada bir rapor</small>`],
+    ["Son 24 saatte gelen veri", `${fmtNum(perDay)} / ${fmtNum(perDay)}`],
+  ];
+  if (x && x.rb) rows.push(["Telsiz yükü (LoRa SF7)", `${fmtNum(x.rb.airtime_ms, 1)} ms/paket<small>günde ${fmtNum(x.rb.airtime_s_per_day, 1)} sn, görev çevrimi %${fmtNum(x.rb.duty_cycle_pct, 3)} (sınır %1)</small>`]);
+  const why = x && x.none && x.rnd
+    ? `Sessiz ölçer alarm hesabından çıkarılmalı: ölçerler farklı anlarda veri kaybedince yanlış alarm yağmuru oluşuyor. 2018 verisiyle simülasyonumuzda %5 rastgele kayıp yanlış alarmı ${fmtNum(x.none.fp)}'ten ${fmtNum(x.rnd.fp)}'ye (${fmtNum(x.rnd.fp / x.none.fp, 1)} kat)${x.burst ? `, art arda kayıp ${fmtNum(x.burst.fp)}'ye (${fmtNum(x.burst.fp / x.none.fp, 1)} kat)` : ""} çıkardı.`
+    : "Sessiz ölçer alarm hesabından çıkarılmalı.";
+  return `<div class="health"><h4>Bağlantı ve ölçer sağlığı <small>(simülasyon)</small></h4>
+    <dl>${rows.map(([t, v]) => `<div><dt>${esc(t)}</dt><dd>${v}</dd></div>`).join("")}</dl>
+    ${down ? `<p class="note"><b>Bu bölgede sızıntı çıksa bu ölçer göremez.</b> Gri borularda en güçlü gören bu ölçerdi; diğerleri daha zayıf görür ya da hiç görmez. Ekip görevi: ölçeri ve ağ geçidi bağlantısını kontrol et.</p>` : ""}
+    <p class="note">${esc(why)} Bu koşunun alarm sonucu yeniden hesaplanmadı.</p>
+    <button class="btn ghost" type="button" data-down="${esc(nid)}">${down ? "Bağlantıyı geri getir" : "Bu ölçerin bağlantısını kes (simülasyon)"}</button></div>`;
 }
 function livePick(pick) {
   const card = $("live-card"), L = LIVE.gPick;
@@ -1693,6 +1743,8 @@ function livePick(pick) {
   const at = pick.kind === "pipe" ? (() => { const p = state.graph.pipes.find((x) => x.id === pick.id); return p && state.nodePos[p.from]; })() : state.nodePos[pick.id];
   card.classList.toggle("right", !!at && at.x < 1300);
   card.querySelector(".x").onclick = () => livePick(null);
+  const dn = card.querySelector("[data-down]");
+  if (dn) dn.onclick = () => { const id = dn.dataset.down; LIVE.down.has(id) ? LIVE.down.delete(id) : LIVE.down.add(id); liveBlind(); livePick({ kind: "meter", id }); };
   const go = card.querySelector("[data-start]");
   if (go) go.onclick = () => liveStart(go.dataset.start);
   if (pick.kind === "pipe") {
@@ -1721,7 +1773,7 @@ async function liveStart(pipeId) {
   }
   if (req !== LIVE.req) return;
   $("live-map").classList.add("running");
-  LIVE.run = run; LIVE.day = 0; LIVE.paused = false; LIVE.loc = null; LIVE.found = null; LIVE.repaired = null; LIVE.cur = run.sensors;
+  LIVE.run = run; LIVE.day = 0; LIVE.paused = false; LIVE.loc = null; LIVE.found = null; LIVE.repaired = null; LIVE.cur = run.sensors; LIVE.down = new Set(); liveBlind();
   $("live-hint").textContent = `${run.pipe_id} borusunda saatte ${fmtNum(run.rate_m3h)} m³ sızıntı başladı. Boruya ya da ölçere tıklayıp bilgisini görebilirsin.`;
   $("live-pause").disabled = false; $("live-skip").disabled = false; $("live-pause").textContent = "Duraklat";
   // basinc dususu boyamasi
@@ -1774,6 +1826,7 @@ function liveSensors(ids, movedTo, movedFrom, back = false) {
 const REACH_COLORS = ["#2F80ED", "#27AE60", "#00B8D9", "#F2C94C", "#EB5FA8", "#A0522D", "#B5E61D", "#34495E"];
 function liveReach(reach) {
   LIVE.reachNow = reach;
+  liveBlind();
   const g = LIVE.gReach; g.replaceChildren();
   if (!reach || !reach.meter) return;
   const ids = (LIVE.run && LIVE.run.reach && LIVE.run.reach.pipe_ids) || [];
@@ -1892,6 +1945,7 @@ function liveRepair(d) {
 }
 function liveResult() {
   const r = LIVE.run, L = LIVE.loc;
+  liveBlind();
   livePick(LIVE.pick || null);
   if (!r) return;
   if (!L) {

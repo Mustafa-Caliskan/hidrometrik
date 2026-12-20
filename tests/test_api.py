@@ -39,6 +39,8 @@ def test_static_frontend_is_served_offline():
     assert '<button class="tab active" id="tab-live"' in html
     # pipe/meter info card moved onto the live map
     assert 'id="live-card"' in html and "livePipeCard" in html and "liveMeterCard" in html
+    # meter health / LoRa link view (simulation, grounded on lorawan.json)
+    assert "liveHealthBox" in html and "/api/lorawan" in html and "data-down" in html and "(simülasyon)" in html
     assert 'viewBox="-200 -90 3120 1840"' in html
     assert "ltown-svg" in html
     assert "/api/scada/network" in html
