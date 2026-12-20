@@ -71,3 +71,28 @@ def test_follow_up_picks_node_that_separates_suspects():
     far = ~np.eye(3, dtype=bool)
     C = np.ones((3, 3)) * 16.0
     assert 0 not in pick_separating(S, far, C, 2)
+
+
+def test_live_simulation_is_repeatable_and_valid_json():
+    from src.osp.live import simulate
+    a = simulate("p12", 6.0, "fixed8", seed=3)
+    assert a == simulate("p12", 6.0, "fixed8", seed=3)
+    json.dumps(a, allow_nan=False)
+    assert a["pipe_id"] == "p12" and len(a["signal"]) == 28 and len(a["sensors"]) == 8
+    assert a["detected"] and a["signal"][a["alarm_day"] - 1] > 1 and max(a["signal"][: a["alarm_day"] - 1], default=0) <= 1
+    for step in a["follow_up"]:
+        assert step["day"] > a["alarm_day"] and len(step["sensors"]) == 8 and len(step["moved_to"]) == 3
+
+
+def test_live_simulation_reports_missed_leak():
+    from src.osp.live import simulate
+    a = simulate("p110", 3.0, "random8", seed=2)
+    assert not a["detected"] and a["location"] is None and not a["hit_300m"] and a["follow_up"] == []
+
+
+def test_live_simulation_matches_experiment_b():
+    from src.osp.live import _data, simulate
+    runs = [simulate(p, seed=k) for k, p in enumerate(_data()["pipes"][::9])]
+    avg = runs[0]["average_over_all_pipes"]
+    assert abs(np.mean([r["detected"] for r in runs]) - avg["detect_rate"]) < 0.08
+    assert abs(np.mean([r["expected"]["isolate_300m_rate"] for r in runs]) - avg["isolate_300m_rate_at_alarm"]) < 0.1

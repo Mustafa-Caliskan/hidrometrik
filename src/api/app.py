@@ -133,6 +133,21 @@ def scada_locations(stage: str = Query("eval_2019")) -> dict[str, Any]:
 # OSP (K3 placement / roving meters), LoRaWAN, Türkiye (K1)
 # ---------------------------------------------------------------------------
 
+@app.post("/api/scada/simulate-leak")
+def simulate_leak(body: dict[str, Any] = Body(default={})) -> dict[str, Any]:
+    """Live K3 simulation on precomputed WNTR signatures: {pipe_id?, rate_m3h?, layout?, seed?}; no pipe_id = random."""
+    from src.osp.live import simulate  # numpy kurulumu ilk cagrida
+    pipe_id, rate, seed = body.get("pipe_id"), body.get("rate_m3h", 6), body.get("seed")
+    if isinstance(rate, bool) or not isinstance(rate, (int, float)):
+        raise HTTPException(status_code=400, detail="rate_m3h sayı olmalı")
+    if seed is not None and (isinstance(seed, bool) or not isinstance(seed, int) or seed < 0):
+        raise HTTPException(status_code=400, detail="seed sıfır ya da pozitif tam sayı olmalı")
+    try:
+        return simulate(pipe_id, float(rate), body.get("layout", "fixed8"), seed)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 @app.get("/api/osp/placement")
 def osp_placement(
     k: int | None = Query(None, description="sensor budget (e.g. 8)"),
