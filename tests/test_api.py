@@ -37,6 +37,57 @@ def test_static_frontend_is_served_offline():
     assert 'viewBox="100 50 2800 1600"' in html
     assert "ltown-svg" in html
     assert "/api/scada/network" in html
+    # Ekran 1 regression guards (Nazire #166): CUSUM svg, demo sensors, 300 m fields, average table, logo
+    assert 'id="cusum-svg"' in html and 'id="cusum-empty"' in html
+    assert "drawStepSensors" in html and "demo-sensor" in html
+    assert "hit_300m" in html and "distance_to_leak_m" in html
+    assert "locate_delay_h" in html
+    assert 'id="avg-card"' in html and "average_over_all_pipes" in html and "renderAverage" in html
+    # #171 cross-review: cusum note, HYDRA logo, ETKB 2022 CO2 factor, Incheon + KASKI DY labelling
+    assert 'id="cusum-note"' in html
+    assert 'src="/assets/hydra-yatay-koyu-zemin.svg"' in html
+    assert 'rel="icon"' in html and "/assets/hydra-uygulama-ikonu.svg" in html
+    assert "0,474" in html and "0.474" in html
+    assert "0,427" not in html and "0.427" not in html
+    assert "İncheon" in html and "ETKB 2022" in html
+    assert "DY" in html and "doğrulanamadı" in html
+    assert 'step="0.1"' in html  # 26.9 is reachable on the TL/m3 slider (box/text consistent)
+
+
+def test_logo_assets_are_served():
+    for name in ("hydra-yatay-koyu-zemin.svg", "hydra-uygulama-ikonu.svg"):
+        r = client.get(f"/assets/{name}")
+        assert r.status_code == 200, name
+        assert "image/svg+xml" in r.headers["content-type"]
+        assert "<svg" in r.text
+    # old GEMINI/HidroMetrik placeholder logos were removed (#172)
+    for old in ("logo-dark.svg", "logo-light.svg", "logo-mark.svg"):
+        assert client.get(f"/assets/{old}").status_code == 404
+
+
+def test_demo_steps_ui_fields_if_present():
+    """Guard the demo_steps.json fields the Ekran 1 renderer depends on (K3 data)."""
+    r = client.get("/api/scada/demo-steps")
+    if r.status_code == 404:
+        pytest.skip("demo_steps.json not present")
+    assert r.status_code == 200
+    d = r.json()
+    assert len(d.get("steps", [])) == 4
+    st1, st2, st3, st4 = d["steps"]
+    # step 2/3: detected but outside the 300 m window → UI must not print "300 m içinde"
+    assert st2["detected"] is True and st2["hit_300m"] is False and st2["distance_to_leak_m"] > 300
+    assert st3["detected"] is True and st3["hit_300m"] is False and st3["distance_to_leak_m"] > 300
+    # step 4: moved sensors, hit within 300 m, locate delay exposed
+    assert st4["hit_300m"] is True and st4["distance_to_leak_m"] <= 300
+    assert st4["locate_delay_h"] is not None and st4["locate_delay_h"] > 0
+    assert len(st4["sensors"]) >= 8 and len(st4.get("moved_to", [])) == 3
+    # average_over_all_pipes summary incl. the follow-up (relocation) rows
+    avg = d.get("average_over_all_pipes", [])
+    assert len(avg) >= 1
+    assert any(row.get("mode") == "follow_up_mobile3" for row in avg)
+    # pressure drop magnitudes are positive; UI sorts them descending by magnitude
+    drops = list(st1["pressure_drop_m"].values())
+    assert max(drops) > 0 and min(drops) >= 0
 
 
 def test_network_real():
@@ -259,6 +310,42 @@ def test_upload_csv_missing_columns_is_422(tmp_data):
 def test_upload_csv_empty_is_422(tmp_data):
     r = client.post("/api/turkey/upload-csv", files={"file": ("empty.csv", b"", "text/csv")})
     assert r.status_code == 422
+
+
+def test_to_float_turkish_thousand_dots_and_decimals():
+    from src.api.app import _to_float
+
+    assert _to_float("1.200.000") == 1200000.0
+    assert _to_float("1.200") == 1200.0
+    assert _to_float("12.345") == 12345.0
+    assert _to_float("1.234.567,89") == 1234567.89
+    assert _to_float("1,234,567.89") == 1234567.89
+    assert _to_float("1.500,5") == 1500.5
+    assert _to_float("0,427") == 0.427
+    assert _to_float("0.427") == 0.427  # plain decimal keeps its dot
+    assert _to_float("12.34") == 12.34
+    assert _to_float("-1.200") == -1200.0
+    assert _to_float("") is None and _to_float("-") is None and _to_float("nan") is None
+
+
+def test_upload_csv_turkish_thousand_dots():
+    csv_text = (
+        "YIL;ILCE;SU_KAYIPLARI;SISTEME_GIREN_SU_MIKTARI\n"
+        "2023;BUYUK;1.200.000;2.400.000\n"
+        "2023;BINLIK;1.200;1.200\n"
+        "2023;ONDALIK;0,427;1.000\n"
+    )
+    r = client.post("/api/turkey/upload-csv", files={"file": ("tr_binlik.csv", csv_text.encode("utf-8"), "text/csv")})
+    assert r.status_code == 200
+    rows = {row["district"]: row for row in r.json()["districts"]}
+    assert rows["BUYUK"]["system_input_m3"] == 2400000.0
+    assert rows["BUYUK"]["loss_m3"] == 1200000.0
+    assert rows["BUYUK"]["loss_pct"] == 50.0
+    assert rows["BINLIK"]["system_input_m3"] == 1200.0
+    assert rows["BINLIK"]["loss_m3"] == 1200.0
+    assert rows["BINLIK"]["loss_pct"] == 100.0
+    assert rows["ONDALIK"]["loss_m3"] == pytest.approx(0.427)
+    assert rows["ONDALIK"]["loss_pct"] == pytest.approx(0.04, abs=0.01)
 
 
 # ---------------------------------------------------------------------------
